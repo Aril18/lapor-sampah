@@ -9,3 +9,5 @@ Route::get('/', function () {
 
 Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
 Route::post('/laporan', [LaporanController::class, 'store'])->name('laporan.store');
+Route::patch('/laporan/{laporan}/status', [LaporanController::class, 'updateStatus'])
+    ->name('laporan.update-status');

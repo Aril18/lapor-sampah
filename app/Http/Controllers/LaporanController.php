@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Laporan;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class LaporanController extends Controller
@@ -31,5 +32,31 @@ class LaporanController extends Controller
         $laporan->save();
 
         return to_route('laporan.index')->with('success', 'Laporan berhasil disimpan.');
+    }
+
+    public function updateStatus(Request $request, Laporan $laporan): RedirectResponse
+    {
+        $statusSebelumnya = [
+            'Ditangani' => 'Baru',
+            'Selesai' => 'Ditangani',
+        ];
+
+        $isian = $request->validate([
+            'status' => ['required', 'string', Rule::in(array_keys($statusSebelumnya))],
+        ]);
+        $statusBaru = $isian['status'];
+
+        $jumlahDiperbarui = Laporan::query()
+            ->whereKey($laporan->getKey())
+            ->where('status', $statusSebelumnya[$statusBaru])
+            ->update(['status' => $statusBaru]);
+
+        if ($jumlahDiperbarui === 0) {
+            return to_route('laporan.index')->withErrors([
+                'status' => 'Perubahan status tidak sesuai urutan. Periksa status terbaru laporan.',
+            ]);
+        }
+
+        return to_route('laporan.index')->with('success', 'Status laporan berhasil diperbarui.');
     }
 }
