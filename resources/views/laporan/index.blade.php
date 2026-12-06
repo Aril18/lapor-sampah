@@ -65,6 +65,60 @@
                         <p class="mt-1 text-sm text-slate-700">Lokasi {{ $laporan->lokasi }}</p>
                         <p class="mt-2 whitespace-pre-wrap">{{ $laporan->deskripsi }}</p>
                         <p class="mt-2 text-sm font-medium">Status {{ $laporan->status }}</p>
+                        @if (in_array($laporan->status, ['Baru', 'Ditangani']))
+    <form method="POST" action="{{ route('laporan.update-status', $laporan) }}">
+        @csrf
+        @method('PATCH')
+
+        @if ($laporan->status === 'Baru')
+            <button type="submit" name="status" value="Ditangani"
+                class="mt-2 rounded-lg bg-green-800 px-4 py-2 text-white">
+                Tandai Ditangani
+            </button>
+        @else
+            <button type="submit" name="status" value="Selesai"
+                class="mt-2 rounded-lg bg-green-800 px-4 py-2 text-white">
+                Tandai Selesai
+            </button>
+        @endif
+    </form>
+@endif
+                        @if (in_array($laporan->status, ['Baru', 'Ditangani']))
+    <form method="POST" action="{{ route('laporan.update-status', $laporan) }}">
+        @csrf
+        @method('PATCH')
+
+        @if ($laporan->status === 'Baru')
+            <button type="submit" name="status" value="Ditangani"
+                class="mt-2 rounded-lg bg-green-800 px-4 py-2 text-white">
+                Tandai Ditangani
+            </button>
+        @else
+            <button type="submit" name="status" value="Selesai"
+                class="mt-2 rounded-lg bg-green-800 px-4 py-2 text-white">
+                Tandai Selesai
+            </button>
+        @endif
+    </form>
+@endif
+                        @if (in_array($laporan->status, ['Baru', 'Ditangani']))
+    <form method="POST" action="{{ route('laporan.update-status', $laporan) }}">
+        @csrf
+        @method('PATCH')
+
+        @if ($laporan->status === 'Baru')
+            <button type="submit" name="status" value="Ditangani"
+                class="mt-2 rounded-lg bg-green-800 px-4 py-2 text-white">
+                Tandai Ditangani
+            </button>
+        @else
+            <button type="submit" name="status" value="Selesai"
+                class="mt-2 rounded-lg bg-green-800 px-4 py-2 text-white">
+                Tandai Selesai
+            </button>
+        @endif
+    </form>
+@endif
                     </article>
                 @empty
                     <p class="text-slate-700">Belum ada laporan.</p>
