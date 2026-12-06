@@ -14,7 +14,7 @@ class LaporanController extends Controller
     {
         $laporans = Laporan::query()->latest('id')->get();
 
-        return view('laporan.index', ['laporans' => $laporans]);
+        return view('laporan.desain', ['laporans' => $laporans]);
     }
 
     public function store(Request $request): RedirectResponse
