@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\LaporanController;
 use Illuminate\Support\Facades\Route;
+Route::view('/laporan/buat', 'laporan.buat')->name('laporan.create');
 
 Route::get('/', function () {
     return view('welcome');

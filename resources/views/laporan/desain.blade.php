@@ -422,6 +422,25 @@
         transform: translateY(-8px);
     }
 }
+.navigasi-utama {
+    background: #0c160f;
+    color: #ffffff;
+    border-bottom: 1px solid #ffffff20;
+}
+
+.navigasi-utama .judul {
+    font-family: "Segoe UI", sans-serif;
+    letter-spacing: -0.5px;
+}
+
+.navigasi-utama nav a {
+    color: #cad7cc;
+}
+
+.navigasi-utama nav a:hover,
+.navigasi-utama nav a:focus-visible {
+    color: #8afa82;
+}
     </style>
 </head>
 
@@ -445,7 +464,7 @@
         ];
     @endphp
 
-    <header class="border-b border-stone-300">
+    <header class="navigasi-utama">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4 lg:px-8">
             <a href="#beranda" class="flex items-center gap-3">
                 <span class="judul rounded-md bg-[#204b35] px-3 py-1 text-2xl font-bold text-white">
