@@ -191,6 +191,237 @@
         visibility: hidden;
     }
 }
+.hero-lapor {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 80px 24px 100px;
+    background: #0c160f;
+    color: white;
+    text-align: center;
+}
+
+.hero-lapor::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at 50% 115%,
+            #5ff96580,
+            transparent 58%
+        ),
+        radial-gradient(
+            ellipse at 95% 5%,
+            #3d79413b,
+            transparent 45%
+        );
+}
+
+.hero-isi {
+    max-width: 850px;
+    margin-inline: auto;
+}
+
+.hero-lapor h1 {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 750;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+}
+
+.hero-kata {
+    display: inline-block;
+}
+
+.hero-hijau {
+    color: #8afa82;
+}
+
+.hero-deskripsi {
+    max-width: 560px;
+    margin: 24px auto 0;
+    color: #b8c6ba;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.hero-aksi {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.hero-tombol-utama,
+.hero-tombol-kedua {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    border-radius: 999px;
+    padding: 14px 26px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.hero-tombol-utama {
+    background: #8afa82;
+    color: #102616;
+}
+
+.hero-tombol-utama:hover {
+    background: #b6ffad;
+}
+
+.hero-tombol-kedua {
+    border: 1px solid #ffffff33;
+    background: #ffffff0d;
+    color: white;
+}
+
+.hero-tombol-kedua:hover {
+    background: #ffffff1f;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-kata {
+        animation: kata-jelas 700ms both;
+        animation-delay: calc(1200ms + var(--urutan) * 100ms);
+    }
+
+    .hero-deskripsi {
+        animation: muncul 700ms 1700ms backwards;
+    }
+
+    .hero-aksi {
+        animation: muncul 700ms 1850ms backwards;
+    }
+
+    .hero-lapor::before {
+        animation: cahaya-hijau 7s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes kata-jelas {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+@keyframes cahaya-hijau {
+    from {
+        transform: scale(1);
+        opacity: 0.65;
+    }
+
+    to {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-lapor {
+        padding: 56px 20px 72px;
+    }
+
+    .hero-deskripsi {
+        font-size: 15px;
+    }
+}
+.hero-pratinjau {
+    max-width: 660px;
+    margin: 48px auto 0;
+    padding: 24px;
+    border: 1px solid #ffffff30;
+    border-radius: 20px;
+    background: #173323;
+    box-shadow:
+        0 24px 60px #00000040,
+        0 0 80px #5ff96512;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.pratinjau-kepala {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #ffffff20;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.pratinjau-kepala a {
+    color: #8afa82;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.pratinjau-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.hero-pratinjau h2 {
+    margin-top: 14px;
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.pratinjau-lokasi {
+    margin-top: 8px;
+    color: #b8c6ba;
+    font-size: 14px;
+}
+
+.pratinjau-deskripsi {
+    margin-top: 16px;
+    color: #e3eee4;
+    white-space: pre-line;
+    font-size: 15px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-pratinjau {
+        animation:
+            muncul 700ms 1900ms backwards,
+            panel-melayang 6s 2600ms ease-in-out infinite;
+    }
+}
+
+@keyframes panel-melayang {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
     </style>
 </head>
 
@@ -239,35 +470,64 @@
     </header>
 
     <main class="mx-auto max-w-7xl px-5 py-6 lg:px-8">
-        <section class="grid items-center gap-8 md:grid-cols-2" aria-labelledby="judul-utama">
-            <div class="muncul">
-                <h1 id="judul-utama" class="judul text-4xl leading-tight font-bold tracking-tight lg:text-6xl">
-                    Laporkan sampah.
-                    <em class="block font-normal">Jaga lingkungan.</em>
-                </h1>
+      <section class="hero-lapor" aria-labelledby="judul-utama">
+    <div class="hero-isi">
+        <h1 id="judul-utama">
+            <span class="hero-kata" style="--urutan: 0">Lingkungan</span>
+            <span class="hero-kata" style="--urutan: 1">bersih</span>
+            <br>
+            <span class="hero-kata" style="--urutan: 2">dimulai</span>
+            <span class="hero-kata" style="--urutan: 3">dari</span>
+            <span class="hero-kata hero-hijau" style="--urutan: 4">laporanmu.</span>
+        </h1>
 
-                <p class="mt-5 max-w-md text-lg text-stone-800">
-                    Catat lokasi sampah yang menumpuk dan pantau penanganannya.
-                </p>
+        <p class="hero-deskripsi">
+            Temukan sampah yang menumpuk?
+            Laporkan lokasinya dan pantau penanganannya
+            sampai lingkungan kembali bersih.
+        </p>
 
-                <a href="#form-laporan"
-                   class="tombol mt-6 inline-flex items-center gap-5 rounded-lg bg-[#204b35] px-6 py-3 text-lg font-semibold text-white hover:bg-[#153824]">
-                    Tambah laporan
-                    <span aria-hidden="true">→</span>
-                </a>
-            </div>
+        <div class="hero-aksi">
+            <a href="#form-laporan" class="tombol hero-tombol-utama">
+                Buat laporan
+                <span aria-hidden="true">&rarr;</span>
+            </a>
 
-            <div class="muncul foto aspect-[2/1] overflow-hidden rounded-2xl bg-[#dce5d6] md:aspect-[3/2]">
-                @if (is_file(public_path('banjar.jpg')))
-                    <img
-                        src="{{ asset('banjar.jpg') }}"
-                        alt="Suasana lingkungan banjar di Bali"
-                        class="h-full w-full object-cover"
-                        fetchpriority="high"
-                    >
-                @endif
-            </div>
-        </section>
+            <a href="#daftar-laporan" class="tombol hero-tombol-kedua">
+                Lihat laporan
+            </a>
+        </div>
+    </div>
+    <div class="hero-pratinjau">
+    <div class="pratinjau-kepala">
+        <span>Laporan terbaru</span>
+        <a href="#daftar-laporan">Lihat semua &rarr;</a>
+    </div>
+
+    @php
+        $laporanTerbaru = $laporans->first();
+    @endphp
+
+    @if ($laporanTerbaru)
+        <span class="pratinjau-status {{ $warnaStatus[$laporanTerbaru->status] ?? '' }}">
+            {{ $laporanTerbaru->status }}
+        </span>
+
+        <h2>{{ $laporanTerbaru->judul }}</h2>
+
+        <p class="pratinjau-lokasi">
+            {{ $laporanTerbaru->lokasi }}
+        </p>
+
+        <p class="pratinjau-deskripsi">{{ $laporanTerbaru->deskripsi }}</p>
+    @else
+        <h2>Mulai dari lingkungan sekitarmu.</h2>
+        <p class="pratinjau-lokasi">
+            Laporan pertama yang kamu kirim akan tampil di sini.
+        </p>
+    @endif
+</div>
+</section>
 
         <dl aria-label="Jumlah laporan berdasarkan status"
             class="my-7 grid grid-cols-3 overflow-hidden rounded-xl border border-stone-300">
