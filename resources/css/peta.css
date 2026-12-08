@@ -1,0 +1,129 @@
+.map-picker {
+    border: 0;
+    padding: 0;
+    margin-inline: 0;
+    min-width: 0;
+}
+
+.map-picker legend {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0;
+}
+
+.map-introduction {
+    margin-top: 7px;
+}
+
+.map-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-block: 14px;
+}
+
+.report-map {
+    position: relative;
+    isolation: isolate;
+    z-index: 0;
+    height: 290px;
+    width: 100%;
+    background: #eaf0e3;
+    border: 1px solid #d3dfd2;
+    border-radius: 12px;
+    overflow: hidden;
+    font-family: var(--font-sans);
+}
+
+.report-map .leaflet-control-attribution {
+    font-size: 11px;
+}
+
+.report-map .leaflet-control-attribution a {
+    color: #245437;
+}
+
+.report-map .leaflet-control-zoom a {
+    color: #234831;
+}
+
+.report-map-marker span {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50% 50% 50% 0;
+    background: #235638;
+    border: 3px solid white;
+    transform: rotate(-45deg);
+    box-shadow: 0 3px 8px #16362455;
+}
+
+.report-map-marker span::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    top: 7px;
+    left: 7px;
+    background: #c5ef86;
+    border-radius: 50%;
+}
+
+.map-feedback, .map-empty {
+    margin-top: 11px;
+    color: #62725e;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.coordinate-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 15px;
+}
+
+.coordinate-grid label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.report-map-panel {
+    margin-top: 29px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+}
+
+.report-map-panel h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.map-detail-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+@media (max-width: 480px) {
+    .report-map {
+        height: 250px;
+    }
+    .coordinate-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -10,7 +10,7 @@ class Laporan extends Model
 {
     protected function casts(): array
     {
-        return ['user_id' => 'integer'];
+        return ['user_id' => 'integer', 'latitude' => 'float', 'longitude' => 'float'];
     }
 
     public function user(): BelongsTo

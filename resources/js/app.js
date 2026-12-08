@@ -1,4 +1,13 @@
 import './bootstrap';
+import { t } from './i18n';
+
+if (document.querySelector('[data-map-picker], [data-report-map]')) {
+    import('./peta').catch(() => {
+        for (const feedback of document.querySelectorAll('[data-map-feedback]')) {
+            feedback.textContent = t('Peta belum bisa dimuat. Koordinat dan alamat tetap dapat digunakan untuk menjelaskan lokasi.');
+        }
+    });
+}
 
 // Menu tetap bisa diakses saat JavaScript dinonaktifkan.
 document.documentElement.classList.add('js-enabled');
@@ -71,9 +80,50 @@ for (const button of document.querySelectorAll('[data-password-toggle]')) {
         const input = document.getElementById(button.dataset.passwordToggle);
         const showPassword = input.type === 'password';
         input.type = showPassword ? 'text' : 'password';
-        button.textContent = showPassword ? 'Sembunyikan' : 'Tampilkan';
+        button.textContent = t(showPassword ? 'Sembunyikan' : 'Tampilkan');
         button.setAttribute('aria-pressed', String(showPassword));
     });
+}
+
+for (const form of document.querySelectorAll('[data-profile-form]')) {
+    const fileInput = form.querySelector('[name="avatar"]');
+    const removePhoto = form.querySelector('[name="remove_avatar"]');
+    const preview = form.querySelector('[data-avatar-preview]');
+    const fallback = form.querySelector('[data-avatar-fallback]');
+    const selectedFile = form.querySelector('[data-selected-file]');
+    let previewUrl = null;
+
+    const updatePreview = () => {
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+        const file = fileInput.files[0];
+        if (file && ['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+            previewUrl = URL.createObjectURL(file);
+        }
+        const source = removePhoto?.checked ? '' : (previewUrl || preview.dataset.originalSrc);
+        if (source) preview.src = source;
+        else preview.removeAttribute('src');
+        preview.hidden = !source;
+        fallback.hidden = !!source;
+        selectedFile.textContent = file ? t('Foto dipilih: :filename', { filename: file.name }) : '';
+    };
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length && removePhoto) removePhoto.checked = false;
+        updatePreview();
+    });
+    removePhoto?.addEventListener('change', () => {
+        if (removePhoto.checked) fileInput.value = '';
+        updatePreview();
+    });
+    updatePreview();
+
+    const email = form.querySelector('[name="email"]');
+    const password = form.querySelector('[name="current_password"]');
+    const requirePassword = () => {
+        password.required = email.value.trim().toLowerCase() !== email.dataset.currentEmail.toLowerCase();
+    };
+    email.addEventListener('input', requirePassword);
+    requirePassword();
 }
 
 // Hindari pengiriman ganda dan pulihkan tombol saat kembali lewat browser.

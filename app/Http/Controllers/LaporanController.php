@@ -82,9 +82,11 @@ class LaporanController extends Controller
         $laporan->lokasi = $request->validated('lokasi');
         $laporan->deskripsi = $request->validated('deskripsi');
         $laporan->user_id = $request->user()->id;
+        $laporan->latitude = $request->validated('latitude');
+        $laporan->longitude = $request->validated('longitude');
         $laporan->save();
 
-        return to_route('laporan.index')->with('success', 'Laporan berhasil dikirim. Kamu bisa memantau statusnya di sini.');
+        return to_route('laporan.index')->with('success', __('Laporan berhasil dikirim. Kamu bisa memantau statusnya di sini.'));
     }
 
     public function show(Laporan $laporan): View
@@ -104,9 +106,11 @@ class LaporanController extends Controller
         $laporan->judul = $request->validated('judul');
         $laporan->lokasi = $request->validated('lokasi');
         $laporan->deskripsi = $request->validated('deskripsi');
+        $laporan->latitude = $request->validated('latitude', $laporan->latitude);
+        $laporan->longitude = $request->validated('longitude', $laporan->longitude);
         $laporan->save();
 
-        return to_route('laporan.show', $laporan)->with('success', 'Perubahan laporan berhasil disimpan.');
+        return to_route('laporan.show', $laporan)->with('success', __('Perubahan laporan berhasil disimpan.'));
     }
 
     public function destroy(Laporan $laporan): RedirectResponse
@@ -114,7 +118,7 @@ class LaporanController extends Controller
         Gate::authorize('delete', $laporan);
         $laporan->delete();
 
-        return to_route('laporan.index')->with('success', 'Laporan berhasil dihapus.');
+        return to_route('laporan.index')->with('success', __('Laporan berhasil dihapus.'));
     }
 
     public function updateStatus(Request $request, Laporan $laporan): RedirectResponse
@@ -140,11 +144,11 @@ class LaporanController extends Controller
 
         if ($jumlahDiperbarui === 0) {
             return $redirect->withErrors([
-                'status' => 'Perubahan tidak sesuai urutan atau status sudah diperbarui. Periksa status terbaru laporan.',
+                'status' => __('Perubahan tidak sesuai urutan atau status sudah diperbarui. Periksa status terbaru laporan.'),
             ]);
         }
 
-        return $redirect->with('success', 'Status laporan berhasil diperbarui menjadi '.$statusBaru.'.');
+        return $redirect->with('success', __('Status laporan berhasil diperbarui menjadi :status.', ['status' => __($statusBaru)]));
     }
 
     public function admin(): View
@@ -153,6 +157,10 @@ class LaporanController extends Controller
             'counts' => $this->statusCounts(),
             'userCount' => User::query()->where('is_admin', false)->count(),
             'reports' => Laporan::query()->with('user')->latest('id')->limit(6)->get(),
+            'queue' => Laporan::query()->with('user')
+                ->whereIn('status', ['Baru', 'Ditangani'])
+                ->orderByRaw("CASE status WHEN 'Baru' THEN 0 ELSE 1 END")
+                ->oldest('id')->limit(5)->get(),
         ]);
     }
 

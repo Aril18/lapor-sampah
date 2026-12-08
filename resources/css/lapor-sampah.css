@@ -338,7 +338,7 @@ img {
 
 .hero-visual {
     position: relative;
-    padding-bottom: 48px;
+    padding-bottom: 0;
 }
 
 .photo-frame {
@@ -368,7 +368,7 @@ img {
 .hero-summary {
     position: relative;
     z-index: 2;
-    margin: -40px 20px -48px;
+    margin: 20px 0 0;
     padding: 20px;
     background: white;
     border-radius: 15px;

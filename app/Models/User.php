@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
-    protected $attributes = ['is_admin' => false];
+    protected $attributes = ['is_admin' => false, 'preferred_locale' => 'id'];
 
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;

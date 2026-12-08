@@ -24,13 +24,13 @@ class AuthController extends Controller
         $input = $request->validate([
             'email' => ['required', 'string', 'email', 'max:255'],
             'password' => ['required', 'string'],
-        ], ['required' => ':attribute perlu diisi.', 'email.email' => 'Masukkan alamat email yang valid.']);
+        ], ['required' => __(':attribute perlu diisi.'), 'email.email' => __('Masukkan alamat email yang valid.')]);
         $email = Str::lower($input['email']);
         $key = 'login:'.sha1($email.'|'.$request->ip());
 
         if (RateLimiter::tooManyAttempts($key, 5)) {
             throw ValidationException::withMessages([
-                'email' => 'Terlalu banyak percobaan. Coba lagi dalam '.RateLimiter::availableIn($key).' detik.',
+                'email' => __('Terlalu banyak percobaan. Coba lagi dalam :seconds detik.', ['seconds' => RateLimiter::availableIn($key)]),
             ]);
         }
 
@@ -39,7 +39,7 @@ class AuthController extends Controller
 
         if (! Auth::attempt(['email' => $storedEmail, 'password' => $input['password']], $request->boolean('remember'))) {
             RateLimiter::hit($key, 60);
-            throw ValidationException::withMessages(['email' => 'Email atau password belum sesuai.']);
+            throw ValidationException::withMessages(['email' => __('Email atau password belum sesuai.')]);
         }
 
         RateLimiter::clear($key);
@@ -60,16 +60,16 @@ class AuthController extends Controller
             'email' => ['required', 'string', 'email', 'max:255'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], [
-            'required' => ':attribute perlu diisi.',
-            'email.email' => 'Masukkan alamat email yang valid.',
-            'max' => ':attribute maksimal :max karakter.',
-            'password.min' => 'Password minimal 8 karakter.',
-            'password.confirmed' => 'Konfirmasi password belum sama.',
-        ], ['name' => 'Nama', 'email' => 'Email', 'password' => 'Password']);
+            'required' => __(':attribute perlu diisi.'),
+            'email.email' => __('Masukkan alamat email yang valid.'),
+            'max' => __(':attribute maksimal :max karakter.'),
+            'password.min' => __('Password minimal 8 karakter.'),
+            'password.confirmed' => __('Konfirmasi password belum sama.'),
+        ], ['name' => __('Nama'), 'email' => __('Email'), 'password' => __('Password')]);
         $email = Str::lower($input['email']);
 
         if (User::query()->whereRaw('LOWER(email) = ?', [$email])->exists()) {
-            throw ValidationException::withMessages(['email' => 'Email ini sudah terdaftar. Silakan masuk.']);
+            throw ValidationException::withMessages(['email' => __('Email ini sudah terdaftar. Silakan masuk.')]);
         }
 
         $user = new User;
@@ -77,22 +77,25 @@ class AuthController extends Controller
         $user->email = $email;
         $user->password = $input['password'];
         $user->is_admin = false;
+        $user->preferred_locale = app()->getLocale();
         try {
             $user->save();
         } catch (UniqueConstraintViolationException) {
-            throw ValidationException::withMessages(['email' => 'Email ini sudah terdaftar. Silakan masuk.']);
+            throw ValidationException::withMessages(['email' => __('Email ini sudah terdaftar. Silakan masuk.')]);
         }
         Auth::login($user);
         $request->session()->regenerate();
 
-        return to_route('laporan.index')->with('success', 'Akun berhasil dibuat. Selamat datang, '.$user->name.'.');
+        return to_route('laporan.index')->with('success', __('Akun berhasil dibuat. Selamat datang, :name.', ['name' => $user->name]));
     }
 
     public function logout(Request $request): RedirectResponse
     {
+        $locale = app()->getLocale();
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+        $request->session()->put('locale', $locale);
 
         return to_route('beranda');
     }
