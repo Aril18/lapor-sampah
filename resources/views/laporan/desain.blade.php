@@ -507,7 +507,7 @@
         </p>
 
         <div class="hero-aksi">
-            <a href="#form-laporan" class="tombol hero-tombol-utama">
+           <a href="{{ route('laporan.create') }}" class="tombol hero-tombol-utama">
                 Buat laporan
                 <span aria-hidden="true">&rarr;</span>
             </a>

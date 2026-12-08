@@ -2,40 +2,124 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\LaporanRequest;
 use App\Models\Laporan;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Database\Eloquent\Builder;
+use App\Models\User;
 use Illuminate\View\View;
 
 class LaporanController extends Controller
 {
-    public function index(): View
+    public function home(Request $request): View
     {
-        $laporans = Laporan::query()->latest('id')->get();
+        $query = Laporan::query();
+        if ($request->user()) {
+            $query->visibleTo($request->user());
+        }
 
-        return view('laporan.desain', ['laporans' => $laporans]);
+        return view('beranda', [
+            'counts' => $this->statusCounts(clone $query),
+            'latestReports' => $request->user() ? $query->latest('id')->limit(3)->get() : collect(),
+        ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function index(Request $request): View
     {
-        $isian = $request->validate([
-            'judul' => ['required', 'string', 'max:255'],
-            'lokasi' => ['required', 'string', 'max:255'],
-            'deskripsi' => ['required', 'string'],
+        $filters = $request->validate([
+            'q' => ['nullable', 'string', 'max:255'],
+            'status' => ['nullable', Rule::in(['Baru', 'Ditangani', 'Selesai'])],
+            'sort' => ['nullable', Rule::in(['terbaru', 'terlama', 'diperbarui'])],
+            'page' => ['nullable', 'integer', 'min:1'],
         ]);
+        $search = trim($filters['q'] ?? '');
+        $status = $filters['status'] ?? '';
+        $sort = $filters['sort'] ?? 'terbaru';
+        $query = Laporan::query()->visibleTo($request->user());
+        $counts = $this->statusCounts(clone $query);
 
+        if ($search !== '') {
+            $query->where(function ($query) use ($search) {
+                $query->where('judul', 'like', '%'.$search.'%')
+                    ->orWhere('lokasi', 'like', '%'.$search.'%')
+                    ->orWhere('deskripsi', 'like', '%'.$search.'%');
+            });
+        }
+
+        if ($status !== '') {
+            $query->where('status', $status);
+        }
+
+        match ($sort) {
+            'terlama' => $query->oldest('id'),
+            'diperbarui' => $query->latest('updated_at')->latest('id'),
+            default => $query->latest('id'),
+        };
+
+        return view('laporan.index', [
+            'laporans' => $query->paginate(8)->withQueryString(),
+            'counts' => $counts,
+            'search' => $search,
+            'status' => $status,
+            'sort' => $sort,
+        ]);
+    }
+
+    public function create(): View
+    {
+        Gate::authorize('create', Laporan::class);
+        return view('laporan.buat', ['laporan' => new Laporan]);
+    }
+
+    public function store(LaporanRequest $request): RedirectResponse
+    {
         $laporan = new Laporan;
-        $laporan->judul = $isian['judul'];
-        $laporan->lokasi = $isian['lokasi'];
-        $laporan->deskripsi = $isian['deskripsi'];
+        $laporan->judul = $request->validated('judul');
+        $laporan->lokasi = $request->validated('lokasi');
+        $laporan->deskripsi = $request->validated('deskripsi');
+        $laporan->user_id = $request->user()->id;
         $laporan->save();
 
-        return to_route('laporan.index')->with('success', 'Laporan berhasil disimpan.');
+        return to_route('laporan.index')->with('success', 'Laporan berhasil dikirim. Kamu bisa memantau statusnya di sini.');
+    }
+
+    public function show(Laporan $laporan): View
+    {
+        Gate::authorize('view', $laporan);
+        return view('laporan.detail', ['laporan' => $laporan]);
+    }
+
+    public function edit(Laporan $laporan): View
+    {
+        Gate::authorize('update', $laporan);
+        return view('laporan.edit', ['laporan' => $laporan]);
+    }
+
+    public function update(LaporanRequest $request, Laporan $laporan): RedirectResponse
+    {
+        $laporan->judul = $request->validated('judul');
+        $laporan->lokasi = $request->validated('lokasi');
+        $laporan->deskripsi = $request->validated('deskripsi');
+        $laporan->save();
+
+        return to_route('laporan.show', $laporan)->with('success', 'Perubahan laporan berhasil disimpan.');
+    }
+
+    public function destroy(Laporan $laporan): RedirectResponse
+    {
+        Gate::authorize('delete', $laporan);
+        $laporan->delete();
+
+        return to_route('laporan.index')->with('success', 'Laporan berhasil dihapus.');
     }
 
     public function updateStatus(Request $request, Laporan $laporan): RedirectResponse
     {
+        Gate::authorize('updateStatus', $laporan);
         $statusSebelumnya = [
             'Ditangani' => 'Baru',
             'Selesai' => 'Ditangani',
@@ -45,6 +129,9 @@ class LaporanController extends Controller
             'status' => ['required', 'string', Rule::in(array_keys($statusSebelumnya))],
         ]);
         $statusBaru = $isian['status'];
+        $redirect = $request->input('return_to') === 'detail'
+            ? to_route('laporan.show', $laporan)
+            : to_route('laporan.index');
 
         $jumlahDiperbarui = Laporan::query()
             ->whereKey($laporan->getKey())
@@ -52,11 +139,25 @@ class LaporanController extends Controller
             ->update(['status' => $statusBaru]);
 
         if ($jumlahDiperbarui === 0) {
-            return to_route('laporan.index')->withErrors([
-                'status' => 'Perubahan status tidak sesuai urutan. Periksa status terbaru laporan.',
+            return $redirect->withErrors([
+                'status' => 'Perubahan tidak sesuai urutan atau status sudah diperbarui. Periksa status terbaru laporan.',
             ]);
         }
 
-        return to_route('laporan.index')->with('success', 'Status laporan berhasil diperbarui.');
+        return $redirect->with('success', 'Status laporan berhasil diperbarui menjadi '.$statusBaru.'.');
+    }
+
+    public function admin(): View
+    {
+        return view('admin.dashboard', [
+            'counts' => $this->statusCounts(),
+            'userCount' => User::query()->where('is_admin', false)->count(),
+            'reports' => Laporan::query()->with('user')->latest('id')->limit(6)->get(),
+        ]);
+    }
+
+    private function statusCounts(?Builder $query = null): Collection
+    {
+        return ($query ?? Laporan::query())->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
     }
 }

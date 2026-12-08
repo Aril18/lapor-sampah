@@ -1,14 +1,26 @@
 <?php
 
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
-Route::view('/laporan/buat', 'laporan.buat')->name('laporan.create');
-
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', [LaporanController::class, 'home'])->name('beranda');
+Route::middleware('guest')->group(function () {
+    Route::get('/masuk', [AuthController::class, 'login'])->name('login');
+    Route::post('/masuk', [AuthController::class, 'authenticate'])->name('login.store');
+    Route::get('/daftar', [AuthController::class, 'register'])->name('register');
+    Route::post('/daftar', [AuthController::class, 'store'])->middleware('throttle:6,1')->name('register.store');
 });
 
-Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
-Route::post('/laporan', [LaporanController::class, 'store'])->name('laporan.store');
-Route::patch('/laporan/{laporan}/status', [LaporanController::class, 'updateStatus'])
-    ->name('laporan.update-status');
+Route::middleware('auth')->group(function () {
+    Route::post('/keluar', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/admin', [LaporanController::class, 'admin'])->middleware('can:access-admin')->name('admin.dashboard');
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+    Route::get('/laporan/buat', [LaporanController::class, 'create'])->name('laporan.create');
+    Route::post('/laporan', [LaporanController::class, 'store'])->name('laporan.store');
+    Route::get('/laporan/{laporan}', [LaporanController::class, 'show'])->name('laporan.show');
+    Route::get('/laporan/{laporan}/edit', [LaporanController::class, 'edit'])->name('laporan.edit');
+    Route::put('/laporan/{laporan}', [LaporanController::class, 'update'])->name('laporan.update');
+    Route::delete('/laporan/{laporan}', [LaporanController::class, 'destroy'])->name('laporan.destroy');
+    Route::patch('/laporan/{laporan}/status', [LaporanController::class, 'updateStatus'])
+        ->name('laporan.update-status');
+});
