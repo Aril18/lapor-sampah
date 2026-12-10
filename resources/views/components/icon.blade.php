@@ -18,6 +18,7 @@
         'logout' => ['M9 4H4v16h5m6-13 5 5-5 5m-6-5h11'],
         'search' => ['M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6'],
         'spark' => ['m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z'],
+        'camera' => ['M3 6h4l2-3h6l2 3h4v15H3Z', 'M16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z'],
     ];
 @endphp
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" {{ $attributes->class(['ui-icon']) }}>

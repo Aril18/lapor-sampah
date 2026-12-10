@@ -1,0 +1,23 @@
+/* Pratinjau dan foto bukti laporan. */
+.report-photo-upload { border: 1px dashed #d5dfc9; border-radius: 15px; overflow: hidden; background: #f8faf4; }
+.report-photo-placeholder { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 26px 22px 10px; text-align: center; }
+.report-photo-placeholder p { font-size: 12px; color: var(--muted); line-height: 1.8; }
+.report-photo-preview { padding: 18px 18px 0; }
+.report-photo-preview img { display: block; width: 100%; max-height: 310px; object-fit: contain; border-radius: 12px; background: #edf1e7; }
+.report-photo-controls { padding: 20px; text-align: center; overflow-wrap: anywhere; }
+.report-photo-controls .field-hint { font-size: 11px; }
+.report-photo-controls .checkbox-field { justify-content: center; font-size: 12px; margin-bottom: 0; }
+.evidence-input:focus-visible + label { outline: 3px solid var(--forest); outline-offset: 4px; }
+.report-evidence { margin-top: 28px; }
+.report-evidence h2 { font-size: 18px; font-weight: 600; }
+.report-evidence figure { margin: 18px 0 0; border: 1px solid #e0e7d8; border-radius: 15px; overflow: hidden; background: #f7f9f2; }
+.report-evidence figure img { display: block; width: 100%; max-height: 520px; object-fit: contain; }
+.report-evidence figcaption { padding: 13px 18px; background: white; border-top: 1px solid var(--line); }
+.report-evidence .text-link { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; }
+.report-evidence .text-link .ui-icon { width: 16px; height: 16px; }
+.evidence-empty { margin-top: 13px; padding: 18px; border: 1px dashed #dce4d4; border-radius: 12px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.report-row-icon.has-evidence { overflow: hidden; }
+.report-row-icon.has-evidence img { width: 100%; height: 100%; object-fit: cover; }
+
+.report-photo-placeholder .settings-section-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: #eef4e6; color: #567349; }
+.report-evidence .detail-section-title { display: flex; align-items: center; gap: 9px; }

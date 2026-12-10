@@ -4,14 +4,19 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\LaporanRequest;
 use App\Models\Laporan;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
-use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Database\Eloquent\Builder;
-use App\Models\User;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+use Throwable;
 
 class LaporanController extends Controller
 {
@@ -72,6 +77,7 @@ class LaporanController extends Controller
     public function create(): View
     {
         Gate::authorize('create', Laporan::class);
+
         return view('laporan.buat', ['laporan' => new Laporan]);
     }
 
@@ -84,7 +90,16 @@ class LaporanController extends Controller
         $laporan->user_id = $request->user()->id;
         $laporan->latitude = $request->validated('latitude');
         $laporan->longitude = $request->validated('longitude');
-        $laporan->save();
+        $photoPath = $this->storePhoto($request);
+        $laporan->photo_path = $photoPath;
+        try {
+            $laporan->save();
+        } catch (Throwable $exception) {
+            if ($photoPath) {
+                Storage::disk('local')->delete($photoPath);
+            }
+            throw $exception;
+        }
 
         return to_route('laporan.index')->with('success', __('Laporan berhasil dikirim. Kamu bisa memantau statusnya di sini.'));
     }
@@ -92,23 +107,59 @@ class LaporanController extends Controller
     public function show(Laporan $laporan): View
     {
         Gate::authorize('view', $laporan);
+
         return view('laporan.detail', ['laporan' => $laporan]);
     }
 
     public function edit(Laporan $laporan): View
     {
         Gate::authorize('update', $laporan);
+
         return view('laporan.edit', ['laporan' => $laporan]);
+    }
+
+    public function photo(Laporan $laporan): StreamedResponse
+    {
+        Gate::authorize('view', $laporan);
+        abort_unless($laporan->photo_path && Storage::disk('local')->exists($laporan->photo_path), 404);
+
+        return Storage::disk('local')->response($laporan->photo_path, null, [
+            'Cache-Control' => 'private, no-store',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     public function update(LaporanRequest $request, Laporan $laporan): RedirectResponse
     {
-        $laporan->judul = $request->validated('judul');
-        $laporan->lokasi = $request->validated('lokasi');
-        $laporan->deskripsi = $request->validated('deskripsi');
-        $laporan->latitude = $request->validated('latitude', $laporan->latitude);
-        $laporan->longitude = $request->validated('longitude', $laporan->longitude);
-        $laporan->save();
+        $photoPath = $this->storePhoto($request);
+        try {
+            $oldPhoto = DB::transaction(function () use ($request, $laporan, $photoPath) {
+                $report = Laporan::query()->lockForUpdate()->findOrFail($laporan->id);
+                Gate::authorize('update', $report);
+                $oldPath = $report->photo_path;
+                $report->judul = $request->validated('judul');
+                $report->lokasi = $request->validated('lokasi');
+                $report->deskripsi = $request->validated('deskripsi');
+                $report->latitude = $request->validated('latitude', $report->latitude);
+                $report->longitude = $request->validated('longitude', $report->longitude);
+                if ($photoPath) {
+                    $report->photo_path = $photoPath;
+                } elseif ($request->boolean('remove_photo')) {
+                    $report->photo_path = null;
+                }
+                $report->save();
+
+                return $oldPath !== $report->photo_path ? $oldPath : null;
+            }, 3);
+        } catch (Throwable $exception) {
+            if ($photoPath) {
+                Storage::disk('local')->delete($photoPath);
+            }
+            throw $exception;
+        }
+        if ($oldPhoto) {
+            Storage::disk('local')->delete($oldPhoto);
+        }
 
         return to_route('laporan.show', $laporan)->with('success', __('Perubahan laporan berhasil disimpan.'));
     }
@@ -116,7 +167,17 @@ class LaporanController extends Controller
     public function destroy(Laporan $laporan): RedirectResponse
     {
         Gate::authorize('delete', $laporan);
-        $laporan->delete();
+        $photoPath = DB::transaction(function () use ($laporan) {
+            $report = Laporan::query()->lockForUpdate()->findOrFail($laporan->id);
+            Gate::authorize('delete', $report);
+            $path = $report->photo_path;
+            $report->delete();
+
+            return $path;
+        }, 3);
+        if ($photoPath) {
+            Storage::disk('local')->delete($photoPath);
+        }
 
         return to_route('laporan.index')->with('success', __('Laporan berhasil dihapus.'));
     }
@@ -162,6 +223,19 @@ class LaporanController extends Controller
                 ->orderByRaw("CASE status WHEN 'Baru' THEN 0 ELSE 1 END")
                 ->oldest('id')->limit(5)->get(),
         ]);
+    }
+
+    private function storePhoto(LaporanRequest $request): ?string
+    {
+        if (! $request->hasFile('foto')) {
+            return null;
+        }
+        $path = $request->file('foto')->store('report-photos', 'local');
+        if ($path === false) {
+            throw ValidationException::withMessages(['foto' => __('Foto belum bisa disimpan. Coba lagi.')]);
+        }
+
+        return $path;
     }
 
     private function statusCounts(?Builder $query = null): Collection

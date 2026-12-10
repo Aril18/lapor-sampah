@@ -16,7 +16,7 @@
             </aside>
             <section class="form-panel" aria-labelledby="create-title" data-reveal>
                 <div class="form-panel-heading"><h2 id="create-title">{{ __('Buat laporan') }}</h2><p>{{ __('Semua kolom perlu diisi.') }}</p></div>
-                <form method="POST" action="{{ route('laporan.store') }}" data-prevent-double>
+                <form method="POST" action="{{ route('laporan.store') }}" enctype="multipart/form-data" data-prevent-double>
                     @csrf
                     @include('laporan._form')
                     <div class="form-actions">

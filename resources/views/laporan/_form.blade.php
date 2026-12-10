@@ -2,7 +2,7 @@
     <div class="notice notice-error" role="alert">
         <strong>{{ __('Ada isian yang perlu diperiksa.') }}</strong>
         <ul>
-            @foreach(['judul', 'lokasi', 'latitude', 'longitude', 'deskripsi'] as $field)
+            @foreach(['judul', 'lokasi', 'latitude', 'longitude', 'deskripsi', 'foto'] as $field)
                 @error($field)<li><a href="#{{ $field }}">{{ $message }}</a></li>@enderror
             @endforeach
         </ul>
@@ -37,3 +37,5 @@
     <p id="deskripsi-hint" class="field-hint">{{ __('Keterangan yang jelas membantu memahami penanganan yang diperlukan.') }}</p>
     @error('deskripsi')<p class="field-error" id="deskripsi-error">{{ $message }}</p>@enderror
 </div>
+
+@include('laporan._photo-picker')

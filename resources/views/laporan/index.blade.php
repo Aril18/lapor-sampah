@@ -68,7 +68,7 @@
 
             @forelse($laporans as $laporan)
                 <article class="directory-row">
-                    <div class="report-row-icon"><x-icon name="pin"/></div>
+                    <div class="report-row-icon @if($laporan->photo_path) has-evidence @endif">@if($laporan->photo_path)<img src="{{ $laporan->photoUrl() }}" alt="" loading="lazy">@else<x-icon name="pin"/>@endif</div>
                     <div class="row-content">
                         <h3><a href="{{ route('laporan.show', $laporan) }}">{{ $laporan->judul }}</a></h3>
                         <p>{{ $laporan->lokasi }}</p>

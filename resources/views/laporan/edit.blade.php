@@ -11,7 +11,7 @@
             </aside>
             <section class="form-panel" aria-labelledby="edit-title" data-reveal>
                 <div class="form-panel-heading"><h2 id="edit-title">{{ __('Edit laporan') }}</h2><p>{{ __('Periksa kembali informasi sebelum menyimpan.') }}</p></div>
-                <form method="POST" action="{{ route('laporan.update', $laporan) }}" data-prevent-double>
+                <form method="POST" action="{{ route('laporan.update', $laporan) }}" enctype="multipart/form-data" data-prevent-double>
                     @csrf
                     @method('PUT')
                     @include('laporan._form')

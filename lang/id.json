@@ -295,5 +295,18 @@
     "Buka seluruh laporan": "Buka seluruh laporan",
     "GAMBARAN KESELURUHAN": "GAMBARAN KESELURUHAN",
     "Ringkasan penanganan": "Ringkasan penanganan",
-    ":done dari :total laporan telah selesai.": ":done dari :total laporan telah selesai."
+    ":done dari :total laporan telah selesai.": ":done dari :total laporan telah selesai.",
+    "Foto bukti sampah": "Foto bukti sampah",
+    "Pratinjau foto bukti": "Pratinjau foto bukti",
+    "Tambahkan foto agar kondisi sampah lebih jelas.": "Tambahkan foto agar kondisi sampah lebih jelas.",
+    "Pilih foto sampah": "Pilih foto sampah",
+    "Foto disimpan bersama laporan.": "Foto disimpan bersama laporan.",
+    "Pilih kembali foto jika pengiriman sebelumnya gagal.": "Pilih kembali foto jika pengiriman sebelumnya gagal.",
+    "Hapus foto bukti": "Hapus foto bukti",
+    "Foto bukti untuk :title": "Foto bukti untuk :title",
+    "Buka foto di tab baru": "Buka foto di tab baru",
+    "Belum ada foto bukti pada laporan ini.": "Belum ada foto bukti pada laporan ini.",
+    "Foto gagal diunggah. Periksa ukuran file dan coba lagi.": "Foto gagal diunggah. Periksa ukuran file dan coba lagi.",
+    "Foto maksimal 2 MB.": "Foto maksimal 2 MB.",
+    "Gunakan foto JPG, PNG, atau WebP.": "Gunakan foto JPG, PNG, atau WebP."
 }

@@ -18,6 +18,17 @@
                     <div><dt>{{ __('Dilaporkan') }}</dt><dd><time datetime="{{ $laporan->created_at->toIso8601String() }}">{{ $laporan->created_at->timezone('Asia/Makassar')->locale(app()->getLocale())->translatedFormat('d F Y, H:i') }}</time></dd></div>
                     <div><dt>{{ __('Terakhir diperbarui') }}</dt><dd><time datetime="{{ $laporan->updated_at->toIso8601String() }}">{{ $laporan->updated_at->timezone('Asia/Makassar')->locale(app()->getLocale())->translatedFormat('d F Y, H:i') }}</time></dd></div>
                 </dl>
+                <section class="report-evidence" aria-labelledby="evidence-title">
+                    <h2 id="evidence-title" class="detail-section-title"><x-icon name="camera"/>{{ __('Foto bukti sampah') }}</h2>
+                    @if($laporan->photo_path)
+                        <figure>
+                            <a href="{{ $laporan->photoUrl() }}" target="_blank" rel="noopener noreferrer"><img src="{{ $laporan->photoUrl() }}" alt="{{ __('Foto bukti untuk :title', ['title' => $laporan->judul]) }}" loading="lazy"></a>
+                            <figcaption><a class="text-link" href="{{ $laporan->photoUrl() }}" target="_blank" rel="noopener noreferrer">{{ __('Buka foto di tab baru') }}<x-icon name="arrow-up-right"/></a></figcaption>
+                        </figure>
+                    @else
+                        <p class="evidence-empty">{{ __('Belum ada foto bukti pada laporan ini.') }}</p>
+                    @endif
+                </section>
                 <div class="detail-description"><h2>{{ __('Kondisi yang dilaporkan') }}</h2><p>{{ $laporan->deskripsi }}</p></div>
                 <section class="report-map-panel" aria-labelledby="map-title">
                     <h2 id="map-title">{{ __('Titik lokasi sampah') }}</h2>

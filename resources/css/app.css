@@ -5,6 +5,7 @@
 @import './pengaturan.css';
 @import './admin.css';
 @import './visual.css';
+@import './foto-laporan.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

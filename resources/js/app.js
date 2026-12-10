@@ -1,5 +1,6 @@
 import './bootstrap';
 import { t } from './i18n';
+import './foto-laporan';
 
 if (document.querySelector('[data-map-picker], [data-report-map]')) {
     import('./peta').catch(() => {

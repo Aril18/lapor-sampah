@@ -295,5 +295,18 @@
     "Buka seluruh laporan": "Open all reports",
     "GAMBARAN KESELURUHAN": "AT A GLANCE",
     "Ringkasan penanganan": "Handling overview",
-    ":done dari :total laporan telah selesai.": ":done of :total reports completed."
+    ":done dari :total laporan telah selesai.": ":done of :total reports completed.",
+    "Foto bukti sampah": "Waste evidence photo",
+    "Pratinjau foto bukti": "Evidence photo preview",
+    "Tambahkan foto agar kondisi sampah lebih jelas.": "Add a photo to show the waste more clearly.",
+    "Pilih foto sampah": "Choose waste photo",
+    "Foto disimpan bersama laporan.": "The photo is saved when you save the report.",
+    "Pilih kembali foto jika pengiriman sebelumnya gagal.": "Select the photo again if the previous submission failed.",
+    "Hapus foto bukti": "Remove evidence photo",
+    "Foto bukti untuk :title": "Evidence photo for :title",
+    "Buka foto di tab baru": "Open photo in a new tab",
+    "Belum ada foto bukti pada laporan ini.": "No evidence photo has been added to this report.",
+    "Foto gagal diunggah. Periksa ukuran file dan coba lagi.": "The photo could not be uploaded. Check the file size and try again.",
+    "Foto maksimal 2 MB.": "Photo must not exceed 2 MB.",
+    "Gunakan foto JPG, PNG, atau WebP.": "Use a JPG, PNG, or WebP photo."
 }

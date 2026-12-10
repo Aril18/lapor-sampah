@@ -295,5 +295,18 @@
     "Buka seluruh laporan": "打开所有报告",
     "GAMBARAN KESELURUHAN": "整体概况",
     "Ringkasan penanganan": "处理概览",
-    ":done dari :total laporan telah selesai.": "共:total条报告，已完成:done条。"
+    ":done dari :total laporan telah selesai.": "共:total条报告，已完成:done条。",
+    "Foto bukti sampah": "垃圾现场照片",
+    "Pratinjau foto bukti": "现场照片预览",
+    "Tambahkan foto agar kondisi sampah lebih jelas.": "添加照片，更清楚地展示垃圾情况。",
+    "Pilih foto sampah": "选择垃圾照片",
+    "Foto disimpan bersama laporan.": "照片将随报告一起保存。",
+    "Pilih kembali foto jika pengiriman sebelumnya gagal.": "如果上次提交失败，请重新选择照片。",
+    "Hapus foto bukti": "删除现场照片",
+    "Foto bukti untuk :title": ":title的现场照片",
+    "Buka foto di tab baru": "在新标签页打开照片",
+    "Belum ada foto bukti pada laporan ini.": "此报告尚未添加现场照片。",
+    "Foto gagal diunggah. Periksa ukuran file dan coba lagi.": "照片上传失败。请检查文件大小后重试。",
+    "Foto maksimal 2 MB.": "照片不能超过2MB。",
+    "Gunakan foto JPG, PNG, atau WebP.": "请使用JPG、PNG或WebP格式的照片。"
 }
