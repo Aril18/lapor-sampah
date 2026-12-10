@@ -312,5 +312,6 @@
     "Foto bukti untuk :title": "「:title」の証拠写真",
     "Buka foto di tab baru": "新しいタブで写真を開く",
     "Belum ada foto bukti pada laporan ini.": "この報告には証拠写真がまだありません。",
-    "Foto gagal diunggah. Periksa ukuran file dan coba lagi.": "写真をアップロードできませんでした。サイズを確認して再試行してください。"
+    "Foto gagal diunggah. Periksa ukuran file dan coba lagi.": "写真をアップロードできませんでした。サイズを確認して再試行してください。",
+    "Aktifkan JavaScript untuk menggunakan halaman ini.": "このページを使うにはJavaScriptを有効にしてください。"
 }

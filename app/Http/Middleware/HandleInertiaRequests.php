@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Illuminate\Http\Request;
+use Inertia\Middleware;
+
+class HandleInertiaRequests extends Middleware
+{
+    protected $rootView = 'react';
+
+    public function share(Request $request): array
+    {
+        return [
+            ...parent::share($request),
+            'locale' => app()->getLocale(),
+            'translations' => fn () => json_decode(
+                file_get_contents(lang_path(app()->getLocale().'.json')),
+                true,
+                flags: JSON_THROW_ON_ERROR,
+            ),
+            'urls' => [
+                'home' => route('beranda'),
+                'login' => route('login'),
+                'register' => route('register'),
+                'loginStore' => route('login.store'),
+                'registerStore' => route('register.store'),
+                'banjarImage' => asset('images/banjar.jpg'),
+            ],
+        ];
+    }
+}

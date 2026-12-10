@@ -57,3 +57,19 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Migrasi React bertahap
+
+Proyek Lapor Sampah memakai Laravel 12, SQLite, dan Tailwind CSS.
+Fondasi React dipasang dengan Inertia agar controller, autentikasi, dan database Laravel tetap terhubung.
+
+- Halaman React berada di resources/js/Pages/.
+- Titik masuk React berada di resources/js/react.jsx.
+- Pembungkus HTML React berada di resources/views/react.blade.php.
+- Data bahasa dan URL dibagikan lewat app/Http/Middleware/HandleInertiaRequests.php.
+- Halaman Blade dapat dimigrasikan satu per satu. Middleware Inertia dipasang pada rute yang sudah dimigrasikan.
+
+Setelah mengubah tampilan, jalankan npm run build.
+Jalankan pemeriksaan backend dengan php artisan test.
+
+Setiap fitur atau tahap migrasi disimpan dalam commit tersendiri.
