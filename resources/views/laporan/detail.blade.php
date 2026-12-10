@@ -6,7 +6,7 @@
         $currentStep = array_search($laporan->status, $statuses, true);
         $nextStatus = ['Baru' => 'Ditangani', 'Ditangani' => 'Selesai'][$laporan->status] ?? null;
     @endphp
-    <div class="container app-page">
+    <div class="container app-page feature-page report-details">
         <nav class="breadcrumbs" aria-label="{{ __('Jejak halaman') }}"><a href="{{ route('laporan.index') }}">{{ __('Daftar laporan') }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ __('Detail laporan') }}</span></nav>
         <div class="detail-grid">
             <article class="detail-panel" data-reveal>
@@ -31,7 +31,7 @@
                 </section>
                 <div class="detail-description"><h2>{{ __('Kondisi yang dilaporkan') }}</h2><p>{{ $laporan->deskripsi }}</p></div>
                 <section class="report-map-panel" aria-labelledby="map-title">
-                    <h2 id="map-title">{{ __('Titik lokasi sampah') }}</h2>
+                    <h2 id="map-title" class="detail-section-title"><x-icon name="pin"/>{{ __('Titik lokasi sampah') }}</h2>
                     @if($laporan->latitude !== null && $laporan->longitude !== null)
                         <div class="report-map" data-report-map data-latitude="{{ $laporan->latitude }}" data-longitude="{{ $laporan->longitude }}" aria-label="{{ __('Titik lokasi laporan pada peta') }}"></div>
                         <p class="map-feedback" data-map-feedback role="status">{{ __('Titik yang dipilih pelapor.') }}</p>
@@ -48,7 +48,7 @@
                 @endif
             </article>
             <aside class="status-panel" aria-labelledby="progress-title" data-reveal>
-                <p class="eyebrow">{{ __('PERKEMBANGAN') }}</p><h2 id="progress-title">{{ __('Status penanganan') }}</h2>
+                <span class="settings-section-icon"><x-icon name="activity"/></span><p class="eyebrow">{{ __('PERKEMBANGAN') }}</p><h2 id="progress-title">{{ __('Status penanganan') }}</h2>
                 <ol class="progress-list">
                     @foreach($statuses as $step => $status)
                         <li class="{{ $currentStep !== false && $step <= $currentStep ? 'step-reached' : '' }}" @if($status === $laporan->status) aria-current="step" @endif>

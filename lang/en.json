@@ -296,6 +296,12 @@
     "GAMBARAN KESELURUHAN": "AT A GLANCE",
     "Ringkasan penanganan": "Handling overview",
     ":done dari :total laporan telah selesai.": ":done of :total reports completed.",
+    "Profil tersimpan": "Profile saved",
+    "Perubahan belum disimpan": "Unsaved changes",
+    "Pilih foto lalu tekan Simpan profil untuk menerapkannya.": "Choose a photo, then press Save profile to apply it.",
+    "Perubahan diterapkan setelah disimpan.": "Changes take effect after saving.",
+    "Foto maksimal 2 MB.": "Photo must not exceed 2 MB.",
+    "Gunakan foto JPG, PNG, atau WebP.": "Use a JPG, PNG, or WebP photo.",
     "Foto bukti sampah": "Waste evidence photo",
     "Pratinjau foto bukti": "Evidence photo preview",
     "Tambahkan foto agar kondisi sampah lebih jelas.": "Add a photo to show the waste more clearly.",
@@ -306,7 +312,5 @@
     "Foto bukti untuk :title": "Evidence photo for :title",
     "Buka foto di tab baru": "Open photo in a new tab",
     "Belum ada foto bukti pada laporan ini.": "No evidence photo has been added to this report.",
-    "Foto gagal diunggah. Periksa ukuran file dan coba lagi.": "The photo could not be uploaded. Check the file size and try again.",
-    "Foto maksimal 2 MB.": "Photo must not exceed 2 MB.",
-    "Gunakan foto JPG, PNG, atau WebP.": "Use a JPG, PNG, or WebP photo."
+    "Foto gagal diunggah. Periksa ukuran file dan coba lagi.": "The photo could not be uploaded. Check the file size and try again."
 }

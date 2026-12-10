@@ -296,6 +296,12 @@
     "GAMBARAN KESELURUHAN": "GAMBARAN KESELURUHAN",
     "Ringkasan penanganan": "Ringkasan tindakan",
     ":done dari :total laporan telah selesai.": ":done daripada :total laporan telah selesai.",
+    "Profil tersimpan": "Profil disimpan",
+    "Perubahan belum disimpan": "Perubahan belum disimpan",
+    "Pilih foto lalu tekan Simpan profil untuk menerapkannya.": "Pilih foto, kemudian tekan Simpan profil untuk menggunakannya.",
+    "Perubahan diterapkan setelah disimpan.": "Perubahan digunakan selepas disimpan.",
+    "Foto maksimal 2 MB.": "Foto tidak boleh melebihi 2 MB.",
+    "Gunakan foto JPG, PNG, atau WebP.": "Gunakan foto JPG, PNG atau WebP.",
     "Foto bukti sampah": "Foto bukti sampah",
     "Pratinjau foto bukti": "Pratonton foto bukti",
     "Tambahkan foto agar kondisi sampah lebih jelas.": "Tambah foto untuk menunjukkan keadaan sampah dengan lebih jelas.",
@@ -306,7 +312,5 @@
     "Foto bukti untuk :title": "Foto bukti untuk :title",
     "Buka foto di tab baru": "Buka foto dalam tab baharu",
     "Belum ada foto bukti pada laporan ini.": "Belum ada foto bukti untuk laporan ini.",
-    "Foto gagal diunggah. Periksa ukuran file dan coba lagi.": "Foto gagal dimuat naik. Semak saiz fail dan cuba lagi.",
-    "Foto maksimal 2 MB.": "Foto tidak boleh melebihi 2 MB.",
-    "Gunakan foto JPG, PNG, atau WebP.": "Gunakan foto JPG, PNG atau WebP."
+    "Foto gagal diunggah. Periksa ukuran file dan coba lagi.": "Foto gagal dimuat naik. Semak saiz fail dan cuba lagi."
 }

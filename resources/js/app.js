@@ -1,5 +1,6 @@
 import './bootstrap';
 import { t } from './i18n';
+import './pengaturan';
 import './foto-laporan';
 
 if (document.querySelector('[data-map-picker], [data-report-map]')) {
@@ -86,60 +87,24 @@ for (const button of document.querySelectorAll('[data-password-toggle]')) {
     });
 }
 
-for (const form of document.querySelectorAll('[data-profile-form]')) {
-    const fileInput = form.querySelector('[name="avatar"]');
-    const removePhoto = form.querySelector('[name="remove_avatar"]');
-    const preview = form.querySelector('[data-avatar-preview]');
-    const fallback = form.querySelector('[data-avatar-fallback]');
-    const selectedFile = form.querySelector('[data-selected-file]');
-    let previewUrl = null;
-
-    const updatePreview = () => {
-        if (previewUrl) URL.revokeObjectURL(previewUrl);
-        previewUrl = null;
-        const file = fileInput.files[0];
-        if (file && ['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-            previewUrl = URL.createObjectURL(file);
-        }
-        const source = removePhoto?.checked ? '' : (previewUrl || preview.dataset.originalSrc);
-        if (source) preview.src = source;
-        else preview.removeAttribute('src');
-        preview.hidden = !source;
-        fallback.hidden = !!source;
-        selectedFile.textContent = file ? t('Foto dipilih: :filename', { filename: file.name }) : '';
-    };
-    fileInput.addEventListener('change', () => {
-        if (fileInput.files.length && removePhoto) removePhoto.checked = false;
-        updatePreview();
-    });
-    removePhoto?.addEventListener('change', () => {
-        if (removePhoto.checked) fileInput.value = '';
-        updatePreview();
-    });
-    updatePreview();
-
-    const email = form.querySelector('[name="email"]');
-    const password = form.querySelector('[name="current_password"]');
-    const requirePassword = () => {
-        password.required = email.value.trim().toLowerCase() !== email.dataset.currentEmail.toLowerCase();
-    };
-    email.addEventListener('input', requirePassword);
-    requirePassword();
-}
-
 // Hindari pengiriman ganda dan pulihkan tombol saat kembali lewat browser.
 for (const form of document.querySelectorAll('[data-prevent-double]')) {
-    const button = form.querySelector('button[type="submit"]');
-    const originalText = button.textContent;
+    const buttons = [...form.elements]
+        .filter(element => element.matches('button[type="submit"]'))
+        .map(button => ({ button, html: button.innerHTML, disabled: button.disabled }));
 
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', event => {
         if (event.defaultPrevented) return;
-        button.disabled = true;
-        button.textContent = button.dataset.loadingText || originalText;
+        for (const { button } of buttons) {
+            button.disabled = true;
+            if (button.dataset.loadingText) button.textContent = button.dataset.loadingText;
+        }
     });
 
     window.addEventListener('pageshow', () => {
-        button.disabled = false;
-        button.textContent = originalText;
+        for (const { button, html, disabled } of buttons) {
+            button.disabled = disabled;
+            button.innerHTML = html;
+        }
     });
 }

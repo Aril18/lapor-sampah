@@ -73,6 +73,8 @@
     @php
         $clientTranslations = [];
         foreach ([
+            'Profil tersimpan',
+            'Perubahan belum disimpan',
             'Foto maksimal 2 MB.',
             'Gunakan foto JPG, PNG, atau WebP.',
             'Browser belum mendukung lokasi perangkat. Pilih titik langsung pada peta.',

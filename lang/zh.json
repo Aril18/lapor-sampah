@@ -296,6 +296,12 @@
     "GAMBARAN KESELURUHAN": "整体概况",
     "Ringkasan penanganan": "处理概览",
     ":done dari :total laporan telah selesai.": "共:total条报告，已完成:done条。",
+    "Profil tersimpan": "资料已保存",
+    "Perubahan belum disimpan": "更改尚未保存",
+    "Pilih foto lalu tekan Simpan profil untuk menerapkannya.": "选择照片后，点击“保存资料”以应用更改。",
+    "Perubahan diterapkan setelah disimpan.": "保存后更改才会生效。",
+    "Foto maksimal 2 MB.": "照片不能超过2MB。",
+    "Gunakan foto JPG, PNG, atau WebP.": "请使用JPG、PNG或WebP格式的照片。",
     "Foto bukti sampah": "垃圾现场照片",
     "Pratinjau foto bukti": "现场照片预览",
     "Tambahkan foto agar kondisi sampah lebih jelas.": "添加照片，更清楚地展示垃圾情况。",
@@ -306,7 +312,5 @@
     "Foto bukti untuk :title": ":title的现场照片",
     "Buka foto di tab baru": "在新标签页打开照片",
     "Belum ada foto bukti pada laporan ini.": "此报告尚未添加现场照片。",
-    "Foto gagal diunggah. Periksa ukuran file dan coba lagi.": "照片上传失败。请检查文件大小后重试。",
-    "Foto maksimal 2 MB.": "照片不能超过2MB。",
-    "Gunakan foto JPG, PNG, atau WebP.": "请使用JPG、PNG或WebP格式的照片。"
+    "Foto gagal diunggah. Periksa ukuran file dan coba lagi.": "照片上传失败。请检查文件大小后重试。"
 }

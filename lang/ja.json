@@ -296,6 +296,12 @@
     "GAMBARAN KESELURUHAN": "全体の状況",
     "Ringkasan penanganan": "対応状況の概要",
     ":done dari :total laporan telah selesai.": ":total件中:done件の報告が完了しました。",
+    "Profil tersimpan": "プロフィールは保存済み",
+    "Perubahan belum disimpan": "未保存の変更があります",
+    "Pilih foto lalu tekan Simpan profil untuk menerapkannya.": "写真を選び、「プロフィールを保存」を押すと反映されます。",
+    "Perubahan diterapkan setelah disimpan.": "変更は保存後に反映されます。",
+    "Foto maksimal 2 MB.": "写真は2MB以内にしてください。",
+    "Gunakan foto JPG, PNG, atau WebP.": "JPG、PNG、WebP形式の写真を使ってください。",
     "Foto bukti sampah": "ごみの証拠写真",
     "Pratinjau foto bukti": "証拠写真のプレビュー",
     "Tambahkan foto agar kondisi sampah lebih jelas.": "ごみの状況が分かる写真を追加してください。",
@@ -306,7 +312,5 @@
     "Foto bukti untuk :title": "「:title」の証拠写真",
     "Buka foto di tab baru": "新しいタブで写真を開く",
     "Belum ada foto bukti pada laporan ini.": "この報告には証拠写真がまだありません。",
-    "Foto gagal diunggah. Periksa ukuran file dan coba lagi.": "写真をアップロードできませんでした。サイズを確認して再試行してください。",
-    "Foto maksimal 2 MB.": "写真は2MB以内にしてください。",
-    "Gunakan foto JPG, PNG, atau WebP.": "JPG、PNG、WebP形式の写真を使ってください。"
+    "Foto gagal diunggah. Periksa ukuran file dan coba lagi.": "写真をアップロードできませんでした。サイズを確認して再試行してください。"
 }
