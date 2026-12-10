@@ -5,7 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
 Route::get('/', [LaporanController::class, 'home'])->name('beranda');
-Route::middleware('guest')->group(function () {
+Route::middleware(['guest', \App\Http\Middleware\HandleInertiaRequests::class])->group(function () {
     Route::get('/masuk', [AuthController::class, 'login'])->name('login');
     Route::post('/masuk', [AuthController::class, 'authenticate'])->name('login.store');
     Route::get('/daftar', [AuthController::class, 'register'])->name('register');

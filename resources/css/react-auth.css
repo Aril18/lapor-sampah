@@ -1,0 +1,29 @@
+.react-auth-root { display: flex; flex-direction: column; min-height: 100dvh; }
+.react-auth-root > main { flex: 1; }
+.react-auth-layout { border-radius: 25px; }
+.react-auth-layout .auth-intro > .eyebrow { display: flex; gap: 9px; align-items: center; font-size: 10px; }
+.react-auth-layout .auth-intro > .eyebrow .ui-icon { width: 17px; height: 17px; }
+.react-auth-panel { min-width: 0; }
+.react-auth-panel h2:focus { outline: none; }
+.react-auth-panel form[aria-busy='true'] { cursor: wait; }
+.react-auth-panel .notice { font-size: 12px; }
+.react-auth-panel .field-error { font-size: 12px; }
+.react-auth-panel .password-toggle { font-size: 12px; }
+.react-auth-panel .auth-switch { font-size: 13px; line-height: 1.8; }
+.react-app .menu-toggle { display: none; }
+@media (max-width: 1023px) {
+    .react-app .menu-toggle { display: inline-flex; background: #ffffff0c; border: 1px solid #ffffff30; border-radius: 8px; padding: 8px 15px; color: #f0f7e9; font-size: 13px; }
+}
+@media (max-width: 767px) {
+    .react-auth-layout .auth-intro { padding: 28px; }
+    .react-auth-layout .auth-intro h1 { font-size: 34px; }
+    .react-auth-panel { padding: 28px 23px; }
+    .react-auth-panel h2 { font-size: 28px; }
+    .react-auth-panel .auth-description { font-size: 13px; }
+    .react-auth-panel .checkbox-field { font-size: 12px; }
+    .react-auth-panel .button { font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .react-auth-panel { animation: auth-panel-enter 300ms cubic-bezier(.2,.7,.3,1) both; }
+}
+@keyframes auth-panel-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }

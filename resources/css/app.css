@@ -8,6 +8,7 @@
 @import './foto-laporan.css';
 @import './fitur.css';
 @import './transisi.css';
+@import './react-auth.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

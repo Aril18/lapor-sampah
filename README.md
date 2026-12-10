@@ -73,3 +73,12 @@ Setelah mengubah tampilan, jalankan npm run build.
 Jalankan pemeriksaan backend dengan php artisan test.
 
 Setiap fitur atau tahap migrasi disimpan dalam commit tersendiri.
+
+### Tahap pertama yang sudah dimigrasikan
+
+Halaman /masuk dan /daftar sekarang memakai React dan Inertia.
+Komponennya berada di resources/js/Pages/Auth/Login.jsx dan Register.jsx.
+Komponen formulir bersama berada di resources/js/Components, sedangkan pembungkus halaman berada di resources/js/Layouts/AuthLayout.jsx.
+
+Setelah berhasil masuk atau mendaftar, Inertia melakukan navigasi penuh ke halaman laporan atau dashboard admin yang masih memakai Blade.
+Ini memungkinkan migrasi per fitur tanpa mengganti autentikasi, kebijakan akses, atau database.

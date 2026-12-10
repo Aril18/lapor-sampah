@@ -3,23 +3,25 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
-use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Validation\ValidationException;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response as InertiaResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 class AuthController extends Controller
 {
-    public function login(): View
+    public function login(): InertiaResponse
     {
-        return view('auth.login');
+        return Inertia::render('Auth/Login');
     }
 
-    public function authenticate(Request $request): RedirectResponse
+    public function authenticate(Request $request): Response
     {
         $input = $request->validate([
             'email' => ['required', 'string', 'email', 'max:255'],
@@ -45,15 +47,17 @@ class AuthController extends Controller
         RateLimiter::clear($key);
         $request->session()->regenerate();
 
-        return redirect()->intended(route($request->user()->is_admin ? 'admin.dashboard' : 'laporan.index'));
+        $redirect = redirect()->intended(route($request->user()->is_admin ? 'admin.dashboard' : 'laporan.index'));
+
+        return $request->header('X-Inertia') ? Inertia::location($redirect->getTargetUrl()) : $redirect;
     }
 
-    public function register(): View
+    public function register(): InertiaResponse
     {
-        return view('auth.register');
+        return Inertia::render('Auth/Register');
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request): Response
     {
         $input = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -86,7 +90,9 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return to_route('laporan.index')->with('success', __('Akun berhasil dibuat. Selamat datang, :name.', ['name' => $user->name]));
+        $request->session()->flash('success', __('Akun berhasil dibuat. Selamat datang, :name.', ['name' => $user->name]));
+
+        return $request->header('X-Inertia') ? Inertia::location(route('laporan.index')) : to_route('laporan.index');
     }
 
     public function logout(Request $request): RedirectResponse
