@@ -1,0 +1,17 @@
+/* Transisi halaman menghormati pengaturan kurangi gerakan. */
+.navigation-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 1000; pointer-events: none; overflow: hidden; opacity: 0; }
+.navigation-progress span { display: block; height: 100%; width: 70%; background: #b3e578; border-radius: 5px; }
+.is-navigating .navigation-progress { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .settings-links a { transition: color 180ms, background 180ms, border-color 180ms; }
+    .navigation-progress { transition: opacity 150ms; }
+    .is-navigating .navigation-progress span { animation: navigation-loading 1400ms ease-in-out infinite; }
+    ::view-transition-old(root) { animation: feature-leave 180ms ease-out both; mix-blend-mode: normal; }
+    ::view-transition-new(root) { animation: feature-arrive 360ms cubic-bezier(.2,.7,.3,1) both; mix-blend-mode: normal; }
+    .page-enter { animation: feature-page-enter 360ms cubic-bezier(.2,.7,.3,1) both; }
+}
+@keyframes feature-leave { to { opacity: 0; transform: translateY(-7px); } }
+@keyframes feature-arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes feature-page-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes navigation-loading { from { transform: translateX(-110%); } to { transform: translateX(160%); } }

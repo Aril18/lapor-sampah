@@ -11,7 +11,8 @@
 @php
     $adminWorkspace = auth()->check() && auth()->user()->is_admin && !request()->routeIs('beranda');
 @endphp
-<body class="{{ $adminWorkspace ? 'is-admin' : (request()->routeIs('beranda') ? 'is-home' : 'is-app') }}">
+<body class="{{ $adminWorkspace ? 'is-admin' : (request()->routeIs('beranda') ? 'is-home' : 'is-app') }}" @auth data-account-id="{{ auth()->id() }}" data-account-version="{{ auth()->user()->profileVersion() }}" @endauth>
+    <div class="navigation-progress" aria-hidden="true"><span></span></div>
     <a href="#konten" class="skip-link">{{ __('Langsung ke isi halaman') }}</a>
     @if($adminWorkspace)
         <div class="admin-workspace" data-admin-workspace>

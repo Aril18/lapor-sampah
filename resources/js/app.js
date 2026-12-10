@@ -1,6 +1,7 @@
 import './bootstrap';
 import { t } from './i18n';
 import './pengaturan';
+import './navigasi';
 import './foto-laporan';
 
 if (document.querySelector('[data-map-picker], [data-report-map]')) {
