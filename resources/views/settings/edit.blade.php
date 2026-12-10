@@ -9,7 +9,7 @@
             <aside class="profile-summary" data-reveal>
                 <div class="profile-avatar avatar-large">
                     @if($user->avatar_path)
-                        <img src="{{ route('settings.avatar', ['v' => $user->updated_at->timestamp]) }}" alt="{{ __('Foto profil :name', ['name' => $user->name]) }}">
+                        <img src="{{ $user->avatarUrl() }}" alt="{{ __('Foto profil :name', ['name' => $user->name]) }}">
                     @else
                         <span aria-hidden="true">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($user->name, 0, 1)) }}</span>
                     @endif
@@ -35,7 +35,7 @@
                         @method('PATCH')
                         <div class="profile-photo-editor">
                             <div class="profile-avatar avatar-preview">
-                                <img data-avatar-preview data-original-src="{{ $user->avatar_path ? route('settings.avatar', ['v' => $user->updated_at->timestamp]) : '' }}" @if($user->avatar_path) src="{{ route('settings.avatar', ['v' => $user->updated_at->timestamp]) }}" @else hidden @endif alt="{{ __('Pratinjau foto profil') }}">
+                                <img data-avatar-preview data-original-src="{{ $user->avatar_path ? $user->avatarUrl() : '' }}" @if($user->avatar_path) src="{{ $user->avatarUrl() }}" @else hidden @endif alt="{{ __('Pratinjau foto profil') }}">
                                 <span data-avatar-fallback @if($user->avatar_path) hidden @endif aria-hidden="true">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($user->name, 0, 1)) }}</span>
                             </div>
                             <div>

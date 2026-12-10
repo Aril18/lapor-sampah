@@ -61,6 +61,20 @@ class SettingsTest extends TestCase
         $this->assertNull($user->fresh()->email_verified_at);
     }
 
+    public function test_password_autofill_does_not_block_photo_when_email_is_unchanged(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $this->actingAs($user)->patch('/pengaturan/profil', [
+            'name' => 'Nama baru', 'email' => $user->email,
+            'avatar' => $this->photo(), 'current_password' => 'stale-autofilled-password',
+        ])->assertRedirect('/pengaturan')->assertSessionHasNoErrors();
+        $user->refresh();
+        $this->assertSame('Nama baru', $user->name);
+        $this->assertNotNull($user->avatar_path);
+        Storage::disk('local')->assertExists($user->avatar_path);
+    }
+
     public function test_avatar_upload_replace_remove_and_private_access(): void
     {
         Storage::fake('local');
@@ -69,6 +83,7 @@ class SettingsTest extends TestCase
         $this->actingAs($user)->patch('/pengaturan/profil', $input + ['avatar' => $this->photo()])
             ->assertSessionHasNoErrors();
         $first = $user->fresh()->avatar_path;
+        $firstUrl = $user->fresh()->avatarUrl();
         Storage::disk('local')->assertExists($first);
         $user->refresh();
         $this->get('/pengaturan/avatar')->assertOk()->assertHeader('Content-Type', 'image/png')
@@ -78,6 +93,8 @@ class SettingsTest extends TestCase
             ->assertSessionHasNoErrors();
         $second = $user->fresh()->avatar_path;
         $this->assertNotSame($first, $second);
+        $this->assertNotSame($firstUrl, $user->fresh()->avatarUrl());
+        $this->get('/pengaturan')->assertOk()->assertSee($user->fresh()->avatarUrl(), false);
         Storage::disk('local')->assertMissing($first);
         Storage::disk('local')->assertExists($second);
         $this->patch('/pengaturan/profil', $input + ['remove_avatar' => 1])->assertSessionHasNoErrors();

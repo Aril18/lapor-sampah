@@ -37,7 +37,7 @@ class SettingsController extends Controller
             'bio' => ['nullable', 'string', 'max:500'],
             'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'remove_avatar' => ['sometimes', 'boolean'],
-            'current_password' => [Rule::requiredIf($emailChanged), 'nullable', 'string', 'current_password'],
+            'current_password' => $emailChanged ? ['required', 'string', 'current_password'] : ['exclude'],
         ], [], [
             'name' => __('Nama'), 'email' => __('Email'), 'bio' => __('Tentang saya'),
             'avatar' => __('Foto profil'), 'current_password' => __('Password saat ini'),
@@ -88,6 +88,8 @@ class SettingsController extends Controller
             Storage::disk('local')->delete($oldAvatarPath);
         }
 
+        $user->refresh();
+
         return to_route('settings.edit')->with('success', __('Profil berhasil diperbarui.'));
     }
 
@@ -102,7 +104,7 @@ class SettingsController extends Controller
         $request->session()->put('locale', $input['locale']);
         App::setLocale($input['locale']);
 
-        return to_route('settings.edit')->with('success', __('Bahasa berhasil diperbarui.'));
+        return to_route('settings.edit')->with('success', __('Bahasa berhasil diperbarui.'))->with('settings_tab', 'bahasa');
     }
 
     public function avatar(Request $request): StreamedResponse
