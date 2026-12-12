@@ -127,3 +127,14 @@ Siapkan-Commit.ps1, periksa daftar file, lalu jalankan git commit sendiri.
 Script tersebut hanya menyiapkan index Git; tidak membuat commit, mengirim push,
 atau mengganti isi file kerja. Jangan gunakan git add . bila ingin mempertahankan
 pemisahan tahap migrasi ini. Folder latihan-laravel bukan bagian fitur aplikasi.
+
+## Tagihan layanan sampah
+
+Menu Tagihan memakai React. Admin dapat menerbitkan iuran bulanan atau biaya
+penjemputan, memilih akun warga, nominal rupiah, dan jatuh tempo. Pengguna hanya
+dapat melihat tagihannya sendiri. Tagihan bulanan aktif tidak boleh ganda untuk
+pengguna dan bulan yang sama. Tagihan dapat dibatalkan admin sebelum dibayar.
+Laporan sampah tetap dapat dibuat tanpa membuat atau membayar tagihan.
+
+Jalankan php artisan migrate untuk menambahkan tabel tagihan tanpa menghapus
+akun atau laporan yang sudah tersimpan.
