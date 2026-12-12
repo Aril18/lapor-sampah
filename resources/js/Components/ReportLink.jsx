@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 
-// Saat ini hanya daftar laporan yang memakai React. Tujuan Blade tetap memakai <a>.
+// Navigasi antarhalaman React dengan transisi yang mengikuti pengaturan perangkat.
 export default function ReportLink(props) {
     return <Link {...props} data-report-link viewTransition={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}/>;
 }

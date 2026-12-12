@@ -22,7 +22,7 @@ class ReportPhotoTest extends TestCase
             ->assertRedirect('/laporan')->assertSessionHasNoErrors();
         $report = Laporan::firstOrFail();
         Storage::disk('local')->assertExists($report->photo_path);
-        $this->get('/laporan/'.$report->id)->assertOk()->assertSee('Foto bukti sampah')->assertSee($report->photoUrl(), false);
+        $this->get('/laporan/'.$report->id)->assertOk()->assertInertia(fn (Assert $page) => $page->where('report.photoUrl', $report->photoUrl()));
         $this->get('/laporan')->assertOk()->assertInertia(fn (Assert $page) => $page->where('reports.data.0.photoUrl', $report->photoUrl()));
         $this->get($report->photoUrl())->assertOk()->assertHeader('Content-Type', 'image/png')
             ->assertHeader('X-Content-Type-Options', 'nosniff');

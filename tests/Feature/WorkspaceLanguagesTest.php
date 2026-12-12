@@ -70,7 +70,8 @@ class WorkspaceLanguagesTest extends TestCase
             ->assertViewHas('userCount', 1);
         $this->get('/laporan')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('Reports/Index')->where('auth.isAdmin', true)->where('translations.Navigasi admin', 'Admin navigation'));
-        foreach (['/laporan/'.$oldestNew->id, '/pengaturan'] as $url) {
+        $this->get('/laporan/'.$oldestNew->id)->assertOk()->assertInertia(fn (Assert $page) => $page->component('Reports/Show')->where('auth.isAdmin', true));
+        foreach (['/pengaturan'] as $url) {
             $this->get($url)->assertOk()->assertSee('data-admin-workspace', false)->assertSee('Admin navigation');
         }
         $this->get('/')->assertOk()->assertDontSee('data-admin-workspace', false);

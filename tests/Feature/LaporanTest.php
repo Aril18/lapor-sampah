@@ -87,7 +87,8 @@ class LaporanTest extends TestCase
     {
         $laporan = $this->report('<script>alert("test")</script>');
         $this->get('/laporan/'.$laporan->id)->assertOk()
-            ->assertSee($laporan->judul)->assertDontSee($laporan->judul, false);
+            ->assertInertia(fn (Assert $page) => $page->where('report.title', $laporan->judul))
+            ->assertDontSee($laporan->judul, false);
         $this->get('/laporan/999999')->assertNotFound();
     }
 

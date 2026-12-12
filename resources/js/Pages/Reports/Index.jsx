@@ -105,9 +105,9 @@ export default function Index({ reports, counts, filters }) {
                 <div key={url} className={`react-report-results ${loading ? 'is-loading' : ''}`} aria-busy={loading}>
                     {reports.data.length > 0 ? reports.data.map(report => <article className="directory-row" key={report.id}>
                         <div className={`report-row-icon ${report.photoUrl ? 'has-evidence' : ''}`}>{report.photoUrl ? <img src={report.photoUrl} alt="" loading="lazy"/> : <Icon name="pin"/>}</div>
-                        <div className="row-content"><h3><a href={report.detailUrl}>{report.title}</a></h3><p>{report.location}</p><time dateTime={report.createdAt}>{t('Dilaporkan')} {report.createdLabel}</time></div>
+                        <div className="row-content"><h3><ReportLink href={report.detailUrl}>{report.title}</ReportLink></h3><p>{report.location}</p><time dateTime={report.createdAt}>{t('Dilaporkan')} {report.createdLabel}</time></div>
                         <span className={`status-badge status-${statuses.find(status => status.label === report.status)?.variant ?? 'neutral'}`}><span aria-hidden="true"/>{t(report.status)}</span>
-                        <a href={report.detailUrl} className="button button-outline button-small" aria-label={t('Detail :title', { title: report.title })}>{t('Lihat detail')}</a>
+                        <ReportLink href={report.detailUrl} className="button button-outline button-small" aria-label={t('Detail :title', { title: report.title })}>{t('Lihat detail')}</ReportLink>
                     </article>) : <div className="empty-state">
                         <span className="empty-symbol" aria-hidden="true"/><h3>{t(emptyTitle)}</h3><p>{t(emptyDescription)}</p>
                         {filtered || reports.total > 0 ? <ReportLink href={urls.reports} className="button button-outline">{t(emptyButton)}</ReportLink> : <a href={urls.createReport} className="button button-forest">{t(emptyButton)}</a>}

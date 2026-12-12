@@ -125,11 +125,34 @@ class LaporanController extends Controller
         return to_route('laporan.index')->with('success', __('Laporan berhasil dikirim. Kamu bisa memantau statusnya di sini.'));
     }
 
-    public function show(Laporan $laporan): View
+    public function show(Laporan $laporan): InertiaResponse
     {
         Gate::authorize('view', $laporan);
 
-        return view('laporan.detail', ['laporan' => $laporan]);
+        return Inertia::render('Reports/Show', [
+            'report' => [
+                'id' => $laporan->id,
+                'title' => $laporan->judul,
+                'location' => $laporan->lokasi,
+                'description' => $laporan->deskripsi,
+                'status' => $laporan->status,
+                'latitude' => $laporan->latitude,
+                'longitude' => $laporan->longitude,
+                'photoUrl' => $laporan->photoUrl(),
+                'author' => auth()->user()->is_admin ? ($laporan->user?->name ?? __('Laporan lama tanpa akun')) : null,
+                'createdAt' => $laporan->created_at->toIso8601String(),
+                'createdLabel' => $laporan->created_at->timezone('Asia/Makassar')->locale(app()->getLocale())->translatedFormat('d F Y, H:i'),
+                'updatedAt' => $laporan->updated_at->toIso8601String(),
+                'updatedLabel' => $laporan->updated_at->timezone('Asia/Makassar')->locale(app()->getLocale())->translatedFormat('d F Y, H:i'),
+                'nextStatus' => ['Baru' => 'Ditangani', 'Ditangani' => 'Selesai'][$laporan->status] ?? null,
+                'canEdit' => Gate::allows('update', $laporan),
+                'canDelete' => Gate::allows('delete', $laporan),
+                'canUpdateStatus' => Gate::allows('updateStatus', $laporan),
+                'editUrl' => route('laporan.edit', $laporan),
+                'deleteUrl' => route('laporan.destroy', $laporan),
+                'statusUrl' => route('laporan.update-status', $laporan),
+            ],
+        ]);
     }
 
     public function edit(Laporan $laporan): View

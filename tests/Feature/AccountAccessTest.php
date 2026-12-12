@@ -106,7 +106,7 @@ class AccountAccessTest extends TestCase
         $mine->save();
         $this->put('/laporan/'.$mine->id, $input)->assertForbidden();
         $this->delete('/laporan/'.$mine->id)->assertForbidden();
-        $this->get('/laporan/'.$mine->id)->assertOk()->assertDontSee('Edit laporan');
+        $this->get('/laporan/'.$mine->id)->assertOk()->assertInertia(fn (Assert $page) => $page->where('report.canEdit', false)->where('report.canDelete', false)->where('report.canUpdateStatus', false));
     }
 
     public function test_report_owner_is_always_the_signed_in_user(): void

@@ -10,6 +10,8 @@ const icons = {
     list: ['M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'],
     settings: ['M4 6h4m4 0h8M4 12h9m4 0h3M4 18h2m4 0h10', 'M8 3v6m5 0v6M6 15v6'],
     logout: ['M9 4H4v16h5m6-13 5 5-5 5m-6-5h11'],
+    camera: ['M3 6h4l2-3h6l2 3h4v15H3Z', 'M16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z'],
+    activity: ['M3 12h4l3-8 4 16 3-8h4'],
 };
 
 export default function Icon({ name = 'leaf', className = '' }) {
