@@ -13,9 +13,9 @@ Route::middleware(['guest', \App\Http\Middleware\HandleInertiaRequests::class])-
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/pengaturan', [SettingsController::class, 'edit'])->name('settings.edit');
-    Route::patch('/pengaturan/profil', [SettingsController::class, 'updateProfile'])->name('settings.profile');
-    Route::patch('/pengaturan/bahasa', [SettingsController::class, 'updateLanguage'])->name('settings.language');
+    Route::get('/pengaturan', [SettingsController::class, 'edit'])->middleware(\App\Http\Middleware\HandleInertiaRequests::class)->name('settings.edit');
+    Route::patch('/pengaturan/profil', [SettingsController::class, 'updateProfile'])->middleware(\App\Http\Middleware\HandleInertiaRequests::class)->name('settings.profile');
+    Route::patch('/pengaturan/bahasa', [SettingsController::class, 'updateLanguage'])->middleware(\App\Http\Middleware\HandleInertiaRequests::class)->name('settings.language');
     Route::get('/pengaturan/avatar', [SettingsController::class, 'avatar'])->name('settings.avatar');
     Route::post('/keluar', [AuthController::class, 'logout'])->name('logout');
     Route::get('/admin', [LaporanController::class, 'admin'])->middleware('can:access-admin')->name('admin.dashboard');

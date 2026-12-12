@@ -72,10 +72,10 @@ export default function AppLayout({ children }) {
     }
 
     function accountLink() {
-        return <a className="account-link" href={urls.settings} aria-label={t('Pengaturan akun')} title={t('Pengaturan akun')}>
+        return <ReportLink className="account-link" href={urls.settings} aria-label={t('Pengaturan akun')} title={t('Pengaturan akun')}>
             <span className="profile-avatar avatar-nav">{auth.avatarUrl ? <img src={auth.avatarUrl} alt=""/> : <span aria-hidden="true">{Array.from(auth.name)[0]?.toLocaleUpperCase(locale)}</span>}</span>
             <span className="account-name">{auth.name.length > 16 ? `${Array.from(auth.name).slice(0, 13).join('')}…` : auth.name}<small>{t('Pengaturan')}</small></span>
-        </a>;
+        </ReportLink>;
     }
 
     function logout(inSidebar = false) {
@@ -133,7 +133,7 @@ export default function AppLayout({ children }) {
                     </ReportLink>)}
                     <div className="admin-nav-divider"/>
                     <ReportLink href={urls.createReport}><span className="admin-nav-icon"><Icon name="plus"/></span>{t('Buat laporan')}</ReportLink>
-                    <a href={urls.settings}><span className="admin-nav-icon"><Icon name="settings"/></span>{t('Pengaturan akun')}</a>
+                    <ReportLink href={urls.settings}><span className="admin-nav-icon"><Icon name="settings"/></span>{t('Pengaturan akun')}</ReportLink>
                     {logout(true)}
                 </nav>
                 <div className="admin-sidebar-note"><Icon/><div><strong>{t('Ruang pengelola')}</strong><p>{t('Kelola laporan untuk lingkungan yang lebih baik.')}</p></div></div>

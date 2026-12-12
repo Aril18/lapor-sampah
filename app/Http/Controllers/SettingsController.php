@@ -12,16 +12,24 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response as InertiaResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Throwable;
 
 class SettingsController extends Controller
 {
-    public function edit(Request $request): View
+    public function edit(Request $request): InertiaResponse
     {
-        return view('settings.edit', [
-            'user' => $request->user(),
+        $user = $request->user();
+        return Inertia::render('Settings/Edit', [
+            'profile' => [
+                'name' => $user->name, 'email' => $user->email, 'bio' => $user->bio,
+                'avatarUrl' => $user->avatarUrl(), 'locale' => $user->preferred_locale,
+                'joinedLabel' => $user->created_at->timezone('Asia/Makassar')->locale(app()->getLocale())->translatedFormat('d M Y'),
+            ],
+            'languages' => config('locales.supported'),
+            'activeTab' => $request->session()->get('settings_tab', 'profil'),
             'reportCount' => $request->user()->laporans()->count(),
         ]);
     }

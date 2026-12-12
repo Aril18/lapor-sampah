@@ -11,6 +11,9 @@
 .react-workspace .admin-sidebar-note > .ui-icon { flex-shrink: 0; width: 22px; height: 22px; color: var(--lime); }
 .react-reports .status-badge { font-size: .875rem; }
 .react-reports .directory-heading > span, .react-reports .pagination { font-size: .875rem; }
+.react-workspace .detail-panel, .react-workspace .settings-panel { min-width: 0; overflow-wrap: anywhere; }
+.react-workspace .report-details h1:focus { outline: none; }
+.react-workspace .settings-panel progress, .react-workspace .report-editor progress { width: 100%; accent-color: var(--forest); }
 @media (max-width: 1023px) {
     .react-app .admin-header .menu-toggle { background: var(--forest); color: white; border-color: var(--forest); }
 }
@@ -22,4 +25,5 @@
 @media (prefers-reduced-motion: no-preference) {
     .react-reports .stat-card { animation: feature-page-enter 350ms var(--card-delay) both; }
     .react-report-results { animation: feature-page-enter 280ms both; transition: opacity 150ms; }
+    .react-workspace .settings-panel:not([hidden]) { animation: feature-page-enter 280ms both; }
 }

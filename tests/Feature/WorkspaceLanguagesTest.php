@@ -28,7 +28,7 @@ class WorkspaceLanguagesTest extends TestCase
         foreach ($labels as $locale => [$settings, $reports, $passwordError]) {
             $this->patch('/pengaturan/bahasa', ['locale' => $locale])->assertSessionHasNoErrors()->assertRedirect('/pengaturan');
             $this->assertSame($locale, $user->fresh()->preferred_locale);
-            $this->get('/pengaturan')->assertOk()->assertSee('<html lang="'.$locale.'">', false)->assertSee($settings);
+            $this->get('/pengaturan')->assertOk()->assertSee('<html lang="'.$locale.'">', false)->assertInertia(fn (Assert $page) => $page->component('Settings/Edit')->where('translations.Pengaturan akun', $settings));
             $this->get('/laporan')->assertOk()->assertInertia(fn (Assert $page) => $page
                 ->where('locale', $locale)->where('translations.Laporan saya', $reports)
                 ->where('reports.data.0.title', $report->judul));
@@ -71,9 +71,7 @@ class WorkspaceLanguagesTest extends TestCase
         $this->get('/laporan')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('Reports/Index')->where('auth.isAdmin', true)->where('translations.Navigasi admin', 'Admin navigation'));
         $this->get('/laporan/'.$oldestNew->id)->assertOk()->assertInertia(fn (Assert $page) => $page->component('Reports/Show')->where('auth.isAdmin', true));
-        foreach (['/pengaturan'] as $url) {
-            $this->get($url)->assertOk()->assertSee('data-admin-workspace', false)->assertSee('Admin navigation');
-        }
+        $this->get('/pengaturan')->assertOk()->assertInertia(fn (Assert $page) => $page->where('auth.isAdmin', true));
         $this->get('/')->assertOk()->assertDontSee('data-admin-workspace', false);
         $this->actingAs($user)->get('/laporan')->assertOk()->assertInertia(fn (Assert $page) => $page->where('auth.isAdmin', false));
         $this->get('/pengaturan')->assertOk()->assertDontSee('data-admin-workspace', false);

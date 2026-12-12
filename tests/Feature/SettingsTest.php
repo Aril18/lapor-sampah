@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class SettingsTest extends TestCase
@@ -94,7 +95,7 @@ class SettingsTest extends TestCase
         $second = $user->fresh()->avatar_path;
         $this->assertNotSame($first, $second);
         $this->assertNotSame($firstUrl, $user->fresh()->avatarUrl());
-        $this->get('/pengaturan')->assertOk()->assertSee($user->fresh()->avatarUrl(), false);
+        $this->get('/pengaturan')->assertOk()->assertInertia(fn (Assert $page) => $page->where('profile.avatarUrl', $user->fresh()->avatarUrl())->where('auth.avatarUrl', $user->fresh()->avatarUrl()));
         Storage::disk('local')->assertMissing($first);
         Storage::disk('local')->assertExists($second);
         $this->patch('/pengaturan/profil', $input + ['remove_avatar' => 1])->assertSessionHasNoErrors();

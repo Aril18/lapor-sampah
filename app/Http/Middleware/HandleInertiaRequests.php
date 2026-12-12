@@ -38,6 +38,8 @@ class HandleInertiaRequests extends Middleware
                 'reports' => route('laporan.index'),
                 'createReport' => route('laporan.create'),
                 'settings' => route('settings.edit'),
+                'saveProfile' => route('settings.profile'),
+                'saveLanguage' => route('settings.language'),
                 'admin' => route('admin.dashboard'),
                 'logout' => route('logout'),
             ],

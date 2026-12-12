@@ -12,6 +12,8 @@ const icons = {
     logout: ['M9 4H4v16h5m6-13 5 5-5 5m-6-5h11'],
     camera: ['M3 6h4l2-3h6l2 3h4v15H3Z', 'M16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z'],
     activity: ['M3 12h4l3-8 4 16 3-8h4'],
+    users: ['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87', 'M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm4-3.87a4 4 0 0 1 0 7.75'],
+    globe: ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20', 'M12 2c5 5 5 15 0 20-5-5-5-15 0-20Z'],
 };
 
 export default function Icon({ name = 'leaf', className = '' }) {
