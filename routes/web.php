@@ -19,7 +19,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/pengaturan/avatar', [SettingsController::class, 'avatar'])->name('settings.avatar');
     Route::post('/keluar', [AuthController::class, 'logout'])->name('logout');
     Route::get('/admin', [LaporanController::class, 'admin'])->middleware('can:access-admin')->name('admin.dashboard');
-    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+    Route::get('/laporan', [LaporanController::class, 'index'])
+        ->middleware(\App\Http\Middleware\HandleInertiaRequests::class)->name('laporan.index');
     Route::get('/laporan/buat', [LaporanController::class, 'create'])->name('laporan.create');
     Route::post('/laporan', [LaporanController::class, 'store'])->name('laporan.store');
     Route::get('/laporan/{laporan}', [LaporanController::class, 'show'])->name('laporan.show');

@@ -15,6 +15,8 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response as InertiaResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Throwable;
 
@@ -33,7 +35,7 @@ class LaporanController extends Controller
         ]);
     }
 
-    public function index(Request $request): View
+    public function index(Request $request): InertiaResponse
     {
         $filters = $request->validate([
             'q' => ['nullable', 'string', 'max:255'],
@@ -65,12 +67,31 @@ class LaporanController extends Controller
             default => $query->latest('id'),
         };
 
-        return view('laporan.index', [
-            'laporans' => $query->paginate(8)->withQueryString(),
-            'counts' => $counts,
-            'search' => $search,
-            'status' => $status,
-            'sort' => $sort,
+        $reports = $query->paginate(8)->withQueryString();
+
+        return Inertia::render('Reports/Index', [
+            // Kirim hanya data yang diperlukan daftar, bukan seluruh model/database.
+            'reports' => [
+                'data' => $reports->getCollection()->map(fn (Laporan $report) => [
+                    'id' => $report->id,
+                    'title' => $report->judul,
+                    'location' => $report->lokasi,
+                    'status' => $report->status,
+                    'createdAt' => $report->created_at->toIso8601String(),
+                    'createdLabel' => $report->created_at->timezone('Asia/Makassar')
+                        ->locale(app()->getLocale())->translatedFormat('d M Y'),
+                    'photoUrl' => $report->photoUrl(),
+                    'detailUrl' => route('laporan.show', $report),
+                ]),
+                'total' => $reports->total(),
+                'currentPage' => $reports->currentPage(),
+                'lastPage' => $reports->lastPage(),
+                'previousUrl' => $reports->previousPageUrl(),
+                'nextUrl' => $reports->nextPageUrl(),
+            ],
+            'counts' => collect(['Baru', 'Ditangani', 'Selesai'])
+                ->mapWithKeys(fn (string $label) => [$label => (int) $counts->get($label, 0)]),
+            'filters' => ['q' => $search, 'status' => $status, 'sort' => $sort],
         ]);
     }
 

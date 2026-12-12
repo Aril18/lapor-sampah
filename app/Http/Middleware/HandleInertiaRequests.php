@@ -13,6 +13,15 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
+            'auth' => fn () => $request->user() ? [
+                'id' => $request->user()->id,
+                'name' => $request->user()->name,
+                'isAdmin' => $request->user()->is_admin,
+                'avatarUrl' => $request->user()->avatarUrl(),
+                'profileVersion' => $request->user()->profileVersion(),
+            ] : null,
+            'csrfToken' => fn () => $request->user() ? csrf_token() : null,
+            'flash' => ['success' => fn () => $request->session()->get('success')],
             'locale' => app()->getLocale(),
             'translations' => fn () => json_decode(
                 file_get_contents(lang_path(app()->getLocale().'.json')),
@@ -26,6 +35,11 @@ class HandleInertiaRequests extends Middleware
                 'loginStore' => route('login.store'),
                 'registerStore' => route('register.store'),
                 'banjarImage' => asset('images/banjar.jpg'),
+                'reports' => route('laporan.index'),
+                'createReport' => route('laporan.create'),
+                'settings' => route('settings.edit'),
+                'admin' => route('admin.dashboard'),
+                'logout' => route('logout'),
             ],
         ];
     }

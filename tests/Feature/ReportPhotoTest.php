@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class ReportPhotoTest extends TestCase
@@ -22,7 +23,7 @@ class ReportPhotoTest extends TestCase
         $report = Laporan::firstOrFail();
         Storage::disk('local')->assertExists($report->photo_path);
         $this->get('/laporan/'.$report->id)->assertOk()->assertSee('Foto bukti sampah')->assertSee($report->photoUrl(), false);
-        $this->get('/laporan')->assertOk()->assertSee($report->photoUrl(), false);
+        $this->get('/laporan')->assertOk()->assertInertia(fn (Assert $page) => $page->where('reports.data.0.photoUrl', $report->photoUrl()));
         $this->get($report->photoUrl())->assertOk()->assertHeader('Content-Type', 'image/png')
             ->assertHeader('X-Content-Type-Options', 'nosniff');
         $this->actingAs(User::factory()->create())->get($report->photoUrl())->assertForbidden();

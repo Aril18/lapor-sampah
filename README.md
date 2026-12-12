@@ -80,5 +80,19 @@ Halaman /masuk dan /daftar sekarang memakai React dan Inertia.
 Komponennya berada di resources/js/Pages/Auth/Login.jsx dan Register.jsx.
 Komponen formulir bersama berada di resources/js/Components, sedangkan pembungkus halaman berada di resources/js/Layouts/AuthLayout.jsx.
 
-Setelah berhasil masuk atau mendaftar, Inertia melakukan navigasi penuh ke halaman laporan atau dashboard admin yang masih memakai Blade.
+Setelah berhasil masuk atau mendaftar, Inertia melakukan navigasi penuh ke halaman laporan atau dashboard admin.
 Ini memungkinkan migrasi per fitur tanpa mengganti autentikasi, kebijakan akses, atau database.
+
+### Tahap kedua: daftar laporan
+
+Halaman /laporan sekarang memakai resources/js/Pages/Reports/Index.jsx.
+Pencarian, filter status, urutan, kartu statistik, dan pagination memakai Inertia tanpa memuat ulang dokumen.
+AppLayout.jsx menyediakan navigasi pengguna dan sidebar admin, termasuk foto profil.
+Controller tetap membatasi laporan pengguna dengan visibleTo dan hanya mengirim field yang dibutuhkan daftar.
+Foto bukti tetap dilayani melalui rute privat Laravel.
+
+Halaman beranda, dashboard admin, formulir, detail, dan pengaturan masih memakai Blade.
+Tautan ke halaman tersebut menggunakan navigasi biasa; setelah menyimpan formulir Blade, pengguna kembali ke daftar React.
+Transisi mengikuti pengaturan kurangi gerakan pada perangkat.
+
+Selesaikan dan periksa satu fitur sebelum membuat commit. Pengguna menjalankan git add dan git commit sendiri, lalu melanjutkan fitur berikutnya.

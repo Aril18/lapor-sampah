@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Laporan;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class LaporanTest extends TestCase
@@ -71,14 +72,14 @@ class LaporanTest extends TestCase
         }
         $other = $this->report('Sampah Kenanga', 'Baru');
         $response = $this->get('/laporan?q=Melati&status=Ditangani&sort=terlama');
-        $response->assertOk()->assertSee('10 laporan ditemukan')
-            ->assertSee('Sampah Melati 0')->assertDontSee('Sampah Kenanga');
-        $this->assertSame(11, (int) $response->viewData('counts')->sum());
-        $this->assertSame(8, $response->viewData('laporans')->count());
-        $this->assertSame(10, $response->viewData('laporans')->total());
+        $response->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->component('Reports/Index')->has('reports.data', 8)->where('reports.data.0.title', 'Sampah Melati 0')
+            ->where('reports.total', 10)->where('counts.Baru', 1)->where('counts.Ditangani', 10)
+            ->where('filters', ['q' => 'Melati', 'status' => 'Ditangani', 'sort' => 'terlama']));
         $this->get('/laporan?q=Melati&status=Ditangani&sort=terlama&page=2')->assertOk()
-            ->assertSee('Sampah Melati 8')->assertSee('Halaman 2 dari 2');
-        $this->get('/laporan?q=TakAda')->assertOk()->assertSee('Belum ada yang cocok.');
+            ->assertInertia(fn (Assert $page) => $page->has('reports.data', 2)
+                ->where('reports.data.0.title', 'Sampah Melati 8')->where('reports.currentPage', 2)->where('reports.lastPage', 2));
+        $this->get('/laporan?q=TakAda')->assertOk()->assertInertia(fn (Assert $page) => $page->has('reports.data', 0)->where('reports.total', 0));
         $this->get('/laporan/'.$other->id)->assertOk();
     }
 

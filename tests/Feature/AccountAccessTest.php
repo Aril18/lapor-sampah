@@ -6,6 +6,7 @@ use App\Models\Laporan;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class AccountAccessTest extends TestCase
@@ -89,8 +90,9 @@ class AccountAccessTest extends TestCase
         $legacy = $this->report(null, 'Laporan lama');
         $this->actingAs($owner);
         $response = $this->get('/laporan');
-        $response->assertOk()->assertSee($mine->judul)->assertDontSee($theirs->judul)->assertDontSee($legacy->judul);
-        $this->assertSame(1, (int) $response->viewData('counts')->sum());
+        $response->assertOk();
+        $response->assertInertia(fn (Assert $page) => $page->where('counts.Baru', 1)
+            ->has('reports.data', 1)->where('reports.data.0.id', $mine->id));
         $this->get('/laporan?q=pengguna')->assertOk()->assertDontSee($theirs->judul);
         $this->get('/laporan/'.$theirs->id)->assertForbidden();
         $this->get('/laporan/'.$theirs->id.'/edit')->assertForbidden();

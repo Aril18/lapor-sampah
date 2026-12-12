@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Laporan;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class WorkspaceLanguagesTest extends TestCase
@@ -28,7 +29,9 @@ class WorkspaceLanguagesTest extends TestCase
             $this->patch('/pengaturan/bahasa', ['locale' => $locale])->assertSessionHasNoErrors()->assertRedirect('/pengaturan');
             $this->assertSame($locale, $user->fresh()->preferred_locale);
             $this->get('/pengaturan')->assertOk()->assertSee('<html lang="'.$locale.'">', false)->assertSee($settings);
-            $this->get('/laporan')->assertOk()->assertSee($reports)->assertSee($report->judul);
+            $this->get('/laporan')->assertOk()->assertInertia(fn (Assert $page) => $page
+                ->where('locale', $locale)->where('translations.Laporan saya', $reports)
+                ->where('reports.data.0.title', $report->judul));
             $this->from('/pengaturan')->patch('/pengaturan/profil', [
                 'name' => $user->name, 'email' => 'changed@example.test', 'current_password' => 'wrong-password',
             ])->assertSessionHasErrorsIn('profile', ['current_password' => $passwordError]);
@@ -65,11 +68,13 @@ class WorkspaceLanguagesTest extends TestCase
             ->assertViewHas('queue', fn ($queue) => $queue->modelKeys() === [$oldestNew->id, $newestNew->id, $ongoing->id])
             ->assertViewHas('counts', fn ($counts) => $counts->sum() === 4 && $counts->get('Selesai') === 1)
             ->assertViewHas('userCount', 1);
-        foreach (['/laporan', '/laporan/'.$oldestNew->id, '/pengaturan'] as $url) {
+        $this->get('/laporan')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->component('Reports/Index')->where('auth.isAdmin', true)->where('translations.Navigasi admin', 'Admin navigation'));
+        foreach (['/laporan/'.$oldestNew->id, '/pengaturan'] as $url) {
             $this->get($url)->assertOk()->assertSee('data-admin-workspace', false)->assertSee('Admin navigation');
         }
         $this->get('/')->assertOk()->assertDontSee('data-admin-workspace', false);
-        $this->actingAs($user)->get('/laporan')->assertOk()->assertDontSee('data-admin-workspace', false);
+        $this->actingAs($user)->get('/laporan')->assertOk()->assertInertia(fn (Assert $page) => $page->where('auth.isAdmin', false));
         $this->get('/pengaturan')->assertOk()->assertDontSee('data-admin-workspace', false);
         $this->get('/admin')->assertForbidden();
     }

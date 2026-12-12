@@ -9,7 +9,7 @@
     @vite(['resources/css/app.css', 'resources/js/react.jsx'])
     @inertiaHead
 </head>
-<body class="is-app react-app">
+<body class="{{ auth()->user()?->is_admin ? 'is-admin' : 'is-app' }} react-app">
     @inertia
     <noscript><p class="container notice notice-error">{{ __('Aktifkan JavaScript untuk menggunakan halaman ini.') }}</p></noscript>
 </body>

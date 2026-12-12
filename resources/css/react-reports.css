@@ -1,0 +1,25 @@
+/* Komponen React berbagi warna dan komponen visual dengan halaman Blade. */
+.react-workspace { display: flex; flex-direction: column; min-height: 100dvh; }
+.react-workspace > main, .react-workspace .admin-main > main { flex: 1; }
+.react-workspace .admin-workspace { flex: 1; }
+.react-reports .directory-heading { flex-wrap: wrap; }
+.react-reports .directory-heading h2:focus { outline: none; }
+.react-reports .row-content { min-width: 0; overflow-wrap: anywhere; }
+.react-reports .row-content time { display: block; }
+.react-report-results.is-loading { opacity: .55; }
+.react-report-errors { margin: 0 26px 20px; }
+.react-workspace .admin-sidebar-note > .ui-icon { flex-shrink: 0; width: 22px; height: 22px; color: var(--lime); }
+.react-reports .status-badge { font-size: .875rem; }
+.react-reports .directory-heading > span, .react-reports .pagination { font-size: .875rem; }
+@media (max-width: 1023px) {
+    .react-app .admin-header .menu-toggle { background: var(--forest); color: white; border-color: var(--forest); }
+}
+@media (max-width: 767px) {
+    .react-reports .member-welcome h1 { overflow-wrap: anywhere; }
+    .react-report-errors { margin-inline: 20px; }
+    .react-reports .row-content time { font-size: .875rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .react-reports .stat-card { animation: feature-page-enter 350ms var(--card-delay) both; }
+    .react-report-results { animation: feature-page-enter 280ms both; transition: opacity 150ms; }
+}
