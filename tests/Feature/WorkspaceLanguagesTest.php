@@ -63,11 +63,10 @@ class WorkspaceLanguagesTest extends TestCase
         $ongoing = $this->report($user, 'Ongoing report', 'Ditangani');
         $this->report($user, 'Completed report', 'Selesai');
         $newestNew = $this->report($user, 'Second new report');
-        $this->actingAs($admin)->get('/admin')->assertOk()->assertSee('data-admin-workspace', false)
-            ->assertSee('Admin panel')->assertSee('Handling queue')->assertSee('Completion rate')
-            ->assertViewHas('queue', fn ($queue) => $queue->modelKeys() === [$oldestNew->id, $newestNew->id, $ongoing->id])
-            ->assertViewHas('counts', fn ($counts) => $counts->sum() === 4 && $counts->get('Selesai') === 1)
-            ->assertViewHas('userCount', 1);
+        $this->actingAs($admin)->get('/admin')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->component('Admin/Dashboard')->where('auth.isAdmin', true)->where('locale', 'en')
+            ->where('queue.0.id', $oldestNew->id)->where('queue.1.id', $newestNew->id)->where('queue.2.id', $ongoing->id)
+            ->where('counts', ['Baru' => 2, 'Ditangani' => 1, 'Selesai' => 1])->where('userCount', 1));
         $this->get('/laporan')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('Reports/Index')->where('auth.isAdmin', true)->where('translations.Navigasi admin', 'Admin navigation'));
         $this->get('/laporan/'.$oldestNew->id)->assertOk()->assertInertia(fn (Assert $page) => $page->component('Reports/Show')->where('auth.isAdmin', true));
@@ -81,8 +80,9 @@ class WorkspaceLanguagesTest extends TestCase
     public function test_empty_dashboard_and_unsupported_locale_are_safe(): void
     {
         $admin = User::factory()->create(['is_admin' => true, 'preferred_locale' => 'xx']);
-        $this->actingAs($admin)->get('/admin')->assertOk()->assertSee('Antrean sedang kosong.')
-            ->assertSee('0 dari 0 laporan telah selesai.')->assertSee('<html lang="id">', false);
+        $this->actingAs($admin)->get('/admin')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->component('Admin/Dashboard')->has('queue', 0)->where('counts', ['Baru' => 0, 'Ditangani' => 0, 'Selesai' => 0])
+            ->where('locale', 'id'));
         $this->from('/pengaturan')->patch('/pengaturan/bahasa', ['locale' => '../ja'])->assertSessionHasErrorsIn('preferences', 'locale');
         $this->assertSame('xx', $admin->fresh()->preferred_locale);
     }

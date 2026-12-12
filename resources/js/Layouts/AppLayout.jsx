@@ -7,12 +7,15 @@ import ReportLink from '../Components/ReportLink';
 const statuses = ['Baru', 'Ditangani', 'Selesai'];
 
 export default function AppLayout({ children }) {
-    const { props, url } = usePage();
+    const { props, url, component } = usePage();
     const { auth, urls, locale, csrfToken, flash } = props;
     const t = useTranslations();
     const [menuOpen, setMenuOpen] = useState(() => !window.matchMedia('(max-width: 1023px)').matches);
     const [leaving, setLeaving] = useState(false);
-    const admin = auth.isAdmin;
+    const home = component === 'Home';
+    const admin = !!auth?.isAdmin && !home;
+    const path = new URL(url, location.origin).pathname;
+    const reportList = component === 'Reports/Index';
     const selectedStatus = props.filters?.status ?? '';
 
     useEffect(() => {
@@ -27,28 +30,31 @@ export default function AppLayout({ children }) {
         setLeaving(false);
         document.documentElement.lang = locale;
         document.body.classList.toggle('is-admin', admin);
-        document.body.classList.toggle('is-app', !admin);
-    }, [url, locale, admin]);
+        document.body.classList.toggle('is-app', !admin && !home);
+        document.body.classList.toggle('is-home', home);
+        document.querySelector('main h1')?.setAttribute('tabindex', '-1');
+        document.querySelector('main h1')?.focus({ preventScroll: true });
+    }, [url, locale, admin, home]);
 
     useEffect(() => {
-        const account = String(auth.id);
+        const account = auth ? String(auth.id) : '';
         const versionKey = `lapor-account-version:${account}`;
         try {
             sessionStorage.setItem('lapor-active-account', account);
-            sessionStorage.setItem(versionKey, auth.profileVersion);
+            if (auth) sessionStorage.setItem(versionKey, auth.profileVersion);
         } catch { /* Penyimpanan browser bersifat opsional. */ }
         const restore = event => {
             setLeaving(false);
             if (event.type === 'pageshow' && !event.persisted) return;
             try {
                 if (sessionStorage.getItem('lapor-active-account') !== account ||
-                    sessionStorage.getItem(versionKey) !== auth.profileVersion) location.reload();
+                    (auth && sessionStorage.getItem(versionKey) !== auth.profileVersion)) location.reload();
             } catch { /* Halaman tetap dapat digunakan. */ }
         };
         window.addEventListener('pageshow', restore);
         window.addEventListener('popstate', restore);
         return () => { window.removeEventListener('pageshow', restore); window.removeEventListener('popstate', restore); };
-    }, [auth.id, auth.profileVersion]);
+    }, [auth?.id, auth?.profileVersion]);
 
     useEffect(() => {
         if (!leaving) return;
@@ -72,7 +78,7 @@ export default function AppLayout({ children }) {
     }
 
     function accountLink() {
-        return <ReportLink className="account-link" href={urls.settings} aria-label={t('Pengaturan akun')} title={t('Pengaturan akun')}>
+        return <ReportLink className="account-link" href={urls.settings} aria-label={t('Pengaturan akun')} title={t('Pengaturan akun')} aria-current={component === 'Settings/Edit' ? 'page' : undefined}>
             <span className="profile-avatar avatar-nav">{auth.avatarUrl ? <img src={auth.avatarUrl} alt=""/> : <span aria-hidden="true">{Array.from(auth.name)[0]?.toLocaleUpperCase(locale)}</span>}</span>
             <span className="account-name">{auth.name.length > 16 ? `${Array.from(auth.name).slice(0, 13).join('')}…` : auth.name}<small>{t('Pengaturan')}</small></span>
         </ReportLink>;
@@ -93,16 +99,19 @@ export default function AppLayout({ children }) {
     const header = admin ? <header className="site-header admin-header">
         <div className="admin-header-inner">
             <div className="admin-header-title"><span>{t('RUANG PENGELOLA')}</span><strong>{t('Panel admin')}</strong></div>
-            <div className="admin-header-actions"><a className="admin-public-link" href={urls.home}>{t('Buka situs')}</a>{accountLink()}{menu}</div>
+            <div className="admin-header-actions"><ReportLink className="admin-public-link" href={urls.home}>{t('Buka situs')}</ReportLink>{accountLink()}{menu}</div>
         </div>
     </header> : <header className="site-header">
         <div className="container header-inner">
-            <a className="brand" href={urls.home} aria-label={t('Lapor Sampah, Beranda')}>{brand}</a>{menu}
+            <ReportLink className="brand" href={urls.home} aria-label={t('Lapor Sampah, Beranda')}>{brand}</ReportLink>{menu}
             <nav id="site-navigation" className="site-navigation" aria-label={t('Navigasi utama')} hidden={!menuOpen} onKeyDown={closeMenu}>
-                <a href={urls.home}>{t('Beranda')}</a>
-                <ReportLink href={urls.reports} aria-current="page">{t('Laporan saya')}</ReportLink>
-                <ReportLink href={urls.createReport} className="button button-lime nav-create">{t('Buat laporan')}</ReportLink>
-                {accountLink()}{logout()}
+                <ReportLink href={urls.home} aria-current={home ? 'page' : undefined}>{t('Beranda')}</ReportLink>
+                {auth ? <>
+                    <ReportLink href={urls.reports} aria-current={component.startsWith('Reports/') && path !== '/laporan/buat' ? 'page' : undefined}>{t(auth.isAdmin ? 'Daftar laporan' : 'Laporan saya')}</ReportLink>
+                    {auth.isAdmin && <ReportLink href={urls.admin}>{t('Admin')}</ReportLink>}
+                    <ReportLink href={urls.createReport} className="button button-lime nav-create" aria-current={path === '/laporan/buat' ? 'page' : undefined}>{t('Buat laporan')}</ReportLink>
+                    {accountLink()}{logout()}
+                </> : <><ReportLink href={urls.login}>{t('Masuk')}</ReportLink><ReportLink className="button button-lime" href={urls.register}>{t('Daftar akun')}</ReportLink></>}
             </nav>
         </div>
     </header>;
@@ -114,7 +123,7 @@ export default function AppLayout({ children }) {
         </main>
         {admin ? <footer className="admin-footer"><span>Lapor Sampah</span><span>{t('Ruang pengelola')}</span></footer> :
             <footer className="site-footer"><div className="container footer-inner">
-                <a href={urls.home} className="footer-brand">Lapor Sampah<span>.</span></a><p>{t('Lingkungan yang bersih dimulai dari kepedulian kita.')}</p><ReportLink href={urls.createReport}>{t('Laporkan sampah')}</ReportLink>
+                <ReportLink href={urls.home} className="footer-brand">Lapor Sampah<span>.</span></ReportLink><p>{t('Lingkungan yang bersih dimulai dari kepedulian kita.')}</p><ReportLink href={urls.createReport}>{t('Laporkan sampah')}</ReportLink>
             </div></footer>}
     </>;
 
@@ -123,17 +132,17 @@ export default function AppLayout({ children }) {
         <a href="#konten" className="skip-link">{t('Langsung ke isi halaman')}</a>
         {admin ? <div className="admin-workspace" data-admin-workspace>
             <aside className="admin-sidebar" aria-label={t('Panel admin')} hidden={!menuOpen}>
-                <a className="brand admin-brand" href={urls.admin}>{brand}</a>
+                <ReportLink className="brand admin-brand" href={urls.admin}>{brand}</ReportLink>
                 <p className="admin-nav-caption">{t('PENGELOLAAN')}</p>
                 <nav id="site-navigation" className="admin-navigation" aria-label={t('Navigasi admin')} onKeyDown={closeMenu}>
-                    <a href={urls.admin}><span className="admin-nav-icon"><Icon name="grid"/></span>{t('Dashboard admin')}</a>
-                    <ReportLink href={urls.reports} aria-current={!selectedStatus ? 'page' : undefined}><span className="admin-nav-icon"><Icon name="list"/></span>{t('Semua laporan')}</ReportLink>
-                    {statuses.map((status, index) => <ReportLink key={status} className="admin-status-link" href={`${urls.reports}?${new URLSearchParams({ status })}`} aria-current={selectedStatus === status ? 'page' : undefined}>
+                    <ReportLink href={urls.admin} aria-current={component === 'Admin/Dashboard' ? 'page' : undefined}><span className="admin-nav-icon"><Icon name="grid"/></span>{t('Dashboard admin')}</ReportLink>
+                    <ReportLink href={urls.reports} aria-current={reportList && !selectedStatus ? 'page' : undefined}><span className="admin-nav-icon"><Icon name="list"/></span>{t('Semua laporan')}</ReportLink>
+                    {statuses.map((status, index) => <ReportLink key={status} className="admin-status-link" href={`${urls.reports}?${new URLSearchParams({ status })}`} aria-current={reportList && selectedStatus === status ? 'page' : undefined}>
                         <span className={`admin-status-dot dot-${index}`} aria-hidden="true"/>{t(status)}
                     </ReportLink>)}
                     <div className="admin-nav-divider"/>
-                    <ReportLink href={urls.createReport}><span className="admin-nav-icon"><Icon name="plus"/></span>{t('Buat laporan')}</ReportLink>
-                    <ReportLink href={urls.settings}><span className="admin-nav-icon"><Icon name="settings"/></span>{t('Pengaturan akun')}</ReportLink>
+                    <ReportLink href={urls.createReport} aria-current={path === '/laporan/buat' ? 'page' : undefined}><span className="admin-nav-icon"><Icon name="plus"/></span>{t('Buat laporan')}</ReportLink>
+                    <ReportLink href={urls.settings} aria-current={component === 'Settings/Edit' ? 'page' : undefined}><span className="admin-nav-icon"><Icon name="settings"/></span>{t('Pengaturan akun')}</ReportLink>
                     {logout(true)}
                 </nav>
                 <div className="admin-sidebar-note"><Icon/><div><strong>{t('Ruang pengelola')}</strong><p>{t('Kelola laporan untuk lingkungan yang lebih baik.')}</p></div></div>

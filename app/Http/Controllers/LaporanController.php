@@ -14,7 +14,6 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
-use Illuminate\View\View;
 use Inertia\Inertia;
 use Inertia\Response as InertiaResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -22,16 +21,16 @@ use Throwable;
 
 class LaporanController extends Controller
 {
-    public function home(Request $request): View
+    public function home(Request $request): InertiaResponse
     {
         $query = Laporan::query();
         if ($request->user()) {
             $query->visibleTo($request->user());
         }
 
-        return view('beranda', [
-            'counts' => $this->statusCounts(clone $query),
-            'latestReports' => $request->user() ? $query->latest('id')->limit(3)->get() : collect(),
+        return Inertia::render('Home', [
+            'counts' => $this->countValues(clone $query),
+            'latestReports' => $request->user() ? $query->latest('id')->limit(3)->get()->map(fn (Laporan $report) => $this->summary($report)) : [],
         ]);
     }
 
@@ -263,17 +262,35 @@ class LaporanController extends Controller
         return $redirect->with('success', __('Status laporan berhasil diperbarui menjadi :status.', ['status' => __($statusBaru)]));
     }
 
-    public function admin(): View
+    public function admin(): InertiaResponse
     {
-        return view('admin.dashboard', [
-            'counts' => $this->statusCounts(),
+        return Inertia::render('Admin/Dashboard', [
+            'counts' => $this->countValues(),
             'userCount' => User::query()->where('is_admin', false)->count(),
-            'reports' => Laporan::query()->with('user')->latest('id')->limit(6)->get(),
+            'reports' => Laporan::query()->with('user')->latest('id')->limit(6)->get()->map(fn (Laporan $report) => $this->summary($report, true)),
             'queue' => Laporan::query()->with('user')
                 ->whereIn('status', ['Baru', 'Ditangani'])
                 ->orderByRaw("CASE status WHEN 'Baru' THEN 0 ELSE 1 END")
-                ->oldest('id')->limit(5)->get(),
+                ->oldest('id')->limit(5)->get()->map(fn (Laporan $report) => $this->summary($report, true)),
         ]);
+    }
+
+    private function summary(Laporan $report, bool $withAuthor = false): array
+    {
+        return [
+            'id' => $report->id, 'title' => $report->judul, 'location' => $report->lokasi,
+            'description' => \Illuminate\Support\Str::limit($report->deskripsi, 150), 'status' => $report->status,
+            'author' => $withAuthor ? ($report->user?->name ?? __('Laporan lama tanpa akun')) : null,
+            'createdAt' => $report->created_at->toIso8601String(),
+            'createdLabel' => $report->created_at->timezone('Asia/Makassar')->locale(app()->getLocale())->translatedFormat('d M Y'),
+            'detailUrl' => route('laporan.show', $report),
+        ];
+    }
+
+    private function countValues(?Builder $query = null): array
+    {
+        $counts = $this->statusCounts($query);
+        return collect(['Baru', 'Ditangani', 'Selesai'])->mapWithKeys(fn (string $status) => [$status => (int) $counts->get($status, 0)])->all();
     }
 
     private function storePhoto(LaporanRequest $request): ?string

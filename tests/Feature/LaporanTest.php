@@ -95,7 +95,7 @@ class LaporanTest extends TestCase
     {
         $this->get('/')->assertOk()->assertSee('Jadi yang pertama peduli.');
         $this->report('Laporan terbaru', 'Selesai');
-        $this->get('/')->assertOk()->assertSee('Laporan terbaru')->assertSee('1 laporan');
+        $this->get('/')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Home')->where('latestReports.0.title', 'Laporan terbaru')->where('counts.Selesai', 1));
     }
 
     private function report(string $judul = 'Sampah di balai banjar', string $status = 'Baru'): Laporan

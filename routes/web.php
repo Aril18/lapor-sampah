@@ -4,7 +4,7 @@ use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
-Route::get('/', [LaporanController::class, 'home'])->name('beranda');
+Route::get('/', [LaporanController::class, 'home'])->middleware(\App\Http\Middleware\HandleInertiaRequests::class)->name('beranda');
 Route::middleware(['guest', \App\Http\Middleware\HandleInertiaRequests::class])->group(function () {
     Route::get('/masuk', [AuthController::class, 'login'])->name('login');
     Route::post('/masuk', [AuthController::class, 'authenticate'])->name('login.store');
@@ -18,7 +18,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/pengaturan/bahasa', [SettingsController::class, 'updateLanguage'])->middleware(\App\Http\Middleware\HandleInertiaRequests::class)->name('settings.language');
     Route::get('/pengaturan/avatar', [SettingsController::class, 'avatar'])->name('settings.avatar');
     Route::post('/keluar', [AuthController::class, 'logout'])->name('logout');
-    Route::get('/admin', [LaporanController::class, 'admin'])->middleware('can:access-admin')->name('admin.dashboard');
+    Route::get('/admin', [LaporanController::class, 'admin'])->middleware(['can:access-admin', \App\Http\Middleware\HandleInertiaRequests::class])->name('admin.dashboard');
     Route::get('/laporan', [LaporanController::class, 'index'])
         ->middleware(\App\Http\Middleware\HandleInertiaRequests::class)->name('laporan.index');
     Route::get('/laporan/buat', [LaporanController::class, 'create'])->middleware(\App\Http\Middleware\HandleInertiaRequests::class)->name('laporan.create');
