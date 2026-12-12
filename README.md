@@ -138,3 +138,46 @@ Laporan sampah tetap dapat dibuat tanpa membuat atau membayar tagihan.
 
 Jalankan php artisan migrate untuk menambahkan tabel tagihan tanpa menghapus
 akun atau laporan yang sudah tersimpan.
+
+### Pembayaran Midtrans
+
+Integrasi memakai Snap Redirect (checkout di halaman Midtrans), dengan sandbox
+sebagai nilai awal. Tidak ada SDK tambahan dan tidak ada kunci rahasia di React.
+Konfigurasi berikut ditambahkan sendiri ke .env lokal, bukan ke kode atau GitHub:
+
+```dotenv
+APP_URL=http://127.0.0.1:8000
+MIDTRANS_ENABLED=true
+MIDTRANS_ENVIRONMENT=sandbox
+MIDTRANS_MERCHANT_ID=
+MIDTRANS_SERVER_KEY=
+MIDTRANS_SIGNATURE_SECRET_KEY=
+```
+
+Isi kunci sandbox dari Settings > Access Keys di dashboard merchant Midtrans,
+lalu jalankan php artisan config:clear dan php artisan migrate. Jangan kirim kunci
+ke chat atau commit .env. Integrasi tidak mengaktifkan checkout sebelum semua
+konfigurasi tersedia. Kunci API dan Signature Secret Key dapat berbeda; gunakan
+field yang sesuai, mengikuti [Access Keys Midtrans](https://docs.midtrans.com/docs/access-keys).
+
+Set Payment Notification URL di dashboard Midtrans ke:
+https://domain-aplikasi/api/payments/midtrans/notification
+
+Notifikasi otomatis memerlukan URL publik HTTPS; Midtrans tidak bisa menghubungi
+127.0.0.1. Selama belajar di localhost, tombol Periksa pembayaran mengambil status
+langsung dari API Midtrans. Checkout uji coba menggunakan simulator sandbox.
+Jangan beralih ke production sebelum aktivasi merchant selesai dan konfigurasi
+HTTPS, kunci produksi, metode pembayaran, tarif, dan notifikasi sudah diuji.
+
+Nominal dan pemilik tagihan ditentukan server. Redirect browser atau query
+transaction_status tidak dapat membuat tagihan lunas. Webhook harus memiliki
+signature yang valid dan statusnya diverifikasi lagi melalui GET Status API.
+Klik ulang memakai usaha pembayaran aktif yang sama. Bila koneksi terputus,
+order dipertahankan sampai hasilnya jelas, sehingga tidak membuat order ganda.
+Tagihan dengan pembayaran aktif tidak bisa dibatalkan sebelum status diperiksa.
+Pembayaran sandbox dan production tidak dapat dicampur pada tagihan yang sama.
+Refund, chargeback, atau dua pembayaran terverifikasi untuk satu tagihan akan
+ditandai Perlu ditinjau, bukan otomatis diterbitkan bukti lunas baru.
+
+Pengujian otomatis memakai Http::fake dengan kunci palsu. Tidak ada uang asli
+atau transaksi merchant yang dikirim selama pengujian.

@@ -1,6 +1,13 @@
 <?php
 
 return [
+    'midtrans' => [
+        'enabled' => env('MIDTRANS_ENABLED', false),
+        'environment' => env('MIDTRANS_ENVIRONMENT', 'sandbox'),
+        'merchant_id' => env('MIDTRANS_MERCHANT_ID'),
+        'server_key' => env('MIDTRANS_SERVER_KEY'),
+        'signature_key' => env('MIDTRANS_SIGNATURE_SECRET_KEY'),
+    ],
 
     /*
     |--------------------------------------------------------------------------

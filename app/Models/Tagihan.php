@@ -5,14 +5,16 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Tagihan extends Model
 {
+    public const STATUSES = ['unpaid', 'paid', 'cancelled', 'review'];
     protected $attributes = ['status' => 'unpaid'];
 
     protected function casts(): array
     {
-        return ['user_id' => 'integer', 'created_by' => 'integer', 'amount' => 'integer',
+        return ['user_id' => 'integer', 'created_by' => 'integer', 'amount' => 'integer', 'paid_payment_id' => 'integer',
             'due_date' => 'date', 'paid_at' => 'datetime', 'cancelled_at' => 'datetime'];
     }
 
@@ -24,6 +26,16 @@ class Tagihan extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(PaymentAttempt::class);
+    }
+
+    public function paidPayment(): BelongsTo
+    {
+        return $this->belongsTo(PaymentAttempt::class, 'paid_payment_id');
     }
 
     public function scopeVisibleTo(Builder $query, User $user): void

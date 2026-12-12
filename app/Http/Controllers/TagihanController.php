@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\TagihanRequest;
 use App\Models\Tagihan;
 use App\Models\User;
+use App\Services\MidtransGateway;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,7 +21,7 @@ class TagihanController extends Controller
 {
     public function index(Request $request): Response
     {
-        $filters = $request->validate(['q' => ['nullable', 'string', 'max:100'], 'status' => ['nullable', Rule::in(['unpaid', 'paid', 'cancelled'])], 'page' => ['nullable', 'integer', 'min:1']]);
+        $filters = $request->validate(['q' => ['nullable', 'string', 'max:100'], 'status' => ['nullable', Rule::in(Tagihan::STATUSES)], 'page' => ['nullable', 'integer', 'min:1']]);
         $query = Tagihan::query()->visibleTo($request->user());
         $counts = (clone $query)->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
         $search = trim($filters['q'] ?? '');
@@ -35,7 +36,7 @@ class TagihanController extends Controller
                 'total' => $invoices->total(), 'currentPage' => $invoices->currentPage(), 'lastPage' => $invoices->lastPage(),
                 'previousUrl' => $invoices->previousPageUrl(), 'nextUrl' => $invoices->nextPageUrl(),
             ],
-            'counts' => collect(['unpaid', 'paid', 'cancelled'])->mapWithKeys(fn ($status) => [$status => (int) $counts->get($status, 0)]),
+            'counts' => collect(Tagihan::STATUSES)->mapWithKeys(fn ($status) => [$status => (int) $counts->get($status, 0)]),
             'filters' => ['q' => $search, 'status' => $filters['status'] ?? ''],
         ]);
     }
@@ -72,14 +73,22 @@ class TagihanController extends Controller
         return to_route('billing.show', $invoice)->with('success', __('Tagihan berhasil dibuat.'));
     }
 
-    public function show(Tagihan $tagihan): Response
+    public function show(Tagihan $tagihan, MidtransGateway $gateway): Response
     {
         Gate::authorize('view', $tagihan);
         return Inertia::render('Billing/Show', [
             'invoice' => [...$this->summary($tagihan), 'description' => $tagihan->description,
-                'canCancel' => Gate::allows('cancel', $tagihan), 'canPay' => Gate::allows('pay', $tagihan),
+                'canCancel' => Gate::allows('cancel', $tagihan) && ! $tagihan->payments()->whereNotNull('active_key')->exists(),
+                'canPay' => Gate::allows('pay', $tagihan),
                 'cancelUrl' => route('billing.cancel', $tagihan),
+                'payUrl' => route('billing.pay', $tagihan), 'syncUrl' => route('billing.sync', $tagihan),
             ],
+            'gateway' => ['available' => $gateway->available(), 'environment' => $gateway->environment()],
+            'payments' => $tagihan->payments()->latest('id')->limit(10)->get()->map(fn ($payment) => [
+                'reference' => $payment->order_id, 'status' => $payment->status, 'method' => $payment->payment_type,
+                'environment' => $payment->environment, 'createdAt' => $payment->created_at->toIso8601String(),
+                'checkedAt' => $payment->checked_at?->toIso8601String(), 'paidAt' => $payment->paid_at?->toIso8601String(),
+            ]),
         ]);
     }
 
@@ -89,6 +98,9 @@ class TagihanController extends Controller
         DB::transaction(function () use ($tagihan) {
             $invoice = Tagihan::query()->lockForUpdate()->findOrFail($tagihan->id);
             Gate::authorize('cancel', $invoice);
+            if ($invoice->payments()->whereNotNull('active_key')->exists()) {
+                throw ValidationException::withMessages(['payment' => __('Tagihan memiliki pembayaran aktif. Periksa status sebelum membatalkan.')]);
+            }
             $invoice->status = 'cancelled';
             $invoice->cancelled_at = now();
             $invoice->period_key = null;
@@ -105,6 +117,7 @@ class TagihanController extends Controller
             'amount' => $invoice->amount, 'status' => $invoice->status, 'overdue' => $invoice->isOverdue(),
             'dueDate' => $invoice->due_date->format('Y-m-d'), 'createdAt' => $invoice->created_at->toIso8601String(),
             'paidAt' => $invoice->paid_at?->toIso8601String(), 'detailUrl' => route('billing.show', $invoice),
+            'paymentEnvironment' => $invoice->payment_environment,
         ];
     }
 }

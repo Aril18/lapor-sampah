@@ -4,6 +4,7 @@ use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TagihanController;
+use App\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
 // Semua halaman menggunakan React; middleware Inertia dipasang pada grup web.
 Route::get('/', [LaporanController::class, 'home'])->name('beranda');
@@ -20,6 +21,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/tagihan', [TagihanController::class, 'store'])->name('billing.store');
     Route::get('/tagihan/{tagihan}', [TagihanController::class, 'show'])->name('billing.show');
     Route::patch('/tagihan/{tagihan}/batal', [TagihanController::class, 'cancel'])->name('billing.cancel');
+    Route::post('/tagihan/{tagihan}/bayar', [PaymentController::class, 'checkout'])->middleware('throttle:10,1')->name('billing.pay');
+    Route::post('/tagihan/{tagihan}/cek-pembayaran', [PaymentController::class, 'sync'])->middleware('throttle:20,1')->name('billing.sync');
     Route::get('/pengaturan', [SettingsController::class, 'edit'])->name('settings.edit');
     Route::patch('/pengaturan/profil', [SettingsController::class, 'updateProfile'])->name('settings.profile');
     Route::patch('/pengaturan/bahasa', [SettingsController::class, 'updateLanguage'])->name('settings.language');

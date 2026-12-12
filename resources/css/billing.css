@@ -1,5 +1,5 @@
 .billing-page { overflow-wrap: anywhere; }
-.billing-statistics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 28px; }
+.billing-statistics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 28px; }
 .billing-stat { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: white; }
 .billing-stat.is-selected { background: #edf4e3; border-color: #89aa69; }
 .billing-stat span { font-size: 14px; color: var(--muted); }
@@ -22,6 +22,12 @@
 .billing-payment h2 { margin-block: 20px 12px; font-size: 24px; }
 .billing-payment > p { color: var(--muted); font-size: 14px; line-height: 1.8; margin-bottom: 20px; }
 .billing-detail .detail-description p { white-space: pre-wrap; }
+.billing-sandbox { display: block; padding: 12px 15px; margin-bottom: 20px; background: #fff4cf; border: 1px solid #e9d695; border-radius: 10px; color: #775d18; font-size: 14px; }
+.billing-history { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.billing-history h2 { font-size: 20px; margin-bottom: 15px; }
+.billing-history li { padding-block: 14px; border-bottom: 1px solid var(--line); font-size: 14px; list-style: none; }
+.billing-history small { display: block; color: var(--muted); overflow-wrap: anywhere; }
+.billing-payment form + form { margin-top: 12px; }
 @media (max-width: 1023px) {
     .billing-row { grid-template-columns: minmax(0, 1fr) auto; gap: 16px; }
     .billing-detail-grid { grid-template-columns: minmax(0, 1fr); }
@@ -29,7 +35,7 @@
 }
 @media (max-width: 767px) {
     .billing-stat { flex-direction: column; align-items: flex-start; padding: 17px 13px; }
-    .billing-statistics { gap: 10px; }
+    .billing-statistics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .billing-stat span { font-size: 13px; }
     .billing-stat strong { font-size: 27px; }
     .billing-page .billing-filter { grid-template-columns: minmax(0, 1fr); }
