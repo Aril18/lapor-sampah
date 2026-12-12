@@ -58,41 +58,72 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 
-## Migrasi React bertahap
+## Lapor Sampah: React dan Laravel
 
-Proyek Lapor Sampah memakai Laravel 12, SQLite, dan Tailwind CSS.
-Fondasi React dipasang dengan Inertia agar controller, autentikasi, dan database Laravel tetap terhubung.
+Seluruh halaman aplikasi menggunakan React melalui Inertia. Laravel 12 tetap menangani
+autentikasi, kebijakan akses, validasi, SQLite, serta penyimpanan foto privat.
+Tailwind CSS dan stylesheet bersama mempertahankan tampilan aplikasi.
 
-- Halaman React berada di resources/js/Pages/.
-- Titik masuk React berada di resources/js/react.jsx.
-- Pembungkus HTML React berada di resources/views/react.blade.php.
-- Data bahasa dan URL dibagikan lewat app/Http/Middleware/HandleInertiaRequests.php.
-- Halaman Blade dapat dimigrasikan satu per satu. Middleware Inertia dipasang pada rute yang sudah dimigrasikan.
+### Tempat mengedit tampilan
 
-Setelah mengubah tampilan, jalankan npm run build.
-Jalankan pemeriksaan backend dengan php artisan test.
+Semua lokasi di bawah relatif terhadap folder proyek. Buka file JSX untuk mengubah tampilan.
 
-Setiap fitur atau tahap migrasi disimpan dalam commit tersendiri.
+| Halaman | File di resources/js/Pages |
+| --- | --- |
+| Beranda | Home.jsx |
+| Login dan pendaftaran | Auth/Login.jsx, Auth/Register.jsx |
+| Daftar, pencarian, filter, dan pagination | Reports/Index.jsx |
+| Detail, foto bukti, peta, dan perubahan status | Reports/Show.jsx |
+| Tambah dan edit laporan | Reports/Editor.jsx |
+| Profil, avatar, dan lima bahasa | Settings/Edit.jsx |
+| Dashboard pengelola | Admin/Dashboard.jsx |
+| Akses dibatasi | Errors/Forbidden.jsx |
 
-### Tahap pertama yang sudah dimigrasikan
+- resources/js/Layouts/AppLayout.jsx: navbar, sidebar admin, footer, dan navigasi akun.
+- resources/js/Layouts/AuthLayout.jsx: tata letak login dan pendaftaran.
+- resources/js/Components: komponen peta, pemilih foto, status, dan formulir yang digunakan bersama.
+- resources/js/react.jsx: titik masuk React, dengan halaman dimuat sesuai kebutuhan.
+- resources/css/app.css: stylesheet utama, termasuk Tailwind.
+- app/Http/Middleware/HandleInertiaRequests.php: data bahasa, akun, notifikasi, dan URL untuk React.
 
-Halaman /masuk dan /daftar sekarang memakai React dan Inertia.
-Komponennya berada di resources/js/Pages/Auth/Login.jsx dan Register.jsx.
-Komponen formulir bersama berada di resources/js/Components, sedangkan pembungkus halaman berada di resources/js/Layouts/AuthLayout.jsx.
+resources/views/react.blade.php hanya menyediakan dokumen HTML dan tempat React dipasang.
+Desain halaman tidak ditulis di file itu. Template halaman Blade lama tetap tersedia sebagai
+referensi belajar dan sudah tidak dipanggil oleh rute aplikasi.
 
-Setelah berhasil masuk atau mendaftar, Inertia melakukan navigasi penuh ke halaman laporan atau dashboard admin.
-Ini memungkinkan migrasi per fitur tanpa mengganti autentikasi, kebijakan akses, atau database.
+### Menjalankan di PowerShell
 
-### Tahap kedua: daftar laporan
+Dari folder lapor-sampah, setelah dependensi terpasang:
 
-Halaman /laporan sekarang memakai resources/js/Pages/Reports/Index.jsx.
-Pencarian, filter status, urutan, kartu statistik, dan pagination memakai Inertia tanpa memuat ulang dokumen.
-AppLayout.jsx menyediakan navigasi pengguna dan sidebar admin, termasuk foto profil.
-Controller tetap membatasi laporan pengguna dengan visibleTo dan hanya mengirim field yang dibutuhkan daftar.
-Foto bukti tetap dilayani melalui rute privat Laravel.
+```powershell
+npm run build
+& 'C:\xampp\php\php.exe' artisan serve
+```
 
-Halaman beranda, dashboard admin, formulir, detail, dan pengaturan masih memakai Blade.
-Tautan ke halaman tersebut menggunakan navigasi biasa; setelah menyimpan formulir Blade, pengguna kembali ke daftar React.
-Transisi mengikuti pengaturan kurangi gerakan pada perangkat.
+Buka http://127.0.0.1:8000 di browser. Setelah mengubah JSX/CSS, build kembali,
+atau gunakan npm run dev di terminal terpisah selama mengembangkan tampilan.
 
-Selesaikan dan periksa satu fitur sebelum membuat commit. Pengguna menjalankan git add dan git commit sendiri, lalu melanjutkan fitur berikutnya.
+### Perilaku yang dipertahankan
+
+Pengguna hanya melihat laporannya sendiri. Admin dapat meninjau semua laporan dan
+mengubah status dari Baru ke Ditangani lalu Selesai. Hak akses selalu diperiksa Laravel.
+Foto profil dan foto bukti disimpan privat; tidak perlu storage:link.
+Foto JPG, PNG, atau WebP maksimal 2 MB. Peta OpenStreetMap membutuhkan koneksi internet;
+alamat dan koordinat manual tetap tersedia. Akses lokasi perangkat diminta hanya saat tombolnya diklik.
+
+Navigasi fitur, login, pendaftaran, dan keluar menggunakan Inertia. Animasi mengikuti
+pengaturan kurangi gerakan. Bahasa Indonesia, Inggris, Melayu, Jepang, dan Mandarin
+disimpan per akun; isi laporan pengguna tidak diterjemahkan.
+
+### Pemeriksaan dan commit
+
+```powershell
+& 'C:\xampp\php\php.exe' artisan test
+npm run build
+```
+
+Pisahkan commit berdasarkan fitur. Pada sesi migrasi, patch berurutan disimpan di
+folder ../commit-react, di luar repositori aplikasi. Siapkan satu patch melalui
+Siapkan-Commit.ps1, periksa daftar file, lalu jalankan git commit sendiri.
+Script tersebut hanya menyiapkan index Git; tidak membuat commit, mengirim push,
+atau mengganti isi file kerja. Jangan gunakan git add . bila ingin mempertahankan
+pemisahan tahap migrasi ini. Folder latihan-laravel bukan bagian fitur aplikasi.

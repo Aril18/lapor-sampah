@@ -40,4 +40,23 @@ class ReactWorkspaceTest extends TestCase
             $this->get($url)->assertOk()->assertInertia(fn (Assert $page) => $page->component($component));
         }
     }
+
+    public function test_react_login_and_logout_redirect_to_inertia_pages_and_clear_history(): void
+    {
+        $user = User::factory()->create();
+        $initial = $this->get('/masuk');
+        $this->withHeaders(['X-Inertia' => 'true', 'X-Inertia-Version' => $initial->inertiaPage()['version']]);
+        $this->followingRedirects()->post('/masuk', ['email' => $user->email, 'password' => 'password'])
+            ->assertOk()->assertHeader('X-Inertia', 'true')->assertJsonPath('component', 'Reports/Index')
+            ->assertJsonPath('props.auth.id', $user->id)->assertJsonPath('clearHistory', true);
+        $this->followingRedirects()->post('/keluar')->assertOk()->assertJsonPath('component', 'Home')
+            ->assertJsonPath('props.auth', null)->assertJsonPath('clearHistory', true);
+        $this->assertGuest();
+    }
+
+    public function test_forbidden_application_page_is_rendered_in_react(): void
+    {
+        $this->actingAs(User::factory()->create())->get('/admin')->assertForbidden()
+            ->assertInertia(fn (Assert $page) => $page->component('Errors/Forbidden')->where('auth.isAdmin', false));
+    }
 }

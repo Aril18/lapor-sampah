@@ -40,9 +40,9 @@ export default function AuthLayout({ children }) {
         <a href="#konten" className="skip-link">{t('Langsung ke isi halaman')}</a>
         <header className="site-header">
             <div className="container header-inner">
-                <a className="brand" href={urls.home} aria-label={t('Lapor Sampah, Beranda')} onClick={() => setLeaving(true)}>
+                <Link className="brand" href={urls.home} aria-label={t('Lapor Sampah, Beranda')}>
                     <span className="brand-mark" aria-hidden="true">ls<span>.</span></span><span>Lapor Sampah</span>
-                </a>
+                </Link>
                 <button className="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{t('Menu')}</button>
                 <nav id="site-navigation" className="site-navigation" aria-label={t('Navigasi utama')} hidden={!menuOpen} onKeyDown={event => {
                     if (event.key === 'Escape' && window.matchMedia('(max-width: 1023px)').matches) {
@@ -50,7 +50,7 @@ export default function AuthLayout({ children }) {
                         document.querySelector('.menu-toggle')?.focus();
                     }
                 }}>
-                    <a href={urls.home} onClick={() => setLeaving(true)}>{t('Beranda')}</a>
+                    <Link href={urls.home}>{t('Beranda')}</Link>
                     <Link href={urls.login} aria-current={login ? 'page' : undefined}>{t('Masuk')}</Link>
                     <Link href={urls.register} className="button button-lime" aria-current={!login ? 'page' : undefined}>{t('Daftar akun')}</Link>
                 </nav>
@@ -70,7 +70,7 @@ export default function AuthLayout({ children }) {
             </div>
         </main>
         <footer className="site-footer">
-            <div className="container footer-inner"><a href={urls.home} className="footer-brand">Lapor Sampah<span>.</span></a><p>{t('Lingkungan yang bersih dimulai dari kepedulian kita.')}</p><Link href={urls.login}>{t('Masuk ke akun')}</Link></div>
+            <div className="container footer-inner"><Link href={urls.home} className="footer-brand">Lapor Sampah<span>.</span></Link><p>{t('Lingkungan yang bersih dimulai dari kepedulian kita.')}</p><Link href={urls.login}>{t('Masuk ke akun')}</Link></div>
         </footer>
     </div>;
 }

@@ -79,7 +79,7 @@ class ReactReportsTest extends TestCase
             ->component('Reports/Index')->has('errors.q')->has('errors.status')->has('errors.sort')->has('errors.page'));
     }
 
-    public function test_blade_form_redirect_displays_success_once_and_out_of_range_pages_are_safe(): void
+    public function test_form_redirect_displays_success_once_and_out_of_range_pages_are_safe(): void
     {
         $owner = User::factory()->create();
         $this->actingAs($owner)->post('/laporan', [

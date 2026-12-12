@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { usePage } from '@inertiajs/react';
+import { router, usePage } from '@inertiajs/react';
 import { useTranslations } from '../hooks/useTranslations';
 import Icon from '../Components/Icon';
 import ReportLink from '../Components/ReportLink';
@@ -12,6 +12,7 @@ export default function AppLayout({ children }) {
     const t = useTranslations();
     const [menuOpen, setMenuOpen] = useState(() => !window.matchMedia('(max-width: 1023px)').matches);
     const [leaving, setLeaving] = useState(false);
+    const [loggingOut, setLoggingOut] = useState(false);
     const home = component === 'Home';
     const admin = !!auth?.isAdmin && !home;
     const path = new URL(url, location.origin).pathname;
@@ -47,8 +48,10 @@ export default function AppLayout({ children }) {
             setLeaving(false);
             if (event.type === 'pageshow' && !event.persisted) return;
             try {
-                if (sessionStorage.getItem('lapor-active-account') !== account ||
-                    (auth && sessionStorage.getItem(versionKey) !== auth.profileVersion)) location.reload();
+                const target = event.type === 'popstate' ? event.state?.page?.props?.auth : auth;
+                const targetId = target ? String(target.id) : '';
+                if (sessionStorage.getItem('lapor-active-account') !== targetId ||
+                    (target && sessionStorage.getItem(`lapor-account-version:${targetId}`) !== target.profileVersion)) location.reload();
             } catch { /* Halaman tetap dapat digunakan. */ }
         };
         window.addEventListener('pageshow', restore);
@@ -85,10 +88,14 @@ export default function AppLayout({ children }) {
     }
 
     function logout(inSidebar = false) {
-        // POST biasa karena tujuan setelah keluar masih merupakan halaman Blade.
-        return <form action={urls.logout} method="POST" className={`logout-form ${inSidebar ? 'admin-logout' : ''}`} onSubmit={() => setLeaving(true)}>
+        return <form action={urls.logout} method="POST" className={`logout-form ${inSidebar ? 'admin-logout' : ''}`} onSubmit={event => {
+            event.preventDefault();
+            if (loggingOut) return;
+            setLoggingOut(true);
+            router.post(urls.logout, {}, { onFinish: () => setLoggingOut(false) });
+        }}>
             <input type="hidden" name="_token" value={csrfToken}/>
-            <button type="submit" className={inSidebar ? undefined : 'button button-ghost button-small'}>
+            <button type="submit" disabled={loggingOut} className={inSidebar ? undefined : 'button button-ghost button-small'}>
                 {inSidebar && <span className="admin-nav-icon"><Icon name="logout"/></span>}{t('Keluar')}
             </button>
         </form>;

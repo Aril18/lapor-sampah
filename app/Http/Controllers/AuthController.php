@@ -12,7 +12,6 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response as InertiaResponse;
-use Symfony\Component\HttpFoundation\Response;
 
 class AuthController extends Controller
 {
@@ -21,7 +20,7 @@ class AuthController extends Controller
         return Inertia::render('Auth/Login');
     }
 
-    public function authenticate(Request $request): Response
+    public function authenticate(Request $request): RedirectResponse
     {
         $input = $request->validate([
             'email' => ['required', 'string', 'email', 'max:255'],
@@ -49,7 +48,8 @@ class AuthController extends Controller
 
         $redirect = redirect()->intended(route($request->user()->is_admin ? 'admin.dashboard' : 'laporan.index'));
 
-        return $request->header('X-Inertia') ? Inertia::location($redirect->getTargetUrl()) : $redirect;
+        Inertia::clearHistory();
+        return $redirect;
     }
 
     public function register(): InertiaResponse
@@ -57,7 +57,7 @@ class AuthController extends Controller
         return Inertia::render('Auth/Register');
     }
 
-    public function store(Request $request): Response
+    public function store(Request $request): RedirectResponse
     {
         $input = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -92,7 +92,8 @@ class AuthController extends Controller
 
         $request->session()->flash('success', __('Akun berhasil dibuat. Selamat datang, :name.', ['name' => $user->name]));
 
-        return $request->header('X-Inertia') ? Inertia::location(route('laporan.index')) : to_route('laporan.index');
+        Inertia::clearHistory();
+        return to_route('laporan.index');
     }
 
     public function logout(Request $request): RedirectResponse
@@ -102,6 +103,7 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
         $request->session()->put('locale', $locale);
+        Inertia::clearHistory();
 
         return to_route('beranda');
     }

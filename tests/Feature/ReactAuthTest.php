@@ -23,13 +23,13 @@ class ReactAuthTest extends TestCase
             ->component('Auth/Login')->where('locale', 'en')->where('translations.Masuk', 'Sign in'));
     }
 
-    public function test_react_login_uses_full_navigation_to_existing_user_and_admin_pages(): void
+    public function test_react_login_redirects_to_react_user_and_admin_pages(): void
     {
         foreach ([false => '/laporan', true => '/admin'] as $admin => $destination) {
             $user = User::factory()->create(['is_admin' => (bool) $admin]);
             $this->withHeaders(['X-Inertia' => 'true'])->post('/masuk', [
                 'email' => strtoupper($user->email), 'password' => 'password',
-            ])->assertStatus(409)->assertHeader('X-Inertia-Location', url($destination));
+            ])->assertRedirect($destination);
             $this->assertAuthenticatedAs($user);
             $this->post('/keluar');
             $this->assertGuest();
@@ -41,7 +41,7 @@ class ReactAuthTest extends TestCase
         $user = User::factory()->create();
         $this->withSession(['url.intended' => route('settings.edit')])->withHeaders(['X-Inertia' => 'true'])
             ->post('/masuk', ['email' => $user->email, 'password' => 'password'])
-            ->assertStatus(409)->assertHeader('X-Inertia-Location', route('settings.edit'));
+            ->assertRedirect(route('settings.edit'));
     }
 
     public function test_react_registration_keeps_normal_user_role_and_redirects_to_reports(): void
@@ -50,7 +50,7 @@ class ReactAuthTest extends TestCase
             'name' => 'Warga React', 'email' => 'REACT@example.test',
             'password' => 'react-account-test', 'password_confirmation' => 'react-account-test',
             'is_admin' => true,
-        ])->assertStatus(409)->assertHeader('X-Inertia-Location', route('laporan.index'));
+        ])->assertRedirect(route('laporan.index'));
         $user = User::firstOrFail();
         $this->assertFalse($user->is_admin);
         $this->assertSame('react@example.test', $user->email);
