@@ -181,3 +181,16 @@ ditandai Perlu ditinjau, bukan otomatis diterbitkan bukti lunas baru.
 
 Pengujian otomatis memakai Http::fake dengan kunci palsu. Tidak ada uang asli
 atau transaksi merchant yang dikirim selama pengujian.
+
+### Bukti pembayaran dan rekap
+
+Bukti pembayaran React hanya tersedia bagi pemilik tagihan dan admin setelah
+konfirmasi terverifikasi. Tombol Cetak / simpan PDF menggunakan dialog cetak
+browser. Bukti sandbox selalu diberi label simulasi dan bukan bukti uang asli.
+Nama dan email pembayar disalin saat checkout agar arsip pembayaran baru tidak
+berubah ketika profil akun diedit. Tagihan berstatus Perlu ditinjau tidak
+menerbitkan bukti lunas.
+
+Rekap membedakan pembayaran produksi dan sandbox. Admin dapat mengekspor semua
+tagihan yang sesuai filter ke CSV. Ekspor tidak berisi kunci/token pembayaran,
+dan nilai teks yang berpotensi menjadi formula spreadsheet dinetralkan.

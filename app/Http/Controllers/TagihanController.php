@@ -16,6 +16,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class TagihanController extends Controller
 {
@@ -24,6 +25,11 @@ class TagihanController extends Controller
         $filters = $request->validate(['q' => ['nullable', 'string', 'max:100'], 'status' => ['nullable', Rule::in(Tagihan::STATUSES)], 'page' => ['nullable', 'integer', 'min:1']]);
         $query = Tagihan::query()->visibleTo($request->user());
         $counts = (clone $query)->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
+        $totals = [
+            'outstanding' => (int) (clone $query)->where('status', 'unpaid')->sum('amount'),
+            'sandboxPaid' => (int) (clone $query)->where('status', 'paid')->whereNotNull('paid_payment_id')->where('payment_environment', 'sandbox')->sum('amount'),
+            'productionPaid' => (int) (clone $query)->where('status', 'paid')->whereNotNull('paid_payment_id')->where('payment_environment', 'production')->sum('amount'),
+        ];
         $search = trim($filters['q'] ?? '');
         if ($search !== '') $query->where(function ($query) use ($search) {
             $query->where('number', 'like', '%'.$search.'%')->orWhere('title', 'like', '%'.$search.'%');
@@ -38,6 +44,8 @@ class TagihanController extends Controller
             ],
             'counts' => collect(Tagihan::STATUSES)->mapWithKeys(fn ($status) => [$status => (int) $counts->get($status, 0)]),
             'filters' => ['q' => $search, 'status' => $filters['status'] ?? ''],
+            'totals' => $totals,
+            'exportUrl' => $request->user()->is_admin ? route('billing.export', ['q' => $search, 'status' => $filters['status'] ?? '']) : null,
         ]);
     }
 
@@ -82,6 +90,7 @@ class TagihanController extends Controller
                 'canPay' => Gate::allows('pay', $tagihan),
                 'cancelUrl' => route('billing.cancel', $tagihan),
                 'payUrl' => route('billing.pay', $tagihan), 'syncUrl' => route('billing.sync', $tagihan),
+                'receiptUrl' => $tagihan->status === 'paid' && $tagihan->paidPayment?->status === 'paid' ? route('billing.receipt', $tagihan) : null,
             ],
             'gateway' => ['available' => $gateway->available(), 'environment' => $gateway->environment()],
             'payments' => $tagihan->payments()->latest('id')->limit(10)->get()->map(fn ($payment) => [
@@ -107,6 +116,49 @@ class TagihanController extends Controller
             $invoice->save();
         }, 3);
         return to_route('billing.show', $tagihan)->with('success', __('Tagihan berhasil dibatalkan.'));
+    }
+
+    public function receipt(Tagihan $tagihan): Response|RedirectResponse
+    {
+        Gate::authorize('view', $tagihan);
+        $payment = $tagihan->paidPayment;
+        if ($tagihan->status !== 'paid' || ! $payment || $payment->status !== 'paid'
+            || $payment->tagihan_id !== $tagihan->id || $payment->amount !== $tagihan->amount) {
+            return to_route('billing.show', $tagihan)->withErrors(['payment' => __('Bukti pembayaran tersedia setelah pembayaran terverifikasi.')]);
+        }
+        return Inertia::render('Billing/Receipt', [
+            'receipt' => [
+                'number' => $tagihan->number, 'title' => $tagihan->title, 'kind' => $tagihan->kind, 'period' => $tagihan->period,
+                'payer' => $payment->payer_name ?? $tagihan->user->name, 'email' => $payment->payer_email ?? $tagihan->user->email,
+                'amount' => $payment->amount, 'confirmedAt' => $payment->paid_at?->toIso8601String(),
+                'reference' => $payment->order_id, 'method' => $payment->payment_type,
+                'environment' => $payment->environment, 'detailUrl' => route('billing.show', $tagihan),
+            ],
+        ]);
+    }
+
+    public function export(Request $request): StreamedResponse
+    {
+        Gate::authorize('create', Tagihan::class);
+        $filters = $request->validate(['q' => ['nullable', 'string', 'max:100'], 'status' => ['nullable', Rule::in(Tagihan::STATUSES)]]);
+        $query = Tagihan::query()->with(['user', 'paidPayment']);
+        $search = trim($filters['q'] ?? '');
+        if ($search !== '') $query->where(fn ($query) => $query->where('number', 'like', '%'.$search.'%')->orWhere('title', 'like', '%'.$search.'%'));
+        if ($filters['status'] ?? '') $query->where('status', $filters['status']);
+        return response()->streamDownload(function () use ($query) {
+            $output = fopen('php://output', 'wb');
+            fwrite($output, "\xEF\xBB\xBF");
+            fputcsv($output, ['Nomor tagihan', 'Penerima', 'Layanan', 'Periode', 'Nominal IDR', 'Status', 'Jatuh tempo', 'Dikonfirmasi', 'Lingkungan', 'Referensi pembayaran'], ',', '"', '');
+            foreach ($query->latest('id')->lazy(200) as $invoice) {
+                $row = [$invoice->number, $invoice->paidPayment?->payer_name ?? $invoice->user->name,
+                    $invoice->kind, $invoice->period, $invoice->amount, $invoice->status,
+                    $invoice->due_date->format('Y-m-d'), $invoice->paid_at?->toIso8601String(),
+                    $invoice->payment_environment, $invoice->paidPayment?->order_id];
+                $row = array_map(fn ($value) => is_string($value) && preg_match('/^(?:\s*[=+\-@]|[\t\r\n])/u', $value) ? "'".$value : $value, $row);
+                fputcsv($output, $row, ',', '"', '');
+            }
+            fclose($output);
+        }, 'tagihan-lapor-sampah.csv', ['Content-Type' => 'text/csv; charset=UTF-8', 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
     }
 
     private function summary(Tagihan $invoice): array

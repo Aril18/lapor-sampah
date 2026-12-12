@@ -51,7 +51,7 @@ class MidtransGateway
             $response = $this->request()->post($base.'/snap/v1/transactions', [
                 'transaction_details' => ['order_id' => $attempt->order_id, 'gross_amount' => $attempt->amount],
                 'item_details' => [['id' => $invoice->number, 'price' => $attempt->amount, 'quantity' => 1, 'name' => Str::limit($invoice->title, 45, '')]],
-                'customer_details' => ['first_name' => Str::limit($invoice->user->name, 50, ''), 'email' => $invoice->user->email],
+                'customer_details' => ['first_name' => Str::limit($attempt->payer_name ?? $invoice->user->name, 50, ''), 'email' => $attempt->payer_email ?? $invoice->user->email],
                 'callbacks' => ['finish' => rtrim(config('app.url'), '/').route('billing.show', $invoice, false)],
                 'expiry' => ['start_time' => $attempt->created_at->timezone('Asia/Makassar')->format('Y-m-d H:i:s O'), 'unit' => 'hours', 'duration' => 24],
             ]);

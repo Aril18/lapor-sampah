@@ -383,5 +383,22 @@
     "Status pembayaran belum dapat diperiksa. Coba lagi nanti.": "Status pembayaran belum dapat disemak. Cuba lagi nanti.",
     "Pembayaran sedang disiapkan. Periksa status beberapa saat lagi.": "Pembayaran sedang disediakan. Semak status sebentar lagi.",
     "Status telah diperiksa. Muat ulang tagihan sebelum melanjutkan pembayaran.": "Status telah disemak. Muat semula bil sebelum meneruskan pembayaran.",
-    "Data konfirmasi pembayaran tidak sesuai dengan tagihan.": "Pengesahan pembayaran tidak sepadan dengan bil."
+    "Data konfirmasi pembayaran tidak sesuai dengan tagihan.": "Pengesahan pembayaran tidak sepadan dengan bil.",
+    "Ekspor CSV": "Eksport CSV",
+    "Ringkasan pembayaran": "Ringkasan pembayaran",
+    "Total belum dibayar": "Jumlah belum dibayar",
+    "Pembayaran produksi terverifikasi": "Pembayaran produksi disahkan",
+    "Pembayaran uji coba": "Pembayaran ujian",
+    "Lihat bukti pembayaran": "Lihat bukti pembayaran",
+    "Bukti pembayaran": "Bukti pembayaran",
+    "Kembali ke tagihan": "Kembali ke bil",
+    "Cetak / simpan PDF": "Cetak / simpan PDF",
+    "PEMBAYARAN TERVERIFIKASI": "PEMBAYARAN DISAHKAN",
+    "SIMULASI SANDBOX — bukan bukti pembayaran uang asli.": "SIMULASI SANDBOX — bukan bukti pembayaran wang sebenar.",
+    "Dibayarkan oleh": "Dibayar oleh",
+    "Dikonfirmasi pada": "Disahkan pada",
+    "Metode pembayaran": "Kaedah pembayaran",
+    "Referensi pembayaran": "Rujukan pembayaran",
+    "Simpan bukti ini untuk arsip pembayaran layanan kebersihan.": "Simpan bukti ini untuk rekod pembayaran perkhidmatan kebersihan.",
+    "Bukti pembayaran tersedia setelah pembayaran terverifikasi.": "Bukti tersedia selepas pembayaran disahkan."
 }

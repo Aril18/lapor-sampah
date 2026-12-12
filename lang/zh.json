@@ -383,5 +383,22 @@
     "Status pembayaran belum dapat diperiksa. Coba lagi nanti.": "暂时无法检查付款状态，请稍后重试。",
     "Pembayaran sedang disiapkan. Periksa status beberapa saat lagi.": "正在准备付款，请稍后检查状态。",
     "Status telah diperiksa. Muat ulang tagihan sebelum melanjutkan pembayaran.": "已检查状态，请刷新账单后继续支付。",
-    "Data konfirmasi pembayaran tidak sesuai dengan tagihan.": "付款确认信息与账单不匹配。"
+    "Data konfirmasi pembayaran tidak sesuai dengan tagihan.": "付款确认信息与账单不匹配。",
+    "Ekspor CSV": "导出 CSV",
+    "Ringkasan pembayaran": "付款概览",
+    "Total belum dibayar": "待支付总额",
+    "Pembayaran produksi terverifikasi": "已核实的正式付款",
+    "Pembayaran uji coba": "测试付款",
+    "Lihat bukti pembayaran": "查看付款凭证",
+    "Bukti pembayaran": "付款凭证",
+    "Kembali ke tagihan": "返回账单",
+    "Cetak / simpan PDF": "打印 / 保存 PDF",
+    "PEMBAYARAN TERVERIFIKASI": "已核实付款",
+    "SIMULASI SANDBOX — bukan bukti pembayaran uang asli.": "沙盒模拟，此凭证不代表真实款项支付。",
+    "Dibayarkan oleh": "付款人",
+    "Dikonfirmasi pada": "确认时间",
+    "Metode pembayaran": "支付方式",
+    "Referensi pembayaran": "付款参考编号",
+    "Simpan bukti ini untuk arsip pembayaran layanan kebersihan.": "请保留此凭证作为清洁服务付款记录。",
+    "Bukti pembayaran tersedia setelah pembayaran terverifikasi.": "付款核实后可查看凭证。"
 }

@@ -383,5 +383,22 @@
     "Status pembayaran belum dapat diperiksa. Coba lagi nanti.": "Payment status could not be checked. Please try again later.",
     "Pembayaran sedang disiapkan. Periksa status beberapa saat lagi.": "Payment is being prepared. Check the status again shortly.",
     "Status telah diperiksa. Muat ulang tagihan sebelum melanjutkan pembayaran.": "Status checked. Reload the bill before continuing payment.",
-    "Data konfirmasi pembayaran tidak sesuai dengan tagihan.": "The payment confirmation does not match the bill."
+    "Data konfirmasi pembayaran tidak sesuai dengan tagihan.": "The payment confirmation does not match the bill.",
+    "Ekspor CSV": "Export CSV",
+    "Ringkasan pembayaran": "Payment overview",
+    "Total belum dibayar": "Total outstanding",
+    "Pembayaran produksi terverifikasi": "Verified production payments",
+    "Pembayaran uji coba": "Test payments",
+    "Lihat bukti pembayaran": "View payment receipt",
+    "Bukti pembayaran": "Payment receipt",
+    "Kembali ke tagihan": "Back to bill",
+    "Cetak / simpan PDF": "Print / save PDF",
+    "PEMBAYARAN TERVERIFIKASI": "VERIFIED PAYMENT",
+    "SIMULASI SANDBOX — bukan bukti pembayaran uang asli.": "SANDBOX SIMULATION — this is not a receipt for real money.",
+    "Dibayarkan oleh": "Paid by",
+    "Dikonfirmasi pada": "Confirmed at",
+    "Metode pembayaran": "Payment method",
+    "Referensi pembayaran": "Payment reference",
+    "Simpan bukti ini untuk arsip pembayaran layanan kebersihan.": "Keep this receipt for your waste-service payment records.",
+    "Bukti pembayaran tersedia setelah pembayaran terverifikasi.": "A receipt is available after payment verification."
 }

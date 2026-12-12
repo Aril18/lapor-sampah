@@ -383,5 +383,22 @@
     "Status pembayaran belum dapat diperiksa. Coba lagi nanti.": "支払い状況を確認できません。後でもう一度お試しください。",
     "Pembayaran sedang disiapkan. Periksa status beberapa saat lagi.": "決済を準備中です。しばらくしてから再確認してください。",
     "Status telah diperiksa. Muat ulang tagihan sebelum melanjutkan pembayaran.": "状況を確認しました。支払いを続ける前に請求を再読み込みしてください。",
-    "Data konfirmasi pembayaran tidak sesuai dengan tagihan.": "支払い確認データが請求と一致しません。"
+    "Data konfirmasi pembayaran tidak sesuai dengan tagihan.": "支払い確認データが請求と一致しません。",
+    "Ekspor CSV": "CSV出力",
+    "Ringkasan pembayaran": "支払い概要",
+    "Total belum dibayar": "未払い合計",
+    "Pembayaran produksi terverifikasi": "確認済みの本番決済",
+    "Pembayaran uji coba": "テスト決済",
+    "Lihat bukti pembayaran": "領収書を見る",
+    "Bukti pembayaran": "領収書",
+    "Kembali ke tagihan": "請求に戻る",
+    "Cetak / simpan PDF": "印刷・PDF保存",
+    "PEMBAYARAN TERVERIFIKASI": "確認済みの支払い",
+    "SIMULASI SANDBOX — bukan bukti pembayaran uang asli.": "サンドボックスのシミュレーションです。実際の金銭の領収書ではありません。",
+    "Dibayarkan oleh": "支払者",
+    "Dikonfirmasi pada": "確認日時",
+    "Metode pembayaran": "支払い方法",
+    "Referensi pembayaran": "決済参照番号",
+    "Simpan bukti ini untuk arsip pembayaran layanan kebersihan.": "清掃サービスの支払い記録として保存してください。",
+    "Bukti pembayaran tersedia setelah pembayaran terverifikasi.": "支払い確認後に領収書を表示できます。"
 }

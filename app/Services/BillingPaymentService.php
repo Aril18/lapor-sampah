@@ -34,6 +34,8 @@ class BillingPaymentService
                 $attempt->order_id = 'LS-PAY-'.Str::ulid();
                 $attempt->environment = $this->gateway->environment();
                 $attempt->amount = $invoice->amount;
+                $attempt->payer_name = $invoice->user->name;
+                $attempt->payer_email = $invoice->user->email;
                 $attempt->active_key = $invoice->id;
                 $attempt->status = 'creating';
                 $attempt->expires_at = now()->addHours(24);

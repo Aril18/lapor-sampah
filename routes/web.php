@@ -18,8 +18,10 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/tagihan', [TagihanController::class, 'index'])->name('billing.index');
     Route::get('/tagihan/buat', [TagihanController::class, 'create'])->name('billing.create');
+    Route::get('/tagihan/ekspor', [TagihanController::class, 'export'])->name('billing.export');
     Route::post('/tagihan', [TagihanController::class, 'store'])->name('billing.store');
     Route::get('/tagihan/{tagihan}', [TagihanController::class, 'show'])->name('billing.show');
+    Route::get('/tagihan/{tagihan}/bukti', [TagihanController::class, 'receipt'])->name('billing.receipt');
     Route::patch('/tagihan/{tagihan}/batal', [TagihanController::class, 'cancel'])->name('billing.cancel');
     Route::post('/tagihan/{tagihan}/bayar', [PaymentController::class, 'checkout'])->middleware('throttle:10,1')->name('billing.pay');
     Route::post('/tagihan/{tagihan}/cek-pembayaran', [PaymentController::class, 'sync'])->middleware('throttle:20,1')->name('billing.sync');

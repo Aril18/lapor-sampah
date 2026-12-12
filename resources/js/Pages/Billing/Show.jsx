@@ -24,6 +24,7 @@ export default function Show({ invoice, gateway, payments }) {
             {(invoice.paymentEnvironment === 'sandbox' || (!invoice.paymentEnvironment && gateway.environment === 'sandbox')) && <span className="billing-sandbox">{t('Mode uji coba. Tidak ada uang asli yang ditagihkan.')}</span>}
             <p>{t(invoice.status === 'paid' ? 'Pembayaran sudah dikonfirmasi.' : invoice.status === 'cancelled' ? 'Tagihan ini sudah dibatalkan.' : invoice.status === 'review' ? 'Pembayaran perlu ditinjau pengelola. Hubungi pengelola untuk tindak lanjut.' : 'Tagihan menunggu pembayaran dari pengguna.')}</p>
             <FormErrors errors={checkout.errors}/><FormErrors errors={sync.errors}/>
+            {invoice.receiptUrl && <ReportLink className="button button-forest button-full" href={invoice.receiptUrl}>{t('Lihat bukti pembayaran')}</ReportLink>}
             {invoice.canPay && <>
                 {!gateway.available && <p className="notice notice-error">{t('Pembayaran online belum diaktifkan oleh pengelola.')}</p>}
                 {invoice.paymentEnvironment && invoice.paymentEnvironment !== gateway.environment && <p className="notice notice-error">{t('Lingkungan pembayaran berbeda. Hubungi pengelola.')}</p>}
