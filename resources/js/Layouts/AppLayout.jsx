@@ -101,7 +101,7 @@ export default function AppLayout({ children }) {
             <nav id="site-navigation" className="site-navigation" aria-label={t('Navigasi utama')} hidden={!menuOpen} onKeyDown={closeMenu}>
                 <a href={urls.home}>{t('Beranda')}</a>
                 <ReportLink href={urls.reports} aria-current="page">{t('Laporan saya')}</ReportLink>
-                <a href={urls.createReport} className="button button-lime nav-create">{t('Buat laporan')}</a>
+                <ReportLink href={urls.createReport} className="button button-lime nav-create">{t('Buat laporan')}</ReportLink>
                 {accountLink()}{logout()}
             </nav>
         </div>
@@ -114,7 +114,7 @@ export default function AppLayout({ children }) {
         </main>
         {admin ? <footer className="admin-footer"><span>Lapor Sampah</span><span>{t('Ruang pengelola')}</span></footer> :
             <footer className="site-footer"><div className="container footer-inner">
-                <a href={urls.home} className="footer-brand">Lapor Sampah<span>.</span></a><p>{t('Lingkungan yang bersih dimulai dari kepedulian kita.')}</p><a href={urls.createReport}>{t('Laporkan sampah')}</a>
+                <a href={urls.home} className="footer-brand">Lapor Sampah<span>.</span></a><p>{t('Lingkungan yang bersih dimulai dari kepedulian kita.')}</p><ReportLink href={urls.createReport}>{t('Laporkan sampah')}</ReportLink>
             </div></footer>}
     </>;
 
@@ -132,7 +132,7 @@ export default function AppLayout({ children }) {
                         <span className={`admin-status-dot dot-${index}`} aria-hidden="true"/>{t(status)}
                     </ReportLink>)}
                     <div className="admin-nav-divider"/>
-                    <a href={urls.createReport}><span className="admin-nav-icon"><Icon name="plus"/></span>{t('Buat laporan')}</a>
+                    <ReportLink href={urls.createReport}><span className="admin-nav-icon"><Icon name="plus"/></span>{t('Buat laporan')}</ReportLink>
                     <a href={urls.settings}><span className="admin-nav-icon"><Icon name="settings"/></span>{t('Pengaturan akun')}</a>
                     {logout(true)}
                 </nav>

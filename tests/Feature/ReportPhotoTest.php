@@ -112,7 +112,7 @@ class ReportPhotoTest extends TestCase
         $this->assertNull($report->photo_path);
         $this->get('/laporan/'.$report->id)->assertOk()->assertSee('Belum ada foto bukti pada laporan ini.');
         $this->get('/laporan/'.$report->id.'/foto')->assertNotFound();
-        $this->get('/laporan/'.$report->id.'/edit')->assertOk()->assertSee('name="foto"', false);
+        $this->get('/laporan/'.$report->id.'/edit')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Reports/Editor')->where('report.photoUrl', null));
     }
 
     private function input(): array

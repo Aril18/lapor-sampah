@@ -95,11 +95,11 @@ class LaporanController extends Controller
         ]);
     }
 
-    public function create(): View
+    public function create(): InertiaResponse
     {
         Gate::authorize('create', Laporan::class);
 
-        return view('laporan.buat', ['laporan' => new Laporan]);
+        return Inertia::render('Reports/Editor', ['report' => null, 'submitUrl' => route('laporan.store'), 'cancelUrl' => route('laporan.index')]);
     }
 
     public function store(LaporanRequest $request): RedirectResponse
@@ -155,11 +155,18 @@ class LaporanController extends Controller
         ]);
     }
 
-    public function edit(Laporan $laporan): View
+    public function edit(Laporan $laporan): InertiaResponse
     {
         Gate::authorize('update', $laporan);
 
-        return view('laporan.edit', ['laporan' => $laporan]);
+        return Inertia::render('Reports/Editor', [
+            'report' => [
+                'id' => $laporan->id, 'judul' => $laporan->judul, 'lokasi' => $laporan->lokasi,
+                'deskripsi' => $laporan->deskripsi, 'status' => $laporan->status,
+                'latitude' => $laporan->latitude, 'longitude' => $laporan->longitude, 'photoUrl' => $laporan->photoUrl(),
+            ],
+            'submitUrl' => route('laporan.update', $laporan), 'cancelUrl' => route('laporan.show', $laporan),
+        ]);
     }
 
     public function photo(Laporan $laporan): StreamedResponse

@@ -41,10 +41,9 @@ class LaporanTest extends TestCase
             'judul' => 'Laporan yang perlu dilengkapi',
             'lokasi' => '',
             'deskripsi' => '',
-        ])->assertRedirect('/laporan/buat')->assertSessionHasErrors(['lokasi', 'deskripsi']);
+        ])->assertRedirect('/laporan/buat')->assertSessionHasErrors(['lokasi', 'deskripsi'])->assertSessionHas('_old_input.judul', 'Laporan yang perlu dilengkapi');
         $this->get('/laporan/buat')->assertOk()
-            ->assertSee('Laporan yang perlu dilengkapi')
-            ->assertSee('Lokasi perlu diisi.');
+            ->assertInertia(fn (Assert $page) => $page->component('Reports/Editor')->where('errors.lokasi', 'Lokasi perlu diisi.'));
         $this->assertDatabaseCount('laporans', 0);
     }
 

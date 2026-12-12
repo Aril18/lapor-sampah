@@ -21,13 +21,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin', [LaporanController::class, 'admin'])->middleware('can:access-admin')->name('admin.dashboard');
     Route::get('/laporan', [LaporanController::class, 'index'])
         ->middleware(\App\Http\Middleware\HandleInertiaRequests::class)->name('laporan.index');
-    Route::get('/laporan/buat', [LaporanController::class, 'create'])->name('laporan.create');
-    Route::post('/laporan', [LaporanController::class, 'store'])->name('laporan.store');
+    Route::get('/laporan/buat', [LaporanController::class, 'create'])->middleware(\App\Http\Middleware\HandleInertiaRequests::class)->name('laporan.create');
+    Route::post('/laporan', [LaporanController::class, 'store'])->middleware(\App\Http\Middleware\HandleInertiaRequests::class)->name('laporan.store');
     Route::get('/laporan/{laporan}', [LaporanController::class, 'show'])
         ->middleware(\App\Http\Middleware\HandleInertiaRequests::class)->name('laporan.show');
     Route::get('/laporan/{laporan}/foto', [LaporanController::class, 'photo'])->name('laporan.photo');
-    Route::get('/laporan/{laporan}/edit', [LaporanController::class, 'edit'])->name('laporan.edit');
-    Route::put('/laporan/{laporan}', [LaporanController::class, 'update'])->name('laporan.update');
+    Route::get('/laporan/{laporan}/edit', [LaporanController::class, 'edit'])->middleware(\App\Http\Middleware\HandleInertiaRequests::class)->name('laporan.edit');
+    Route::put('/laporan/{laporan}', [LaporanController::class, 'update'])->middleware(\App\Http\Middleware\HandleInertiaRequests::class)->name('laporan.update');
     Route::delete('/laporan/{laporan}', [LaporanController::class, 'destroy'])
         ->middleware(\App\Http\Middleware\HandleInertiaRequests::class)->name('laporan.destroy');
     Route::patch('/laporan/{laporan}/status', [LaporanController::class, 'updateStatus'])

@@ -62,12 +62,12 @@ export default function Index({ reports, counts, filters }) {
         <div className="container app-page report-workspace react-reports">
             {auth.isAdmin ? <div className="page-heading">
                 <div><p className="eyebrow">{t('PANTAU LINGKUNGAN')}</p><h1>{t('Daftar laporan')}</h1><p>{t('Setiap kondisi tercatat. Setiap perkembangan bisa dipantau.')}</p></div>
-                <a className="button button-forest" href={urls.createReport}>{t('Buat laporan')}<Icon name="plus"/></a>
+                <ReportLink className="button button-forest" href={urls.createReport}>{t('Buat laporan')}<Icon name="plus"/></ReportLink>
             </div> : <section className="member-welcome">
                 <div className="member-welcome-copy">
                     <p className="eyebrow light">{t('PANTAU LINGKUNGAN')}</p>
                     <h1>{t('Laporan saya')}</h1><p>{t('Setiap kondisi tercatat. Setiap perkembangan bisa dipantau.')}</p>
-                    <a className="button button-lime" href={urls.createReport}>{t('Buat laporan')}<Icon name="plus"/></a>
+                    <ReportLink className="button button-lime" href={urls.createReport}>{t('Buat laporan')}<Icon name="plus"/></ReportLink>
                 </div>
                 <div className="member-welcome-visual" aria-hidden="true"><img src={urls.banjarImage} alt="" width="1774" height="887"/><span className="member-visual-stamp"><Icon/></span></div>
             </section>}
@@ -110,7 +110,7 @@ export default function Index({ reports, counts, filters }) {
                         <ReportLink href={report.detailUrl} className="button button-outline button-small" aria-label={t('Detail :title', { title: report.title })}>{t('Lihat detail')}</ReportLink>
                     </article>) : <div className="empty-state">
                         <span className="empty-symbol" aria-hidden="true"/><h3>{t(emptyTitle)}</h3><p>{t(emptyDescription)}</p>
-                        {filtered || reports.total > 0 ? <ReportLink href={urls.reports} className="button button-outline">{t(emptyButton)}</ReportLink> : <a href={urls.createReport} className="button button-forest">{t(emptyButton)}</a>}
+                        {filtered || reports.total > 0 ? <ReportLink href={urls.reports} className="button button-outline">{t(emptyButton)}</ReportLink> : <ReportLink href={urls.createReport} className="button button-forest">{t(emptyButton)}</ReportLink>}
                     </div>}
                 </div>
                 {reports.lastPage > 1 && <nav className="pagination" aria-label={t('Halaman daftar laporan')}>

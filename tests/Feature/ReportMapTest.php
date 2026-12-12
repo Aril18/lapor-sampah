@@ -72,7 +72,7 @@ class ReportMapTest extends TestCase
         $laporan = Laporan::firstOrFail();
         $this->assertNull($laporan->latitude);
         $this->get('/laporan/'.$laporan->id)->assertOk()->assertSee('Titik peta belum ditambahkan.');
-        $this->get('/laporan/'.$laporan->id.'/edit')->assertOk()->assertSee('data-map-picker', false);
+        $this->get('/laporan/'.$laporan->id.'/edit')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Reports/Editor')->where('report.latitude', null));
     }
 
     private function input(): array

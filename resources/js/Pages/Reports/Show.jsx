@@ -52,7 +52,7 @@ export default function Show({ report }) {
                         <h2 id="map-title" className="detail-section-title"><Icon name="pin"/>{t('Titik lokasi sampah')}</h2>
                         {hasPoint ? <><ReportMap latitude={report.latitude} longitude={report.longitude}/><div className="map-detail-footer"><span>{report.latitude}, {report.longitude}</span><a className="text-link" href={`https://www.openstreetmap.org/?mlat=${report.latitude}&mlon=${report.longitude}#map=17/${report.latitude}/${report.longitude}`} target="_blank" rel="noopener noreferrer">{t('Buka peta di tab baru')}</a></div></> : <p className="map-empty">{t('Titik peta belum ditambahkan. Gunakan alamat dan patokan lokasi yang tertera pada laporan.')}</p>}
                     </section>
-                    {(report.canEdit || report.canDelete) && <div className="detail-actions">{report.canEdit && <a className="button button-outline" href={report.editUrl}>{t('Edit laporan')}</a>}{report.canDelete && <button type="button" className="danger-link" onClick={() => dialog.current.showModal()}>{t('Hapus laporan')}</button>}</div>}
+                    {(report.canEdit || report.canDelete) && <div className="detail-actions">{report.canEdit && <ReportLink className="button button-outline" href={report.editUrl}>{t('Edit laporan')}</ReportLink>}{report.canDelete && <button type="button" className="danger-link" onClick={() => dialog.current.showModal()}>{t('Hapus laporan')}</button>}</div>}
                     <FormErrors errors={deletion.errors}/>
                 </article>
                 <aside className="status-panel" aria-labelledby="progress-title">
