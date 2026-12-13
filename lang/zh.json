@@ -492,5 +492,16 @@
     "Pembayaran tagihan :number terverifikasi.": "账单 :number 的付款已核实。",
     "Pembayaran tagihan :number perlu ditinjau.": "账单 :number 的付款需要审核。",
     "Tagihan :number dibatalkan.": "账单 :number 已取消。",
-    "Status laporan :title diperbarui menjadi :status.": "报告 :title 的状态已更新为 :status。"
+    "Status laporan :title diperbarui menjadi :status.": "报告 :title 的状态已更新为 :status。",
+    "Pengaturan tarif": "费率设置",
+    "Simpan tarif iuran dan acuan biaya penjemputan.": "保存月费和清运参考价格。",
+    "Tarif penjemputan adalah acuan. Admin tetap meninjau jumlah sampah dan mengirim penawaran untuk disetujui warga.": "清运费率仅供参考。管理员审核垃圾量后发送报价，由居民确认。",
+    "Kosongkan nominal jika tarif belum ditentukan. Tidak ada penagihan otomatis.": "未定价时请留空，不会自动收费。",
+    "Catatan tarif": "费率备注",
+    "Simpan tarif": "保存费率",
+    "Gunakan tarif iuran": "使用月费",
+    "Acuan tarif": "参考价格",
+    "Gunakan acuan tarif": "使用参考价格",
+    "Acuan tarif berhasil disimpan. Tagihan lama tidak berubah.": "费率已保存，已有账单不变。",
+    "Menunggu penjadwalan": "待安排时间"
 }

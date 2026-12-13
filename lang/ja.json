@@ -492,5 +492,16 @@
     "Pembayaran tagihan :number terverifikasi.": "請求書 :number の支払いを確認しました。",
     "Pembayaran tagihan :number perlu ditinjau.": "請求書 :number の支払いは確認が必要です。",
     "Tagihan :number dibatalkan.": "請求書 :number が取り消されました。",
-    "Status laporan :title diperbarui menjadi :status.": "報告 :title の状態が :status になりました。"
+    "Status laporan :title diperbarui menjadi :status.": "報告 :title の状態が :status になりました。",
+    "Pengaturan tarif": "料金設定",
+    "Simpan tarif iuran dan acuan biaya penjemputan.": "月額料金と収集料金の目安を保存します。",
+    "Tarif penjemputan adalah acuan. Admin tetap meninjau jumlah sampah dan mengirim penawaran untuk disetujui warga.": "収集料金は目安です。管理者が量を確認し、承認用の料金を提示します。",
+    "Kosongkan nominal jika tarif belum ditentukan. Tidak ada penagihan otomatis.": "未設定の料金は空欄にしてください。自動請求はありません。",
+    "Catatan tarif": "料金の備考",
+    "Simpan tarif": "料金を保存",
+    "Gunakan tarif iuran": "月額料金を適用",
+    "Acuan tarif": "料金の目安",
+    "Gunakan acuan tarif": "目安の料金を適用",
+    "Acuan tarif berhasil disimpan. Tagihan lama tidak berubah.": "料金を保存しました。既存の請求書は変更されません。",
+    "Menunggu penjadwalan": "日程調整待ち"
 }

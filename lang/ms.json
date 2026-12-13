@@ -492,5 +492,16 @@
     "Pembayaran tagihan :number terverifikasi.": "Bayaran bil :number disahkan.",
     "Pembayaran tagihan :number perlu ditinjau.": "Bayaran bil :number perlu disemak.",
     "Tagihan :number dibatalkan.": "Bil :number dibatalkan.",
-    "Status laporan :title diperbarui menjadi :status.": "Status laporan :title menjadi :status."
+    "Status laporan :title diperbarui menjadi :status.": "Status laporan :title menjadi :status.",
+    "Pengaturan tarif": "Tetapan tarif",
+    "Simpan tarif iuran dan acuan biaya penjemputan.": "Simpan yuran bulanan dan acuan kos pengambilan.",
+    "Tarif penjemputan adalah acuan. Admin tetap meninjau jumlah sampah dan mengirim penawaran untuk disetujui warga.": "Tarif pengambilan ialah rujukan. Pentadbir menyemak kuantiti dan menghantar tawaran untuk persetujuan.",
+    "Kosongkan nominal jika tarif belum ditentukan. Tidak ada penagihan otomatis.": "Kosongkan amaun jika belum ditetapkan. Tiada pengebilan automatik.",
+    "Catatan tarif": "Catatan tarif",
+    "Simpan tarif": "Simpan tarif",
+    "Gunakan tarif iuran": "Gunakan tarif yuran",
+    "Acuan tarif": "Rujukan tarif",
+    "Gunakan acuan tarif": "Gunakan tarif rujukan",
+    "Acuan tarif berhasil disimpan. Tagihan lama tidak berubah.": "Tarif disimpan. Bil lama tidak berubah.",
+    "Menunggu penjadwalan": "Menunggu penjadualan"
 }

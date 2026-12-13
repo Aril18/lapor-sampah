@@ -17,7 +17,7 @@ class PickupController extends Controller
     public function index(Request $request)
     {
         $filters = $request->validate(['status' => ['nullable', Rule::in(PickupRequest::STATUSES)], 'page' => ['nullable', 'integer', 'min:1']]);
-        $query = PickupRequest::query()->visibleTo($request->user())->with('user');
+        $query = PickupRequest::query()->visibleTo($request->user())->with(['user', 'invoice']);
         if ($filters['status'] ?? '') $query->where('status', $filters['status']);
         $items = $query->latest('id')->paginate(10)->withQueryString();
         return Inertia::render('Pickups/Index', [
@@ -66,7 +66,7 @@ class PickupController extends Controller
             'quoteUrl' => route('pickups.quote', $pickup), 'decisionUrl' => route('pickups.decide', $pickup),
             'cancelUrl' => route('pickups.cancel', $pickup),
             'invoice' => $pickup->invoice ? ['amount' => $pickup->invoice->amount, 'status' => $pickup->invoice->status, 'environment' => $pickup->invoice->payment_environment, 'url' => route('billing.show', $pickup->invoice)] : null,
-        ], 'staff' => auth()->user()->is_admin ? \App\Models\CollectionStaff::query()->where('active', true)->orderBy('name')->get(['id', 'name']) : []]);
+        ], 'tariffHint' => auth()->user()->is_admin ? ['amount' => \App\Models\ServiceTariff::current()->getAttribute($pickup->waste_type.'_amount'), 'note' => \App\Models\ServiceTariff::current()->note] : null, 'staff' => auth()->user()->is_admin ? \App\Models\CollectionStaff::query()->where('active', true)->orderBy('name')->get(['id', 'name']) : []]);
     }
 
     public function photo(PickupRequest $pickup)
@@ -79,7 +79,7 @@ class PickupController extends Controller
     private function summary(PickupRequest $pickup): array
     {
         return ['id' => $pickup->id, 'number' => $pickup->number, 'wasteType' => $pickup->waste_type,
-            'quantity' => $pickup->quantity, 'location' => $pickup->location, 'status' => $pickup->status,
+            'quantity' => $pickup->quantity, 'location' => $pickup->location, 'status' => $pickup->status, 'invoiceStatus' => $pickup->invoice?->status,
             'recipient' => $pickup->user->name, 'detailUrl' => route('pickups.show', $pickup)];
     }
 }

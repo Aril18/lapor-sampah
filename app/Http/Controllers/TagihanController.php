@@ -53,6 +53,7 @@ class TagihanController extends Controller
     {
         Gate::authorize('create', Tagihan::class);
         return Inertia::render('Billing/Create', [
+            'tariffs' => \App\Models\ServiceTariff::current()->values(),
             'recipients' => User::query()->where('is_admin', false)->orderBy('name')->get(['id', 'name', 'email']),
             'today' => today('Asia/Makassar')->toDateString(), 'currentPeriod' => today('Asia/Makassar')->format('Y-m'),
         ]);

@@ -44,6 +44,7 @@ class HandleInertiaRequests extends Middleware
                 'admin' => route('admin.dashboard'),
                 'notices' => route('notices.index'),
                 'readAllNotices' => route('notices.read-all'),
+                'tariffs' => route('tariffs.edit'),
                 'staff' => route('staff.index'),
                 'pickups' => route('pickups.index'),
                 'createPickup' => route('pickups.create'),

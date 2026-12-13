@@ -204,3 +204,5 @@ Biaya penjemputan ditawarkan admin beserta rinciannya. Hanya pemilik pengajuan y
 Jadwal ditentukan dalam WITA setelah pembayaran terverifikasi. Admin mengelola daftar petugas (tanpa akun login petugas), memilih jadwal, lalu memperbarui Terjadwal > Dalam penjemputan > Penjemputan selesai dengan catatan. Sistem menolak waktu lampau, petugas nonaktif, bentrok tepat pada jam yang sama, dan perubahan dari halaman lama. Riwayat tersimpan. Pembayaran sandbox diberi label latihan.
 
 Notifikasi disimpan per akun di menu Notifikasi. Pengajuan, penawaran, persetujuan, tagihan, konfirmasi pembayaran, penjadwalan, dan progres menghasilkan pemberitahuan. Tersedia filter belum dibaca dan tandai semua dibaca. Notifikasi dimuat ulang saat navigasi; tidak mengirim email/WhatsApp dan belum memakai push realtime.
+
+Menu Pengaturan tarif hanya untuk admin. Tarif awal kosong, bukan harga buatan sistem. Tarif iuran menjadi isian awal tagihan bulanan; acuan per jenis sampah dapat diterapkan pada penawaran dengan tombol. Perubahan tarif hanya berlaku untuk pengisian berikutnya dan tidak mengubah penawaran/tagihan lama. Penagihan bulanan masih diterbitkan admin, bukan otomatis.

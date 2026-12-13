@@ -492,5 +492,16 @@
     "Pembayaran tagihan :number terverifikasi.": "Payment verified for invoice :number.",
     "Pembayaran tagihan :number perlu ditinjau.": "Payment for invoice :number needs review.",
     "Tagihan :number dibatalkan.": "Invoice :number was cancelled.",
-    "Status laporan :title diperbarui menjadi :status.": "Report :title is now :status."
+    "Status laporan :title diperbarui menjadi :status.": "Report :title is now :status.",
+    "Pengaturan tarif": "Tariff settings",
+    "Simpan tarif iuran dan acuan biaya penjemputan.": "Save monthly dues and pickup price references.",
+    "Tarif penjemputan adalah acuan. Admin tetap meninjau jumlah sampah dan mengirim penawaran untuk disetujui warga.": "Pickup rates are a reference. The administrator reviews the quantity and sends a price offer for approval.",
+    "Kosongkan nominal jika tarif belum ditentukan. Tidak ada penagihan otomatis.": "Leave amounts blank if unset. There is no automatic billing.",
+    "Catatan tarif": "Tariff notes",
+    "Simpan tarif": "Save rates",
+    "Gunakan tarif iuran": "Use monthly rate",
+    "Acuan tarif": "Price reference",
+    "Gunakan acuan tarif": "Use reference price",
+    "Acuan tarif berhasil disimpan. Tagihan lama tidak berubah.": "Rates saved. Existing invoices are unchanged.",
+    "Menunggu penjadwalan": "Awaiting scheduling"
 }

@@ -19,6 +19,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/notifikasi', [\App\Http\Controllers\NoticeController::class, 'index'])->name('notices.index');
     Route::patch('/notifikasi/baca-semua', [\App\Http\Controllers\NoticeController::class, 'readAll'])->name('notices.read-all');
     Route::patch('/notifikasi/{notice}/baca', [\App\Http\Controllers\NoticeController::class, 'read'])->name('notices.read');
+    Route::get('/admin/tarif', [\App\Http\Controllers\TariffController::class, 'edit'])->name('tariffs.edit');
+    Route::patch('/admin/tarif', [\App\Http\Controllers\TariffController::class, 'update'])->name('tariffs.update');
     Route::get('/admin/petugas', [\App\Http\Controllers\CollectionStaffController::class, 'index'])->name('staff.index');
     Route::post('/admin/petugas', [\App\Http\Controllers\CollectionStaffController::class, 'store'])->name('staff.store');
     Route::patch('/admin/petugas/{staff}', [\App\Http\Controllers\CollectionStaffController::class, 'update'])->name('staff.update');

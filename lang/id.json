@@ -492,5 +492,16 @@
     "Pembayaran tagihan :number terverifikasi.": "Pembayaran tagihan :number terverifikasi.",
     "Pembayaran tagihan :number perlu ditinjau.": "Pembayaran tagihan :number perlu ditinjau.",
     "Tagihan :number dibatalkan.": "Tagihan :number dibatalkan.",
-    "Status laporan :title diperbarui menjadi :status.": "Status laporan :title diperbarui menjadi :status."
+    "Status laporan :title diperbarui menjadi :status.": "Status laporan :title diperbarui menjadi :status.",
+    "Pengaturan tarif": "Pengaturan tarif",
+    "Simpan tarif iuran dan acuan biaya penjemputan.": "Simpan tarif iuran dan acuan biaya penjemputan.",
+    "Tarif penjemputan adalah acuan. Admin tetap meninjau jumlah sampah dan mengirim penawaran untuk disetujui warga.": "Tarif penjemputan adalah acuan. Admin tetap meninjau jumlah sampah dan mengirim penawaran untuk disetujui warga.",
+    "Kosongkan nominal jika tarif belum ditentukan. Tidak ada penagihan otomatis.": "Kosongkan nominal jika tarif belum ditentukan. Tidak ada penagihan otomatis.",
+    "Catatan tarif": "Catatan tarif",
+    "Simpan tarif": "Simpan tarif",
+    "Gunakan tarif iuran": "Gunakan tarif iuran",
+    "Acuan tarif": "Acuan tarif",
+    "Gunakan acuan tarif": "Gunakan acuan tarif",
+    "Acuan tarif berhasil disimpan. Tagihan lama tidak berubah.": "Acuan tarif berhasil disimpan. Tagihan lama tidak berubah.",
+    "Menunggu penjadwalan": "Menunggu penjadwalan"
 }
