@@ -21,6 +21,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        \App\Models\PickupRequest::observe(\App\Observers\PickupNoticeObserver::class);
+        \App\Models\Tagihan::observe(\App\Observers\InvoiceNoticeObserver::class);
         Gate::define('access-admin', fn (User $user) => $user->is_admin);
     }
 }

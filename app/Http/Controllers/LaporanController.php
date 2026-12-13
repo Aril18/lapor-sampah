@@ -248,10 +248,15 @@ class LaporanController extends Controller
             ? to_route('laporan.show', $laporan)
             : to_route('laporan.index');
 
-        $jumlahDiperbarui = Laporan::query()
-            ->whereKey($laporan->getKey())
-            ->where('status', $statusSebelumnya[$statusBaru])
-            ->update(['status' => $statusBaru]);
+        $jumlahDiperbarui = DB::transaction(function () use ($laporan, $statusSebelumnya, $statusBaru) {
+            $changed = Laporan::query()->whereKey($laporan->getKey())->where('status', $statusSebelumnya[$statusBaru])->update(['status' => $statusBaru]);
+            if ($changed && $laporan->user_id) app(\App\Services\AccountNotices::class)->send(
+                $laporan->user_id, 'report:'.$laporan->id.':'.$statusBaru,
+                'Status laporan :title diperbarui menjadi :status.', ['title' => $laporan->judul, 'status' => $statusBaru],
+                route('laporan.show', $laporan, false),
+            );
+            return $changed;
+        }, 3);
 
         if ($jumlahDiperbarui === 0) {
             return $redirect->withErrors([

@@ -8,7 +8,7 @@ const statuses = ['Baru', 'Ditangani', 'Selesai'];
 
 export default function AppLayout({ children }) {
     const { props, url, component } = usePage();
-    const { auth, urls, locale, csrfToken, flash } = props;
+    const { auth, urls, locale, csrfToken, flash, unreadNoticeCount } = props;
     const t = useTranslations();
     const [menuOpen, setMenuOpen] = useState(() => !window.matchMedia('(max-width: 1023px)').matches);
     const [leaving, setLeaving] = useState(false);
@@ -119,7 +119,7 @@ export default function AppLayout({ children }) {
                     <ReportLink href={urls.billing} aria-current={component.startsWith('Billing/') ? 'page' : undefined}>{t('Tagihan')}</ReportLink>
                     {auth.isAdmin && <ReportLink href={urls.admin}>{t('Admin')}</ReportLink>}
                     <ReportLink href={urls.createReport} className="button button-lime nav-create" aria-current={path === '/laporan/buat' ? 'page' : undefined}>{t('Buat laporan')}</ReportLink>
-                    {accountLink()}{logout()}
+                    <ReportLink href={urls.notices} aria-current={component === 'Notices/Index' ? 'page' : undefined} className="notice-nav">{t('Notifikasi')}{unreadNoticeCount > 0 && <span className="notice-count">{Math.min(unreadNoticeCount,99)}{unreadNoticeCount > 99 ? '+' : ''}</span>}</ReportLink>{accountLink()}{logout()}
                 </> : <><ReportLink href={urls.login}>{t('Masuk')}</ReportLink><ReportLink className="button button-lime" href={urls.register}>{t('Daftar akun')}</ReportLink></>}
             </nav>
         </div>
@@ -150,6 +150,7 @@ export default function AppLayout({ children }) {
                         <span className={`admin-status-dot dot-${index}`} aria-hidden="true"/>{t(status)}
                     </ReportLink>)}
                     <div className="admin-nav-divider"/>
+                    <ReportLink href={urls.notices} aria-current={component === 'Notices/Index' ? 'page' : undefined}><span className="admin-nav-icon"><Icon name="list"/></span>{t('Notifikasi')} {unreadNoticeCount > 0 && <span className="notice-count">{Math.min(unreadNoticeCount,99)}</span>}</ReportLink>
                     <ReportLink href={urls.staff} aria-current={component === 'Pickups/Staff' ? 'page' : undefined}><span className="admin-nav-icon"><Icon name="users"/></span>{t('Petugas penjemputan')}</ReportLink>
                     <ReportLink href={urls.pickups} aria-current={component.startsWith('Pickups/') && component !== 'Pickups/Staff' ? 'page' : undefined}><span className="admin-nav-icon"><Icon name="list"/></span>{t('Kelola penjemputan')}</ReportLink>
                     <ReportLink href={urls.billing} aria-current={component.startsWith('Billing/') ? 'page' : undefined}><span className="admin-nav-icon"><Icon name="receipt"/></span>{t('Kelola tagihan')}</ReportLink>
