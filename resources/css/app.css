@@ -11,6 +11,7 @@
 @import './react-auth.css';
 @import './react-reports.css';
 @import './billing.css';
+@import './pickups.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

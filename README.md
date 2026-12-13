@@ -194,3 +194,7 @@ menerbitkan bukti lunas.
 Rekap membedakan pembayaran produksi dan sandbox. Admin dapat mengekspor semua
 tagihan yang sesuai filter ke CSV. Ekspor tidak berisi kunci/token pembayaran,
 dan nilai teks yang berpotensi menjadi formula spreadsheet dinetralkan.
+
+## Pengajuan penjemputan
+
+Menu Penjemputan terpisah dari laporan lingkungan. Warga mengajukan jenis, jumlah, alamat, koordinat opsional, dan foto privat maksimal 2 MB. Admin dapat meninjau semua pengajuan; warga hanya miliknya. Pengajuan awal tidak membuat tagihan. Jalankan php artisan migrate untuk tabel baru.

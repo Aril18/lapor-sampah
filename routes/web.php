@@ -16,6 +16,11 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
+    Route::get('/penjemputan', [\App\Http\Controllers\PickupController::class, 'index'])->name('pickups.index');
+    Route::get('/penjemputan/buat', [\App\Http\Controllers\PickupController::class, 'create'])->name('pickups.create');
+    Route::post('/penjemputan', [\App\Http\Controllers\PickupController::class, 'store'])->middleware('throttle:10,1')->name('pickups.store');
+    Route::get('/penjemputan/{pickup}', [\App\Http\Controllers\PickupController::class, 'show'])->name('pickups.show');
+    Route::get('/penjemputan/{pickup}/foto', [\App\Http\Controllers\PickupController::class, 'photo'])->name('pickups.photo');
     Route::get('/tagihan', [TagihanController::class, 'index'])->name('billing.index');
     Route::get('/tagihan/buat', [TagihanController::class, 'create'])->name('billing.create');
     Route::get('/tagihan/ekspor', [TagihanController::class, 'export'])->name('billing.export');
