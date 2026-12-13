@@ -19,7 +19,7 @@ class TagihanPolicy
 
     public function cancel(User $user, Tagihan $tagihan): bool
     {
-        return $user->is_admin && $tagihan->status === 'unpaid';
+        return $user->is_admin && $tagihan->status === 'unpaid' && $tagihan->pickup_request_id === null;
     }
 
     public function pay(User $user, Tagihan $tagihan): bool

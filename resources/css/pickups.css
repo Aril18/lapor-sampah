@@ -14,3 +14,7 @@
 .pickup-detail-grid form + form, .pickup-detail-grid section + section { margin-top: 26px; }
 @media (max-width:1023px) { .pickup-detail-grid { grid-template-columns: minmax(0,1fr); } }
 @media (max-width:767px) { .pickup-row { flex-wrap: wrap; } .pickup-row > div { flex-basis: 100%; } }
+
+.pickup-consent, .pickup-invoice { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
+.pickup-consent .button-group { flex-wrap: wrap; }
+.pickup-invoice p { margin-bottom: 16px; }

@@ -427,5 +427,19 @@
     "Admin menentukan biaya setelah meninjau pengajuanmu.": "管理者が依頼を確認して料金を提示します。",
     "Pengajuan belum menimbulkan tagihan. Biaya perlu kamu setujui terlebih dahulu.": "依頼だけでは請求されません。先に料金を承認してください。",
     "Contoh: 3 kantong ukuran besar": "例：大きな袋3つ",
-    "Alamat dan patokan penjemputan": "収集先の住所と目印"
+    "Alamat dan patokan penjemputan": "収集先の住所と目印",
+    "Penawaran biaya": "料金の提示",
+    "Versi penawaran": "提示バージョン",
+    "Biaya belum ditentukan admin.": "管理者はまだ料金を提示していません。",
+    "Rincian biaya": "料金の内訳",
+    "Kirim penawaran biaya": "料金を提示",
+    "Persetujuan membuat satu tagihan dengan nominal di atas.": "承認すると上記の金額で請求書が1件作成されます。",
+    "Setuju biaya": "料金を承認",
+    "Tolak dan batalkan": "拒否して取り消す",
+    "Batalkan pengajuan": "依頼を取り消す",
+    "Lihat tagihan": "請求書を見る",
+    "Penawaran biaya berhasil dikirim.": "料金を提示しました。",
+    "Pilihan biaya berhasil disimpan.": "選択を保存しました。",
+    "Pengajuan dibatalkan tanpa tagihan.": "請求なしで依頼を取り消しました。",
+    "Data telah berubah atau tindakan tidak tersedia. Muat ulang halaman.": "データが変更されたか操作できません。再読み込みしてください。"
 }

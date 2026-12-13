@@ -14,9 +14,11 @@ class Tagihan extends Model
 
     protected function casts(): array
     {
-        return ['user_id' => 'integer', 'created_by' => 'integer', 'amount' => 'integer', 'paid_payment_id' => 'integer',
+        return ['user_id' => 'integer', 'created_by' => 'integer', 'amount' => 'integer', 'paid_payment_id' => 'integer', 'pickup_request_id' => 'integer',
             'due_date' => 'date', 'paid_at' => 'datetime', 'cancelled_at' => 'datetime'];
     }
+
+    public function pickupRequest(): BelongsTo { return $this->belongsTo(PickupRequest::class); }
 
     public function user(): BelongsTo
     {

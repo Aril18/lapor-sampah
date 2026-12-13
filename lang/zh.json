@@ -427,5 +427,19 @@
     "Admin menentukan biaya setelah meninjau pengajuanmu.": "管理员审核申请后确定费用。",
     "Pengajuan belum menimbulkan tagihan. Biaya perlu kamu setujui terlebih dahulu.": "提交申请不会产生账单，需要先同意费用。",
     "Contoh: 3 kantong ukuran besar": "例如：3大袋",
-    "Alamat dan patokan penjemputan": "清运地址和地标"
+    "Alamat dan patokan penjemputan": "清运地址和地标",
+    "Penawaran biaya": "费用报价",
+    "Versi penawaran": "报价版本",
+    "Biaya belum ditentukan admin.": "管理员尚未定价。",
+    "Rincian biaya": "费用明细",
+    "Kirim penawaran biaya": "发送报价",
+    "Persetujuan membuat satu tagihan dengan nominal di atas.": "同意后将按上述金额生成一张账单。",
+    "Setuju biaya": "同意费用",
+    "Tolak dan batalkan": "拒绝并取消",
+    "Batalkan pengajuan": "取消申请",
+    "Lihat tagihan": "查看账单",
+    "Penawaran biaya berhasil dikirim.": "报价已发送。",
+    "Pilihan biaya berhasil disimpan.": "已保存您的选择。",
+    "Pengajuan dibatalkan tanpa tagihan.": "申请已取消，未生成账单。",
+    "Data telah berubah atau tindakan tidak tersedia. Muat ulang halaman.": "数据已变更或操作不可用，请刷新页面。"
 }

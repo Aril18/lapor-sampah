@@ -14,8 +14,10 @@ class PickupRequest extends Model
 
     protected function casts(): array
     {
-        return ['user_id' => 'integer', 'latitude' => 'float', 'longitude' => 'float'];
+        return ['user_id' => 'integer', 'latitude' => 'float', 'longitude' => 'float', 'quoted_amount' => 'integer', 'quote_version' => 'integer'];
     }
+
+    public function invoice(): \Illuminate\Database\Eloquent\Relations\HasOne { return $this->hasOne(Tagihan::class); }
 
     public function user(): BelongsTo { return $this->belongsTo(User::class); }
 

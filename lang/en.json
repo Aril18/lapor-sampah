@@ -427,5 +427,19 @@
     "Admin menentukan biaya setelah meninjau pengajuanmu.": "The administrator sets the price after reviewing your request.",
     "Pengajuan belum menimbulkan tagihan. Biaya perlu kamu setujui terlebih dahulu.": "Submitting does not create a bill. You must approve the price first.",
     "Contoh: 3 kantong ukuran besar": "Example: 3 large bags",
-    "Alamat dan patokan penjemputan": "Pickup address and landmarks"
+    "Alamat dan patokan penjemputan": "Pickup address and landmarks",
+    "Penawaran biaya": "Price offer",
+    "Versi penawaran": "Offer version",
+    "Biaya belum ditentukan admin.": "The administrator has not set a price.",
+    "Rincian biaya": "Price breakdown",
+    "Kirim penawaran biaya": "Send price offer",
+    "Persetujuan membuat satu tagihan dengan nominal di atas.": "Approval creates one invoice for the amount above.",
+    "Setuju biaya": "Approve price",
+    "Tolak dan batalkan": "Decline and cancel",
+    "Batalkan pengajuan": "Cancel request",
+    "Lihat tagihan": "View invoice",
+    "Penawaran biaya berhasil dikirim.": "Price offer sent.",
+    "Pilihan biaya berhasil disimpan.": "Your decision has been saved.",
+    "Pengajuan dibatalkan tanpa tagihan.": "Request cancelled without an invoice.",
+    "Data telah berubah atau tindakan tidak tersedia. Muat ulang halaman.": "The data changed or this action is unavailable. Reload the page."
 }

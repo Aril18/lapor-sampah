@@ -198,3 +198,6 @@ dan nilai teks yang berpotensi menjadi formula spreadsheet dinetralkan.
 ## Pengajuan penjemputan
 
 Menu Penjemputan terpisah dari laporan lingkungan. Warga mengajukan jenis, jumlah, alamat, koordinat opsional, dan foto privat maksimal 2 MB. Admin dapat meninjau semua pengajuan; warga hanya miliknya. Pengajuan awal tidak membuat tagihan. Jalankan php artisan migrate untuk tabel baru.
+
+Biaya penjemputan ditawarkan admin beserta rinciannya. Hanya pemilik pengajuan yang dapat menyetujui versi penawaran terbaru. Persetujuan membuat satu tagihan yang terhubung; penolakan membatalkan tanpa tagihan. Penawaran yang sudah disetujui tidak dapat diubah. Tagihan penjemputan terhubung tidak dapat dibatalkan lewat menu tagihan umum.
+

@@ -56,6 +56,11 @@ class PickupController extends Controller
             'latitude' => $pickup->latitude, 'longitude' => $pickup->longitude,
             'photoUrl' => $pickup->photo_path ? route('pickups.photo', $pickup) : null,
             'createdAt' => $pickup->created_at->toIso8601String(),
+            'quote' => $pickup->quoted_amount ? ['amount' => $pickup->quoted_amount, 'note' => $pickup->quote_note] : null,
+            'quoteVersion' => $pickup->quote_version,
+            'quoteUrl' => route('pickups.quote', $pickup), 'decisionUrl' => route('pickups.decide', $pickup),
+            'cancelUrl' => route('pickups.cancel', $pickup),
+            'invoice' => $pickup->invoice ? ['amount' => $pickup->invoice->amount, 'status' => $pickup->invoice->status, 'url' => route('billing.show', $pickup->invoice)] : null,
         ]]);
     }
 
