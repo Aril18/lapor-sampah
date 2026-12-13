@@ -16,6 +16,11 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
+    Route::get('/admin/petugas', [\App\Http\Controllers\CollectionStaffController::class, 'index'])->name('staff.index');
+    Route::post('/admin/petugas', [\App\Http\Controllers\CollectionStaffController::class, 'store'])->name('staff.store');
+    Route::patch('/admin/petugas/{staff}', [\App\Http\Controllers\CollectionStaffController::class, 'update'])->name('staff.update');
+    Route::post('/penjemputan/{pickup}/jadwal', [\App\Http\Controllers\PickupScheduleController::class, 'schedule'])->name('pickups.schedule');
+    Route::patch('/penjemputan/{pickup}/proses', [\App\Http\Controllers\PickupScheduleController::class, 'progress'])->name('pickups.progress');
     Route::get('/penjemputan', [\App\Http\Controllers\PickupController::class, 'index'])->name('pickups.index');
     Route::get('/penjemputan/buat', [\App\Http\Controllers\PickupController::class, 'create'])->name('pickups.create');
     Route::post('/penjemputan', [\App\Http\Controllers\PickupController::class, 'store'])->middleware('throttle:10,1')->name('pickups.store');

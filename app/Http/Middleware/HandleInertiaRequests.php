@@ -41,6 +41,7 @@ class HandleInertiaRequests extends Middleware
                 'saveProfile' => route('settings.profile'),
                 'saveLanguage' => route('settings.language'),
                 'admin' => route('admin.dashboard'),
+                'staff' => route('staff.index'),
                 'pickups' => route('pickups.index'),
                 'createPickup' => route('pickups.create'),
                 'billing' => route('billing.index'),

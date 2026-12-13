@@ -201,3 +201,4 @@ Menu Penjemputan terpisah dari laporan lingkungan. Warga mengajukan jenis, jumla
 
 Biaya penjemputan ditawarkan admin beserta rinciannya. Hanya pemilik pengajuan yang dapat menyetujui versi penawaran terbaru. Persetujuan membuat satu tagihan yang terhubung; penolakan membatalkan tanpa tagihan. Penawaran yang sudah disetujui tidak dapat diubah. Tagihan penjemputan terhubung tidak dapat dibatalkan lewat menu tagihan umum.
 
+Jadwal ditentukan dalam WITA setelah pembayaran terverifikasi. Admin mengelola daftar petugas (tanpa akun login petugas), memilih jadwal, lalu memperbarui Terjadwal > Dalam penjemputan > Penjemputan selesai dengan catatan. Sistem menolak waktu lampau, petugas nonaktif, bentrok tepat pada jam yang sama, dan perubahan dari halaman lama. Riwayat tersimpan. Pembayaran sandbox diberi label latihan.

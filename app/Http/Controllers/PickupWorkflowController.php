@@ -27,6 +27,7 @@ class PickupWorkflowController extends Controller
             $item->quoted_at = now();
             $item->status = 'quoted';
             $item->save();
+            $item->recordEvent('quoted', $request->user()->id, ['amount' => $item->quoted_amount, 'version' => $item->quote_version]);
         }, 3);
         return to_route('pickups.show', $pickup)->with('success', __('Penawaran biaya berhasil dikirim.'));
     }
@@ -35,7 +36,7 @@ class PickupWorkflowController extends Controller
     {
         Gate::authorize('decide', $pickup);
         $data = $request->validate(['decision' => ['required', Rule::in(['accept', 'decline'])], 'version' => ['required', 'integer', 'min:1']]);
-        DB::transaction(function () use ($pickup, $data) {
+        DB::transaction(function () use ($pickup, $data, $request) {
             $item = PickupRequest::query()->lockForUpdate()->findOrFail($pickup->id);
             if ($item->status !== 'quoted' || $item->quote_version !== (int) $data['version']) $this->stale();
             if ($data['decision'] === 'decline') {
@@ -57,6 +58,7 @@ class PickupWorkflowController extends Controller
                 $item->accepted_at = now();
             }
             $item->save();
+            $item->recordEvent($item->status, $request->user()->id);
         }, 3);
         return to_route('pickups.show', $pickup)->with('success', __('Pilihan biaya berhasil disimpan.'));
     }
@@ -70,6 +72,7 @@ class PickupWorkflowController extends Controller
             $item->status = 'cancelled';
             $item->cancelled_at = now();
             $item->save();
+            $item->recordEvent('cancelled', auth()->id());
         }, 3);
         return to_route('pickups.show', $pickup)->with('success', __('Pengajuan dibatalkan tanpa tagihan.'));
     }

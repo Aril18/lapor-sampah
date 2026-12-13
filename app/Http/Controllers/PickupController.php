@@ -41,7 +41,7 @@ class PickupController extends Controller
         $path = $request->file('foto')?->store('pickup-photos', 'local');
         abort_if($path === false, 500);
         $pickup->photo_path = $path;
-        try { $pickup->save(); } catch (Throwable $exception) {
+        try { \Illuminate\Support\Facades\DB::transaction(function () use ($pickup, $request) { $pickup->save(); $pickup->recordEvent('submitted', $request->user()->id); }); } catch (Throwable $exception) {
             if ($path) Storage::disk('local')->delete($path);
             throw $exception;
         }
@@ -56,12 +56,17 @@ class PickupController extends Controller
             'latitude' => $pickup->latitude, 'longitude' => $pickup->longitude,
             'photoUrl' => $pickup->photo_path ? route('pickups.photo', $pickup) : null,
             'createdAt' => $pickup->created_at->toIso8601String(),
+            'scheduleVersion' => $pickup->schedule_version,
+            'schedule' => $pickup->scheduled_at ? ['staffId' => $pickup->staff_id, 'staffName' => $pickup->staff_name, 'time' => $pickup->scheduled_at->toIso8601String(), 'localTime' => $pickup->scheduled_at->timezone('Asia/Makassar')->format('Y-m-d\TH:i'), 'note' => $pickup->schedule_note] : null,
+            'scheduleUrl' => route('pickups.schedule', $pickup), 'progressUrl' => route('pickups.progress', $pickup),
+            'completionNote' => $pickup->completion_note,
+            'events' => $pickup->events()->oldest('id')->get()->map(fn ($event) => ['id' => $event->id, 'kind' => $event->kind, 'details' => $event->details, 'time' => $event->created_at->toIso8601String()]),
             'quote' => $pickup->quoted_amount ? ['amount' => $pickup->quoted_amount, 'note' => $pickup->quote_note] : null,
             'quoteVersion' => $pickup->quote_version,
             'quoteUrl' => route('pickups.quote', $pickup), 'decisionUrl' => route('pickups.decide', $pickup),
             'cancelUrl' => route('pickups.cancel', $pickup),
-            'invoice' => $pickup->invoice ? ['amount' => $pickup->invoice->amount, 'status' => $pickup->invoice->status, 'url' => route('billing.show', $pickup->invoice)] : null,
-        ]]);
+            'invoice' => $pickup->invoice ? ['amount' => $pickup->invoice->amount, 'status' => $pickup->invoice->status, 'environment' => $pickup->invoice->payment_environment, 'url' => route('billing.show', $pickup->invoice)] : null,
+        ], 'staff' => auth()->user()->is_admin ? \App\Models\CollectionStaff::query()->where('active', true)->orderBy('name')->get(['id', 'name']) : []]);
     }
 
     public function photo(PickupRequest $pickup)

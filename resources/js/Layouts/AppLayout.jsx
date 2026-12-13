@@ -115,7 +115,7 @@ export default function AppLayout({ children }) {
                 <ReportLink href={urls.home} aria-current={home ? 'page' : undefined}>{t('Beranda')}</ReportLink>
                 {auth ? <>
                     <ReportLink href={urls.reports} aria-current={component.startsWith('Reports/') && path !== '/laporan/buat' ? 'page' : undefined}>{t(auth.isAdmin ? 'Daftar laporan' : 'Laporan saya')}</ReportLink>
-                    <ReportLink href={urls.pickups} aria-current={component.startsWith('Pickups/') ? 'page' : undefined}>{t('Penjemputan')}</ReportLink>
+                    <ReportLink href={urls.pickups} aria-current={component.startsWith('Pickups/') && component !== 'Pickups/Staff' ? 'page' : undefined}>{t('Penjemputan')}</ReportLink>
                     <ReportLink href={urls.billing} aria-current={component.startsWith('Billing/') ? 'page' : undefined}>{t('Tagihan')}</ReportLink>
                     {auth.isAdmin && <ReportLink href={urls.admin}>{t('Admin')}</ReportLink>}
                     <ReportLink href={urls.createReport} className="button button-lime nav-create" aria-current={path === '/laporan/buat' ? 'page' : undefined}>{t('Buat laporan')}</ReportLink>
@@ -150,7 +150,8 @@ export default function AppLayout({ children }) {
                         <span className={`admin-status-dot dot-${index}`} aria-hidden="true"/>{t(status)}
                     </ReportLink>)}
                     <div className="admin-nav-divider"/>
-                    <ReportLink href={urls.pickups} aria-current={component.startsWith('Pickups/') ? 'page' : undefined}><span className="admin-nav-icon"><Icon name="list"/></span>{t('Kelola penjemputan')}</ReportLink>
+                    <ReportLink href={urls.staff} aria-current={component === 'Pickups/Staff' ? 'page' : undefined}><span className="admin-nav-icon"><Icon name="users"/></span>{t('Petugas penjemputan')}</ReportLink>
+                    <ReportLink href={urls.pickups} aria-current={component.startsWith('Pickups/') && component !== 'Pickups/Staff' ? 'page' : undefined}><span className="admin-nav-icon"><Icon name="list"/></span>{t('Kelola penjemputan')}</ReportLink>
                     <ReportLink href={urls.billing} aria-current={component.startsWith('Billing/') ? 'page' : undefined}><span className="admin-nav-icon"><Icon name="receipt"/></span>{t('Kelola tagihan')}</ReportLink>
                     <ReportLink href={urls.createReport} aria-current={path === '/laporan/buat' ? 'page' : undefined}><span className="admin-nav-icon"><Icon name="plus"/></span>{t('Buat laporan')}</ReportLink>
                     <ReportLink href={urls.settings} aria-current={component === 'Settings/Edit' ? 'page' : undefined}><span className="admin-nav-icon"><Icon name="settings"/></span>{t('Pengaturan akun')}</ReportLink>
