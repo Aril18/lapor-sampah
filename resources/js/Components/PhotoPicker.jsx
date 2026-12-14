@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 import { useTranslations } from '../hooks/useTranslations';
 
-export default function PhotoPicker({ form, profile = false, originalUrl = null }) {
+export default function PhotoPicker({ form, profile = false, originalUrl = null, required = false, label = 'Foto bukti sampah', saveHint = 'Foto disimpan bersama laporan.' }) {
     const t = useTranslations();
     const name = profile ? 'avatar' : 'foto';
     const removeName = profile ? 'remove_avatar' : 'remove_photo';
@@ -27,7 +27,7 @@ export default function PhotoPicker({ form, profile = false, originalUrl = null 
         if (error) form.setError(name, error); else form.clearErrors(name);
     };
     return <div className={profile ? 'profile-photo-editor' : 'form-field report-photo-field'}>
-        {!profile && <label htmlFor={name}>{t('Foto bukti sampah')} <span className="required-label">{t('Opsional')}</span></label>}
+        {!profile && <label htmlFor={name}>{t(label)} <span className="required-label">{t(required ? 'Wajib' : 'Opsional')}</span></label>}
         <div className={profile ? 'profile-avatar avatar-preview' : 'report-photo-upload'}>
             {profile ? (source ? <img src={source} alt={t('Pratinjau foto profil')}/> : <Icon name="users"/>) : source ? <div className="report-photo-preview"><img src={source} alt={t('Pratinjau foto bukti')}/></div> : <div className="report-photo-placeholder"><span className="settings-section-icon"><Icon name="camera"/></span><p>{t('Tambahkan foto agar kondisi sampah lebih jelas.')}</p></div>}
             {!profile && controls()}
@@ -38,10 +38,10 @@ export default function PhotoPicker({ form, profile = false, originalUrl = null 
     function controls() {
         return <div className={profile ? 'profile-photo-controls' : 'report-photo-controls'}>
             {profile && <strong className="profile-photo-title">{t('Foto profil')}</strong>}
-            <input ref={input} id={name} name={name} type="file" className="visually-hidden" accept="image/jpeg,image/png,image/webp" onChange={choose} aria-invalid={!!form.errors[name]} aria-describedby={`${name}-hint`}/>
+            <input ref={input} id={name} name={name} type="file" required={required && !source} className="visually-hidden" accept="image/jpeg,image/png,image/webp" onChange={choose} aria-invalid={!!form.errors[name]} aria-describedby={`${name}-hint`}/>
             <label htmlFor={name} className="button button-outline button-small"><Icon name="camera"/>{t(profile ? 'Pilih foto profil' : 'Pilih foto sampah')}</label>
             <p id={`${name}-hint`} className="field-hint">{t('JPG, PNG, atau WebP. Maksimal 2 MB.')}</p>
-            <p className="field-hint">{t(profile ? 'Pilih foto lalu tekan Simpan profil untuk menerapkannya.' : 'Foto disimpan bersama laporan.')}</p>
+            <p className="field-hint">{t(profile ? 'Pilih foto lalu tekan Simpan profil untuk menerapkannya.' : saveHint)}</p>
             {file && <p className="field-hint selected-photo" role="status">{t('Foto dipilih: :filename', { filename: file.name })}</p>}
             {form.errors[name] && <p className="field-error" role="alert">{form.errors[name]}</p>}
             {originalUrl && <label className="checkbox-field"><input type="checkbox" name={removeName} checked={removed} onChange={event => {

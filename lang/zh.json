@@ -526,5 +526,12 @@
     "Simpan akun petugas": "保存人员账户",
     "Tambahkan petugas, lalu buat akun login untuk mengakses tugas yang ditetapkan.": "添加人员后创建登录账户以访问分配的任务。",
     "Tugas penjemputan :number ditetapkan kepadamu.": "清运任务 :number 已分配给您。",
-    "Tugas penjemputan :number dialihkan ke petugas lain.": "清运任务 :number 已转交其他人员。"
+    "Tugas penjemputan :number dialihkan ke petugas lain.": "清运任务 :number 已转交其他人员。",
+    "Foto bukti setelah penjemputan": "清运后证明照片",
+    "Foto disimpan saat penjemputan diselesaikan.": "完成清运时保存照片。",
+    "Mengunggah bukti penyelesaian": "正在上传完成证明",
+    "Bukti penjemputan selesai": "清运完成证明",
+    "Kondisi setelah sampah diangkut.": "垃圾运走后的现场状况。",
+    "Buka foto bukti penyelesaian": "打开完成证明照片",
+    "Penjemputan lama ini belum memiliki foto bukti penyelesaian.": "此历史清运记录没有完成照片。"
 }

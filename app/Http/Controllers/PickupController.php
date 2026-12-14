@@ -60,6 +60,7 @@ class PickupController extends Controller
             'schedule' => $pickup->scheduled_at ? ['staffId' => $pickup->staff_id, 'staffName' => $pickup->staff_name, 'time' => $pickup->scheduled_at->toIso8601String(), 'localTime' => $pickup->scheduled_at->timezone('Asia/Makassar')->format('Y-m-d\TH:i'), 'note' => $pickup->schedule_note] : null,
             'scheduleUrl' => route('pickups.schedule', $pickup), 'progressUrl' => route('pickups.progress', $pickup),
             'completionNote' => $pickup->completion_note,
+            'completionPhotoUrl' => $pickup->status === 'completed' && $pickup->completion_photo_path ? route('pickups.completion-photo', $pickup) : null,
             'events' => $pickup->events()->oldest('id')->get()->map(fn ($event) => ['id' => $event->id, 'kind' => $event->kind, 'details' => $event->details, 'time' => $event->created_at->toIso8601String()]),
             'quote' => $pickup->quoted_amount ? ['amount' => $pickup->quoted_amount, 'note' => $pickup->quote_note] : null,
             'quoteVersion' => $pickup->quote_version,

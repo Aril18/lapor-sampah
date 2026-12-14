@@ -220,3 +220,13 @@ admin dan warga. Progres tetap memerlukan pembayaran terverifikasi dan urutan
 status yang benar. Admin juga dapat memperbarui proses bila diperlukan.
 Menonaktifkan petugas menghentikan akses akun pada permintaan berikutnya.
 Pengalihan tugas mencabut akses petugas lama. Password tidak ditampilkan kembali.
+
+## Bukti penyelesaian penjemputan
+
+Petugas yang ditugaskan atau admin menyelesaikan penjemputan dengan catatan dan
+foto JPG, PNG, atau WebP maksimal 2 MB. Foto akhir terpisah dari foto pengajuan.
+Status hanya menjadi selesai setelah pembayaran terverifikasi, urutan status,
+versi penugasan, dan foto lolos pemeriksaan. Pengiriman ulang tidak mengganti bukti.
+File disimpan privat dan hanya dapat dibuka pemilik pengajuan, admin, atau petugas
+aktif yang ditugaskan. Pengajuan lama tetap terbaca walaupun belum memiliki foto
+akhir. Tidak perlu menjalankan storage:link untuk bukti ini.

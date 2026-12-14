@@ -19,6 +19,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/petugas', [\App\Http\Controllers\WorkerController::class, 'index'])->name('worker.index');
     Route::get('/petugas/tugas/{pickup}', [\App\Http\Controllers\WorkerController::class, 'show'])->name('worker.show');
     Route::get('/petugas/tugas/{pickup}/foto', [\App\Http\Controllers\WorkerController::class, 'photo'])->name('worker.photo');
+    Route::get('/petugas/tugas/{pickup}/bukti', \App\Http\Controllers\PickupCompletionPhotoController::class)->name('worker.completion-photo');
     Route::patch('/petugas/tugas/{pickup}/proses', [\App\Http\Controllers\PickupScheduleController::class, 'progress'])->name('worker.progress');
     Route::get('/notifikasi', [\App\Http\Controllers\NoticeController::class, 'index'])->name('notices.index');
     Route::patch('/notifikasi/baca-semua', [\App\Http\Controllers\NoticeController::class, 'readAll'])->name('notices.read-all');
@@ -36,6 +37,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/penjemputan', [\App\Http\Controllers\PickupController::class, 'store'])->middleware('throttle:10,1')->name('pickups.store');
     Route::get('/penjemputan/{pickup}', [\App\Http\Controllers\PickupController::class, 'show'])->name('pickups.show');
     Route::get('/penjemputan/{pickup}/foto', [\App\Http\Controllers\PickupController::class, 'photo'])->name('pickups.photo');
+    Route::get('/penjemputan/{pickup}/bukti', \App\Http\Controllers\PickupCompletionPhotoController::class)->name('pickups.completion-photo');
     Route::post('/penjemputan/{pickup}/penawaran', [\App\Http\Controllers\PickupWorkflowController::class, 'quote'])->name('pickups.quote');
     Route::post('/penjemputan/{pickup}/persetujuan', [\App\Http\Controllers\PickupWorkflowController::class, 'decide'])->name('pickups.decide');
     Route::patch('/penjemputan/{pickup}/batal', [\App\Http\Controllers\PickupWorkflowController::class, 'cancel'])->name('pickups.cancel');

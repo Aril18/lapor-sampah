@@ -526,5 +526,12 @@
     "Simpan akun petugas": "担当者アカウントを保存",
     "Tambahkan petugas, lalu buat akun login untuk mengakses tugas yang ditetapkan.": "担当者を追加し、割り当て業務用のログインを作成します。",
     "Tugas penjemputan :number ditetapkan kepadamu.": "収集業務 :number が割り当てられました。",
-    "Tugas penjemputan :number dialihkan ke petugas lain.": "収集業務 :number が別の担当者に変更されました。"
+    "Tugas penjemputan :number dialihkan ke petugas lain.": "収集業務 :number が別の担当者に変更されました。",
+    "Foto bukti setelah penjemputan": "収集後の証拠写真",
+    "Foto disimpan saat penjemputan diselesaikan.": "収集完了時に写真を保存します。",
+    "Mengunggah bukti penyelesaian": "完了の証拠をアップロード中",
+    "Bukti penjemputan selesai": "収集完了の証拠",
+    "Kondisi setelah sampah diangkut.": "ごみ収集後の状態です。",
+    "Buka foto bukti penyelesaian": "完了の証拠写真を開く",
+    "Penjemputan lama ini belum memiliki foto bukti penyelesaian.": "この過去の収集には完了写真がありません。"
 }

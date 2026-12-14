@@ -526,5 +526,12 @@
     "Simpan akun petugas": "Save staff account",
     "Tambahkan petugas, lalu buat akun login untuk mengakses tugas yang ditetapkan.": "Add staff members, then create login accounts for their assigned tasks.",
     "Tugas penjemputan :number ditetapkan kepadamu.": "Pickup task :number has been assigned to you.",
-    "Tugas penjemputan :number dialihkan ke petugas lain.": "Pickup task :number was reassigned to another staff member."
+    "Tugas penjemputan :number dialihkan ke petugas lain.": "Pickup task :number was reassigned to another staff member.",
+    "Foto bukti setelah penjemputan": "Photo after pickup",
+    "Foto disimpan saat penjemputan diselesaikan.": "The photo is saved when pickup is completed.",
+    "Mengunggah bukti penyelesaian": "Uploading completion evidence",
+    "Bukti penjemputan selesai": "Pickup completion evidence",
+    "Kondisi setelah sampah diangkut.": "Conditions after waste collection.",
+    "Buka foto bukti penyelesaian": "Open completion evidence photo",
+    "Penjemputan lama ini belum memiliki foto bukti penyelesaian.": "This older pickup has no completion photo."
 }

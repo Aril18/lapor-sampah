@@ -43,6 +43,7 @@ class WorkerController extends Controller
             'description' => $pickup->description, 'recipient' => $pickup->user->name,
             'latitude' => $pickup->latitude, 'longitude' => $pickup->longitude,
             'photoUrl' => $pickup->photo_path ? route('worker.photo', $pickup) : null,
+            'completionPhotoUrl' => $pickup->status === 'completed' && $pickup->completion_photo_path ? route('worker.completion-photo', $pickup) : null,
             'scheduleNote' => $pickup->schedule_note, 'completionNote' => $pickup->completion_note,
             'version' => $pickup->schedule_version, 'verified' => $verified,
             'sandbox' => $invoice?->payment_environment === 'sandbox',

@@ -9,6 +9,8 @@ use App\Models\Tagihan;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 class PickupScheduleTest extends TestCase
 {
@@ -39,21 +41,22 @@ class PickupScheduleTest extends TestCase
 
     public function test_progress_is_ordered_time_checked_and_requires_completion_note(): void
     {
+        Storage::fake('local');
         [$pickup, $owner, $admin, $invoice, $staff] = $this->fixture();
         $this->actingAs($admin)->post('/penjemputan/'.$pickup->id.'/jadwal', $this->input($staff))->assertSessionHasNoErrors();
         $url = '/penjemputan/'.$pickup->id.'/proses';
-        $this->patch($url, ['status' => 'completed', 'version' => 1, 'note' => 'Selesai'])->assertSessionHasErrors('workflow');
+        $this->patch($url, ['status' => 'completed', 'version' => 1, 'note' => 'Selesai', 'foto' => $this->photo()])->assertSessionHasErrors('workflow');
         $this->patch($url, ['status' => 'collecting', 'version' => 1])->assertSessionHasErrors('workflow');
         $this->travel(2)->hours();
         $this->patch($url, ['status' => 'collecting', 'version' => 1])->assertSessionHasNoErrors();
         $this->patch($url, ['status' => 'completed', 'version' => 2])->assertSessionHasErrors('note');
         $this->actingAs($owner)->patch($url, ['status' => 'completed', 'version' => 2, 'note' => 'Selesai'])->assertForbidden();
-        $this->actingAs($admin)->patch($url, ['status' => 'completed', 'version' => 2, 'note' => 'Tiga kantong diangkut.'])->assertSessionHasNoErrors();
+        $this->actingAs($admin)->patch($url, ['status' => 'completed', 'version' => 2, 'note' => 'Tiga kantong diangkut.', 'foto' => $this->photo()])->assertSessionHasNoErrors();
         $this->assertSame('completed', $pickup->fresh()->status);
         $this->assertNotNull($pickup->fresh()->completed_at);
         $this->assertSame('Tiga kantong diangkut.', $pickup->fresh()->completion_note);
         $this->assertDatabaseCount('pickup_events', 6);
-        $this->patch($url, ['status' => 'completed', 'version' => 2, 'note' => 'Ulang'])->assertSessionHasErrors('workflow');
+        $this->patch($url, ['status' => 'completed', 'version' => 2, 'note' => 'Ulang', 'foto' => $this->photo()])->assertSessionHasErrors('workflow');
         $this->travelBack();
     }
 
@@ -78,6 +81,11 @@ class PickupScheduleTest extends TestCase
         $secondInvoice->save();
         $this->pay($secondInvoice);
         $this->post('/penjemputan/'.$second->id.'/jadwal', $input)->assertSessionHasErrors('scheduled_at');
+    }
+
+    private function photo(): UploadedFile
+    {
+        return UploadedFile::fake()->createWithContent('selesai.png', base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9d8AAAAASUVORK5CYII='));
     }
 
     private function fixture(bool $paid = true): array

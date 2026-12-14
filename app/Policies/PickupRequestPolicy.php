@@ -23,4 +23,9 @@ class PickupRequestPolicy
     {
         return $user->is_admin || $this->work($user, $pickup);
     }
+
+    public function viewCompletion(User $user, PickupRequest $pickup): bool
+    {
+        return $this->view($user, $pickup) || $this->work($user, $pickup);
+    }
 }
