@@ -44,10 +44,13 @@ class PickupScheduleController extends Controller
 
     public function progress(Request $request, PickupRequest $pickup)
     {
-        Gate::authorize('manage', $pickup);
+        Gate::authorize('progress', $pickup);
         $data = $request->validate(['status' => ['required', Rule::in(['collecting', 'completed'])], 'note' => [Rule::requiredIf($request->input('status') === 'completed'), 'nullable', 'string', 'max:1000'], 'version' => ['required', 'integer', 'min:1']]);
         DB::transaction(function () use ($pickup, $request, $data) {
             $item = PickupRequest::query()->lockForUpdate()->findOrFail($pickup->id);
+            CollectionStaff::query()->whereKey($item->staff_id)->lockForUpdate()->first();
+            $request->user()->unsetRelation('collectionStaff');
+            Gate::authorize('progress', $item);
             $expected = $data['status'] === 'collecting' ? 'scheduled' : 'collecting';
             if ($item->status !== $expected || $item->schedule_version !== (int) $data['version']) $this->invalid();
             $this->requirePaid($item);
@@ -61,9 +64,9 @@ class PickupScheduleController extends Controller
             $item->status = $data['status'];
             $item->schedule_version++;
             $item->save();
-            $item->recordEvent($data['status'], $request->user()->id, ['note' => $data['note'] ?? null]);
+            $item->recordEvent($data['status'], $request->user()->id, ['note' => $data['note'] ?? null, 'operator' => $request->user()->name]);
         }, 3);
-        return to_route('pickups.show', $pickup)->with('success', __('Proses penjemputan diperbarui.'));
+        return to_route($request->user()->isStaff() ? 'worker.show' : 'pickups.show', $pickup)->with('success', __('Proses penjemputan diperbarui.'));
     }
 
     private function requirePaid(PickupRequest $pickup): void

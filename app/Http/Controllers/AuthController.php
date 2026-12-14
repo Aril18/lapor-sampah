@@ -44,9 +44,16 @@ class AuthController extends Controller
         }
 
         RateLimiter::clear($key);
+        if ($request->user()->isStaff() && ! $request->user()->collectionStaff->active) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+            throw ValidationException::withMessages(['email' => __('Akun petugas dinonaktifkan. Hubungi admin.')]);
+        }
         $request->session()->regenerate();
 
-        $redirect = redirect()->intended(route($request->user()->is_admin ? 'admin.dashboard' : 'laporan.index'));
+        $redirect = $request->user()->isStaff() ? to_route('worker.index')
+            : redirect()->intended(route($request->user()->is_admin ? 'admin.dashboard' : 'laporan.index'));
 
         Inertia::clearHistory();
         return $redirect;

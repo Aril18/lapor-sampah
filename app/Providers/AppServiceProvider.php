@@ -24,5 +24,6 @@ class AppServiceProvider extends ServiceProvider
         \App\Models\PickupRequest::observe(\App\Observers\PickupNoticeObserver::class);
         \App\Models\Tagihan::observe(\App\Observers\InvoiceNoticeObserver::class);
         Gate::define('access-admin', fn (User $user) => $user->is_admin);
+        Gate::define('access-worker', fn (User $user) => $user->isStaff() && $user->collectionStaff->active);
     }
 }

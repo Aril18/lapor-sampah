@@ -15,6 +15,7 @@ export default function AppLayout({ children }) {
     const [loggingOut, setLoggingOut] = useState(false);
     const home = component === 'Home';
     const admin = !!auth?.isAdmin && !home;
+    const worker = !!auth?.isStaff;
     const path = new URL(url, location.origin).pathname;
     const reportList = component === 'Reports/Index';
     const selectedStatus = props.filters?.status ?? '';
@@ -113,7 +114,11 @@ export default function AppLayout({ children }) {
             <ReportLink className="brand" href={urls.home} aria-label={t('Lapor Sampah, Beranda')}>{brand}</ReportLink>{menu}
             <nav id="site-navigation" className="site-navigation" aria-label={t('Navigasi utama')} hidden={!menuOpen} onKeyDown={closeMenu}>
                 <ReportLink href={urls.home} aria-current={home ? 'page' : undefined}>{t('Beranda')}</ReportLink>
-                {auth ? <>
+                {worker ? <>
+                    <ReportLink href={urls.workerTasks} aria-current={component.startsWith('Staff/') ? 'page' : undefined}>{t('Tugas saya')}</ReportLink>
+                    <ReportLink href={urls.notices} aria-current={component === 'Notices/Index' ? 'page' : undefined} className="notice-nav">{t('Notifikasi')}{unreadNoticeCount > 0 && <span className="notice-count">{Math.min(unreadNoticeCount,99)}</span>}</ReportLink>
+                    {accountLink()}{logout()}
+                </> : auth ? <>
                     <ReportLink href={urls.reports} aria-current={component.startsWith('Reports/') && path !== '/laporan/buat' ? 'page' : undefined}>{t(auth.isAdmin ? 'Daftar laporan' : 'Laporan saya')}</ReportLink>
                     <ReportLink href={urls.pickups} aria-current={component.startsWith('Pickups/') && component !== 'Pickups/Staff' ? 'page' : undefined}>{t('Penjemputan')}</ReportLink>
                     <ReportLink href={urls.billing} aria-current={component.startsWith('Billing/') && component !== 'Billing/Tariffs' ? 'page' : undefined}>{t('Tagihan')}</ReportLink>
@@ -132,7 +137,7 @@ export default function AppLayout({ children }) {
         </main>
         {admin ? <footer className="admin-footer"><span>Lapor Sampah</span><span>{t('Ruang pengelola')}</span></footer> :
             <footer className="site-footer"><div className="container footer-inner">
-                <ReportLink href={urls.home} className="footer-brand">Lapor Sampah<span>.</span></ReportLink><p>{t('Lingkungan yang bersih dimulai dari kepedulian kita.')}</p><ReportLink href={urls.createReport}>{t('Laporkan sampah')}</ReportLink>
+                <ReportLink href={urls.home} className="footer-brand">Lapor Sampah<span>.</span></ReportLink><p>{t('Lingkungan yang bersih dimulai dari kepedulian kita.')}</p><ReportLink href={worker ? urls.workerTasks : urls.createReport}>{t(worker ? 'Tugas saya' : 'Laporkan sampah')}</ReportLink>
             </div></footer>}
     </>;
 

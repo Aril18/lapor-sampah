@@ -206,3 +206,17 @@ Jadwal ditentukan dalam WITA setelah pembayaran terverifikasi. Admin mengelola d
 Notifikasi disimpan per akun di menu Notifikasi. Pengajuan, penawaran, persetujuan, tagihan, konfirmasi pembayaran, penjadwalan, dan progres menghasilkan pemberitahuan. Tersedia filter belum dibaca dan tandai semua dibaca. Notifikasi dimuat ulang saat navigasi; tidak mengirim email/WhatsApp dan belum memakai push realtime.
 
 Menu Pengaturan tarif hanya untuk admin. Tarif awal kosong, bukan harga buatan sistem. Tarif iuran menjadi isian awal tagihan bulanan; acuan per jenis sampah dapat diterapkan pada penawaran dengan tombol. Perubahan tarif hanya berlaku untuk pengisian berikutnya dan tidak mengubah penawaran/tagihan lama. Penagihan bulanan masih diterbitkan admin, bukan otomatis.
+
+## Akun petugas
+
+Admin membuka Petugas penjemputan, menambahkan nama, lalu memilih Buat akun login
+untuk mengisi email baru dan password minimal 8 karakter beserta konfirmasi.
+Akun warga yang sudah ada tidak otomatis diubah menjadi petugas. Pendaftaran umum
+selalu membuat akun warga. Petugas masuk melalui /masuk dan diarahkan ke /petugas.
+
+Petugas hanya melihat tugas yang ditugaskan kepadanya, lokasi, foto sampah,
+catatan jadwal, dan proses penjemputan. Penawaran biaya dan tagihan tetap dikelola
+admin dan warga. Progres tetap memerlukan pembayaran terverifikasi dan urutan
+status yang benar. Admin juga dapat memperbarui proses bila diperlukan.
+Menonaktifkan petugas menghentikan akses akun pada permintaan berikutnya.
+Pengalihan tugas mencabut akses petugas lama. Password tidak ditampilkan kembali.

@@ -14,7 +14,7 @@ class LaporanPolicy
 
     public function create(User $user): bool
     {
-        return true;
+        return ! $user->isStaff();
     }
 
     public function update(User $user, Laporan $laporan): bool

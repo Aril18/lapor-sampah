@@ -271,7 +271,7 @@ class LaporanController extends Controller
     {
         return Inertia::render('Admin/Dashboard', [
             'counts' => $this->countValues(),
-            'userCount' => User::query()->where('is_admin', false)->count(),
+            'userCount' => User::query()->where('is_admin', false)->whereDoesntHave('collectionStaff')->count(),
             'reports' => Laporan::query()->with('user')->latest('id')->limit(6)->get()->map(fn (Laporan $report) => $this->summary($report, true)),
             'queue' => Laporan::query()->with('user')
                 ->whereIn('status', ['Baru', 'Ditangani'])

@@ -16,7 +16,8 @@ class TagihanRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'user_id' => ['required', 'integer', Rule::exists('users', 'id')->where('is_admin', 0)],
+            'user_id' => ['required', 'integer', Rule::exists('users', 'id')->where(fn ($query) => $query->where('is_admin', 0)
+                ->whereNotIn('id', \App\Models\CollectionStaff::query()->whereNotNull('user_id')->select('user_id')))],
             'kind' => ['required', Rule::in(['monthly', 'pickup'])],
             'period' => [Rule::requiredIf($this->input('kind') === 'monthly'), 'nullable', 'date_format:Y-m'],
             'title' => ['required', 'string', 'max:255'],

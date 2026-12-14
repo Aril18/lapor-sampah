@@ -16,6 +16,10 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
+    Route::get('/petugas', [\App\Http\Controllers\WorkerController::class, 'index'])->name('worker.index');
+    Route::get('/petugas/tugas/{pickup}', [\App\Http\Controllers\WorkerController::class, 'show'])->name('worker.show');
+    Route::get('/petugas/tugas/{pickup}/foto', [\App\Http\Controllers\WorkerController::class, 'photo'])->name('worker.photo');
+    Route::patch('/petugas/tugas/{pickup}/proses', [\App\Http\Controllers\PickupScheduleController::class, 'progress'])->name('worker.progress');
     Route::get('/notifikasi', [\App\Http\Controllers\NoticeController::class, 'index'])->name('notices.index');
     Route::patch('/notifikasi/baca-semua', [\App\Http\Controllers\NoticeController::class, 'readAll'])->name('notices.read-all');
     Route::patch('/notifikasi/{notice}/baca', [\App\Http\Controllers\NoticeController::class, 'read'])->name('notices.read');
@@ -24,6 +28,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/petugas', [\App\Http\Controllers\CollectionStaffController::class, 'index'])->name('staff.index');
     Route::post('/admin/petugas', [\App\Http\Controllers\CollectionStaffController::class, 'store'])->name('staff.store');
     Route::patch('/admin/petugas/{staff}', [\App\Http\Controllers\CollectionStaffController::class, 'update'])->name('staff.update');
+    Route::post('/admin/petugas/{staff}/akun', [\App\Http\Controllers\CollectionStaffController::class, 'account'])->name('staff.account');
     Route::post('/penjemputan/{pickup}/jadwal', [\App\Http\Controllers\PickupScheduleController::class, 'schedule'])->name('pickups.schedule');
     Route::patch('/penjemputan/{pickup}/proses', [\App\Http\Controllers\PickupScheduleController::class, 'progress'])->name('pickups.progress');
     Route::get('/penjemputan', [\App\Http\Controllers\PickupController::class, 'index'])->name('pickups.index');

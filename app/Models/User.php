@@ -56,6 +56,16 @@ class User extends Authenticatable
         return $this->hasMany(Laporan::class);
     }
 
+    public function collectionStaff(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(CollectionStaff::class);
+    }
+
+    public function isStaff(): bool
+    {
+        return ! $this->is_admin && $this->collectionStaff !== null;
+    }
+
     public function avatarUrl(): ?string
     {
         return $this->avatar_path
@@ -65,8 +75,8 @@ class User extends Authenticatable
 
     public function profileVersion(): string
     {
-        return hash('sha256', json_encode($this->only([
+        return hash('sha256', json_encode([$this->only([
             'id', 'name', 'email', 'bio', 'avatar_path', 'preferred_locale', 'is_admin',
-        ])));
+        ]), 'staff' => $this->isStaff(), 'active' => $this->collectionStaff?->active]));
     }
 }
